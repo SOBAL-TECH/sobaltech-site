@@ -169,7 +169,7 @@ export function ContactForm() {
                   <FormControl>
                     <Input
                       type="tel"
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="+233 ..."
                       {...field}
                     />
                   </FormControl>
