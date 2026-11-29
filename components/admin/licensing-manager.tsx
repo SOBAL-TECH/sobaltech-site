@@ -46,6 +46,10 @@ type License = {
   features: string[];
   status: LicenseStatus;
   createdAt: string;
+  licenseFile: {
+    payload: Record<string, unknown>;
+    signature: string;
+  };
 };
 
 type CreatedLicense = {
@@ -199,7 +203,7 @@ export function LicensingManager() {
 
   async function updateLicense(
     license: License,
-    update: { status?: LicenseStatus; expiresAt?: string }
+    update: { status?: LicenseStatus; expiresAt?: string; reissue?: boolean; restore?: boolean }
   ) {
     setSaving(true);
     setError("");
@@ -215,6 +219,7 @@ export function LicensingManager() {
       if (result.data?.licenseFile) {
         setCreated({
           licenseNumber: result.data.licenseNumber,
+          activationCode: result.data.activationCode,
           licenseFile: result.data.licenseFile,
         });
       }
@@ -558,64 +563,49 @@ export function LicensingManager() {
                         </Badge>
                       </td>
                       <td className="py-4">
-                        <div className="flex justify-end gap-2">
-                          {license.status === "ACTIVE" ? (
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              className="gap-1.5"
-                              onClick={() => void updateLicense(license, { status: "SUSPENDED" })}
-                              disabled={saving}
-                            >
-                              <ShieldAlert className="h-3.5 w-3.5" />
-                              Suspend
-                            </Button>
-                          ) : license.status === "SUSPENDED" ? (
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              className="gap-1.5"
-                              onClick={() => void updateLicense(license, { status: "ACTIVE" })}
-                              disabled={saving}
-                            >
-                              <CheckCircle2 className="h-3.5 w-3.5" />
-                              Activate
-                            </Button>
-                          ) : null}
-                          {license.status !== "REVOKED" && (
-                            <>
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                className="gap-1.5"
-                                onClick={() => {
-                                  const nextExpiry = new Date(license.expiresAt);
-                                  nextExpiry.setFullYear(nextExpiry.getFullYear() + 1);
-                                  void updateLicense(license, {
-                                    expiresAt: nextExpiry.toISOString().slice(0, 10),
-                                  });
-                                }}
-                                disabled={saving}
-                              >
-                                <RefreshCw className="h-3.5 w-3.5" />
-                                Renew
+                        <div className="flex justify-end">
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button type="button" size="icon" variant="outline" aria-label={`Actions for ${license.shopName}`} disabled={saving}>
+                                <MoreHorizontal className="h-4 w-4" />
                               </Button>
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="sm"
-                                className="gap-1.5 text-destructive hover:text-destructive"
-                                onClick={() => void updateLicense(license, { status: "REVOKED" })}
-                                disabled={saving}
-                              >
-                                <ShieldOff className="h-3.5 w-3.5" />
-                                Revoke
-                              </Button>
-                            </>
-                          )}
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem onSelect={() => void copy(JSON.stringify(license.licenseFile, null, 2), "License file copied.")}>
+                                <Copy /> Copy license file
+                              </DropdownMenuItem>
+                              {license.status === "ACTIVE" ? (
+                                <DropdownMenuItem onSelect={() => void updateLicense(license, { status: "SUSPENDED" })}>
+                                  <ShieldAlert /> Suspend
+                                </DropdownMenuItem>
+                              ) : license.status === "SUSPENDED" ? (
+                                <DropdownMenuItem onSelect={() => void updateLicense(license, { status: "ACTIVE" })}>
+                                  <CheckCircle2 /> Activate
+                                </DropdownMenuItem>
+                              ) : (
+                                <DropdownMenuItem onSelect={() => void updateLicense(license, { restore: true })}>
+                                  <CheckCircle2 /> Restore and reissue
+                                </DropdownMenuItem>
+                              )}
+                              {license.status !== "REVOKED" && (
+                                <>
+                                  <DropdownMenuItem onSelect={() => void updateLicense(license, { reissue: true })}>
+                                    <KeyRound /> Reissue activation
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem onSelect={() => {
+                                    const nextExpiry = new Date(license.expiresAt);
+                                    nextExpiry.setFullYear(nextExpiry.getFullYear() + 1);
+                                    void updateLicense(license, { expiresAt: nextExpiry.toISOString().slice(0, 10) });
+                                  }}>
+                                    <RefreshCw /> Renew
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={() => void updateLicense(license, { status: "REVOKED" })}>
+                                    <ShieldOff /> Revoke
+                                  </DropdownMenuItem>
+                                </>
+                              )}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
                         </div>
                       </td>
                     </tr>

@@ -30,6 +30,10 @@ type Shop = ShopMapItem & {
   expiresAt: string;
   features: string[];
   createdAt: string;
+  licenseFile: {
+    payload: Record<string, unknown>;
+    signature: string;
+  };
 };
 
 const plans = ["ALL", "REGULAR", "PREMIUM", "ENTERPRISE", "CUSTOM"];
@@ -243,6 +247,13 @@ export function ShopsManager() {
                               <DropdownMenuContent align="end">
                                 <DropdownMenuItem onSelect={() => beginEdit(shop)}>
                                   <Edit3 /> Edit shop
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => {
+                                  void copyActivationCode(JSON.stringify(shop.licenseFile, null, 2)).then((copied) => {
+                                    setNotice(copied ? "License file copied." : "Clipboard access was blocked; select the license file manually.");
+                                  });
+                                }}>
+                                  <KeyRound /> Copy license file
                                 </DropdownMenuItem>
                                 {shop.status === "ACTIVE" ? (
                                   <DropdownMenuItem onSelect={() => void updateShop(shop, { status: "SUSPENDED" })}>

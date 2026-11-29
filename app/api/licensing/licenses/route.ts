@@ -45,6 +45,8 @@ export async function GET() {
       status: true,
       createdAt: true,
       updatedAt: true,
+      payload: true,
+      signature: true,
     },
   });
 
@@ -52,6 +54,10 @@ export async function GET() {
     data: licenses.map((license) => ({
       ...license,
       planPrice: Number(license.planPrice),
+      licenseFile: {
+        payload: license.payload,
+        signature: license.signature,
+      },
     })),
   });
 }
