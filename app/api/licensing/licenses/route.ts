@@ -48,7 +48,12 @@ export async function GET() {
     },
   });
 
-  return NextResponse.json({ data: licenses });
+  return NextResponse.json({
+    data: licenses.map((license) => ({
+      ...license,
+      planPrice: Number(license.planPrice),
+    })),
+  });
 }
 
 export async function POST(request: Request) {
