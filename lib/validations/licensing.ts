@@ -5,9 +5,13 @@ const dateValue = z.coerce.date();
 export const CreateLicenseSchema = z
   .object({
     shopName: z.string().trim().min(1).max(200),
+    plan: z.enum(["REGULAR", "PREMIUM", "ENTERPRISE", "CUSTOM"]),
     installationId: z.string().trim().min(8).max(200),
     startsAt: dateValue,
     expiresAt: dateValue,
+    locationAddress: z.string().trim().max(500).optional(),
+    latitude: z.number().min(-90).max(90),
+    longitude: z.number().min(-180).max(180),
     features: z.array(z.string().trim().min(1).max(80)).max(50).default([]),
   })
   .refine((value) => value.expiresAt > value.startsAt, {
@@ -26,6 +30,9 @@ export const UpdateLicenseSchema = z
     status: z.enum(["ACTIVE", "SUSPENDED", "REVOKED"]).optional(),
     startsAt: dateValue.optional(),
     expiresAt: dateValue.optional(),
+    locationAddress: z.string().trim().max(500).optional(),
+    latitude: z.number().min(-90).max(90).optional(),
+    longitude: z.number().min(-180).max(180).optional(),
   })
   .refine(
     (value) =>

@@ -1,0 +1,156 @@
+"use client";
+
+import * as React from "react";
+import { List, Loader2, Map, MapPin, Search, Store } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { ShopsMap, type ShopMapItem } from "@/components/admin/shops-map";
+
+type Shop = ShopMapItem & {
+  licenseNumber: string;
+  installationId: string;
+  startsAt: string;
+  expiresAt: string;
+  features: string[];
+  createdAt: string;
+};
+
+const plans = ["ALL", "REGULAR", "PREMIUM", "ENTERPRISE", "CUSTOM"];
+const statuses = ["ALL", "ACTIVE", "SUSPENDED", "REVOKED"];
+
+function badgeClass(value: string) {
+  if (value === "ACTIVE" || value === "PREMIUM") return "border-emerald-500/20 bg-emerald-500/10 text-emerald-600";
+  if (value === "SUSPENDED" || value === "REGULAR") return "border-amber-500/20 bg-amber-500/10 text-amber-600";
+  return "border-muted-foreground/20 bg-muted text-muted-foreground";
+}
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("en-GH", { dateStyle: "medium" }).format(new Date(value));
+}
+
+export function ShopsManager() {
+  const [shops, setShops] = React.useState<Shop[]>([]);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState("");
+  const [query, setQuery] = React.useState("");
+  const [plan, setPlan] = React.useState("ALL");
+  const [status, setStatus] = React.useState("ALL");
+  const [view, setView] = React.useState<"list" | "map">("list");
+
+  React.useEffect(() => {
+    fetch("/api/licensing/licenses", { cache: "no-store" })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error ?? "Could not load shops.");
+        setShops(result.data);
+      })
+      .catch((caught) => setError(caught instanceof Error ? caught.message : "Could not load shops."))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const filtered = shops.filter((shop) => {
+    const normalizedQuery = query.trim().toLowerCase();
+    const matchesQuery =
+      !normalizedQuery ||
+      [shop.shopName, shop.licenseNumber, shop.installationId, shop.locationAddress ?? ""]
+        .join(" ")
+        .toLowerCase()
+        .includes(normalizedQuery);
+    return matchesQuery && (plan === "ALL" || shop.plan === plan) && (status === "ALL" || shop.status === status);
+  });
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div className="flex items-center gap-2">
+            <Store className="h-5 w-5 text-brand-500" />
+            <h1 className="text-2xl font-bold tracking-tight">Shops</h1>
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Browse licensed shops, inspect their locations, and find them on the map.
+          </p>
+        </div>
+        <div className="flex rounded-lg border p-1">
+          <Button type="button" size="sm" variant={view === "list" ? "secondary" : "ghost"} onClick={() => setView("list")}>
+            <List className="mr-2 h-4 w-4" /> List
+          </Button>
+          <Button type="button" size="sm" variant={view === "map" ? "secondary" : "ghost"} onClick={() => setView("map")}>
+            <Map className="mr-2 h-4 w-4" /> Map
+          </Button>
+        </div>
+      </div>
+
+      <Card>
+        <CardContent className="flex flex-col gap-3 p-4 lg:flex-row">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input className="pl-9" placeholder="Search shops, licenses, or addresses" value={query} onChange={(event) => setQuery(event.target.value)} />
+          </div>
+          <select className="h-10 rounded-md border border-input bg-background px-3 text-sm" value={plan} onChange={(event) => setPlan(event.target.value)}>
+            {plans.map((item) => <option key={item} value={item}>{item === "ALL" ? "All plans" : item}</option>)}
+          </select>
+          <select className="h-10 rounded-md border border-input bg-background px-3 text-sm" value={status} onChange={(event) => setStatus(event.target.value)}>
+            {statuses.map((item) => <option key={item} value={item}>{item === "ALL" ? "All statuses" : item}</option>)}
+          </select>
+        </CardContent>
+      </Card>
+
+      {error && <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">{error}</div>}
+      {loading ? (
+        <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
+      ) : view === "map" ? (
+        <ShopsMap shops={filtered} />
+      ) : (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">All shops</CardTitle>
+            <CardDescription>{filtered.length} of {shops.length} shop(s)</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {filtered.length === 0 ? (
+              <p className="py-12 text-center text-sm text-muted-foreground">No shops match the current filters.</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[760px] text-left text-sm">
+                  <thead className="border-b text-xs text-muted-foreground">
+                    <tr>
+                      <th className="pb-3 font-medium">Shop</th>
+                      <th className="pb-3 font-medium">Plan</th>
+                      <th className="pb-3 font-medium">Status</th>
+                      <th className="pb-3 font-medium">Validity</th>
+                      <th className="pb-3 font-medium">Location</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y">
+                    {filtered.map((shop) => (
+                      <tr key={shop.id}>
+                        <td className="py-4">
+                          <p className="font-medium">{shop.shopName}</p>
+                          <p className="font-mono text-xs text-muted-foreground">{shop.licenseNumber}</p>
+                        </td>
+                        <td className="py-4"><Badge variant="outline" className={badgeClass(shop.plan)}>{shop.plan}</Badge></td>
+                        <td className="py-4"><Badge variant="outline" className={badgeClass(shop.status)}>{shop.status}</Badge></td>
+                        <td className="py-4 text-xs text-muted-foreground">{formatDate(shop.startsAt)} – {formatDate(shop.expiresAt)}</td>
+                        <td className="py-4 text-xs text-muted-foreground">
+                          {shop.locationAddress || (typeof shop.latitude === "number" && typeof shop.longitude === "number"
+                            ? `${shop.latitude.toFixed(5)}, ${shop.longitude.toFixed(5)}`
+                            : "Not selected")}
+                          {typeof shop.latitude === "number" && typeof shop.longitude === "number" && (
+                            <span className="mt-1 flex items-center gap-1"><MapPin className="h-3 w-3" /> Mapped</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}

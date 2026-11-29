@@ -41,12 +41,19 @@ export async function PATCH(
 
   const startsAt = parsed.data.startsAt ?? existing.startsAt;
   const expiresAt = parsed.data.expiresAt ?? existing.expiresAt;
+  const locationAddress = parsed.data.locationAddress ?? existing.locationAddress ?? undefined;
+  const latitude = parsed.data.latitude ?? existing.latitude ?? undefined;
+  const longitude = parsed.data.longitude ?? existing.longitude ?? undefined;
   const payload: LicensePayload = {
     licenseNumber: existing.licenseNumber,
     shopName: existing.shopName,
+    plan: existing.plan,
     installationId: existing.installationId,
     startsAt: startsAt.toISOString(),
     expiresAt: expiresAt.toISOString(),
+    locationAddress,
+    latitude,
+    longitude,
     features: existing.features,
   };
   const licenseFile = signLicense(payload);
@@ -63,6 +70,9 @@ export async function PATCH(
       status: parsed.data.status ?? existing.status,
       startsAt,
       expiresAt,
+      locationAddress,
+      latitude,
+      longitude,
       payload,
       signature: licenseFile.signature,
       events: {

@@ -42,6 +42,7 @@ RESEND_API_KEY="re_..."
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 GEMINI_API_KEY="..."
 GEMINI_MODEL="gemini-2.0-flash"
+GOOGLE_MAPS_API_KEY="AIza..."
 
 # Optional chatbot fallback
 OPENAI_API_KEY="sk-..."
@@ -153,6 +154,11 @@ Customer activation endpoint:
 
 - `POST /api/licensing/activate` — exchange a license number and activation code for
   the signed license file
+
+License creation records the selected plan and shop coordinates. The admin
+licensing page supports address search, current-location detection, and clicking
+or dragging the marker on Google Maps. Restrict `GOOGLE_MAPS_API_KEY` by allowed
+HTTP referrers and Maps APIs in Google Cloud Console.
 
 Configure `LICENSE_PRIVATE_KEY` in Vercel as an Ed25519 private key. Keep this key
 only in SobalTech; never ship it with Shopee or commit it to source control.

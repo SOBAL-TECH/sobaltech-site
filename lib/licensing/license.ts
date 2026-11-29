@@ -8,9 +8,13 @@ import {
 export type LicensePayload = {
   licenseNumber: string;
   shopName: string;
+  plan: "REGULAR" | "PREMIUM" | "ENTERPRISE" | "CUSTOM";
   installationId: string;
   startsAt: string;
   expiresAt: string;
+  locationAddress?: string;
+  latitude?: number;
+  longitude?: number;
   features: string[];
 };
 
@@ -23,9 +27,13 @@ function canonicalize(payload: LicensePayload): string {
   return JSON.stringify({
     licenseNumber: payload.licenseNumber,
     shopName: payload.shopName,
+    plan: payload.plan,
     installationId: payload.installationId,
     startsAt: payload.startsAt,
     expiresAt: payload.expiresAt,
+    locationAddress: payload.locationAddress ?? null,
+    latitude: payload.latitude ?? null,
+    longitude: payload.longitude ?? null,
     features: payload.features,
   });
 }

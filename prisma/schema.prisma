@@ -324,10 +324,14 @@ model License {
   id                 String         @id @default(cuid())
   licenseNumber      String         @unique
   shopName           String
+  plan               LicensePlan    @default(REGULAR)
   installationId     String
   activationCodeHash String         @db.Text
   startsAt           DateTime
   expiresAt          DateTime
+  locationAddress    String?
+  latitude           Float?
+  longitude          Float?
   features           String[]       @default([])
   status             LicenseStatus  @default(ACTIVE)
   payload            Json
@@ -358,6 +362,13 @@ enum LicenseStatus {
   ACTIVE
   SUSPENDED
   REVOKED
+}
+
+enum LicensePlan {
+  REGULAR
+  PREMIUM
+  ENTERPRISE
+  CUSTOM
 }
 
 enum LicenseEventType {
