@@ -49,6 +49,7 @@ type License = {
   licenseFile: {
     payload: Record<string, unknown>;
     signature: string;
+    activationCode?: string;
   };
 };
 
@@ -58,6 +59,7 @@ type CreatedLicense = {
   licenseFile: {
     payload: Record<string, unknown>;
     signature: string;
+    activationCode?: string;
   };
 };
 

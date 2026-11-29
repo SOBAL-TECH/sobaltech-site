@@ -23,6 +23,7 @@ export type LicensePayload = {
 export type LicenseFile = {
   payload: LicensePayload;
   signature: string;
+  activationCode?: string;
 };
 
 function canonicalize(payload: LicensePayload): string {

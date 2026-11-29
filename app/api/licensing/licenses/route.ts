@@ -137,7 +137,7 @@ export async function POST(request: Request) {
         id: license.id,
         licenseNumber,
         activationCode,
-        licenseFile,
+        licenseFile: { ...licenseFile, activationCode },
       },
     },
     { status: 201 }

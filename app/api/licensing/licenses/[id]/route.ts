@@ -133,7 +133,7 @@ export async function PATCH(
       licenseNumber: license.licenseNumber,
       status: license.status,
       activationCode,
-      licenseFile,
+      licenseFile: activationCode ? { ...licenseFile, activationCode } : licenseFile,
     },
   });
 }
