@@ -455,12 +455,12 @@ export function LicensingManager() {
                       <Button
                         type="button"
                         variant="outline"
-                        size="icon"
-                        onClick={() =>
-                          void copy(created.activationCode!, "Activation code copied.")
-                        }
+                        size="sm"
+                        className="shrink-0 gap-2"
+                        onClick={() => void copy(created.activationCode!, "Activation code copied.")}
                       >
                         <Copy className="h-4 w-4" />
+                        Copy activation
                       </Button>
                     </div>
                   </div>
@@ -473,7 +473,7 @@ export function LicensingManager() {
                     onClick={() => void copy(JSON.stringify(created.licenseFile, null, 2), "License copied.")}
                   >
                     <Copy className="h-4 w-4" />
-                    Copy license
+                    Copy license file
                   </Button>
                   <Button type="button" variant="outline" className="w-full gap-2" onClick={downloadLicense}>
                     <Download className="h-4 w-4" />
