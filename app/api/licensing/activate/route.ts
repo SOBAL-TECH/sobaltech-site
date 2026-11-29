@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { prisma } from "@/lib/db";
-import { hashActivationCode } from "@/lib/licensing/license";
+import { hashActivationCode, signLicense, type LicensePayload } from "@/lib/licensing/license";
 import { ActivateLicenseSchema } from "@/lib/validations/licensing";
 
 export const runtime = "nodejs";
@@ -29,7 +29,8 @@ export async function POST(request: Request) {
   if (
     !license ||
     !hashesMatch(license.activationCodeHash, hashActivationCode(parsed.data.activationCode)) ||
-    license.installationId !== parsed.data.installationId ||
+    (license.installationId !== null &&
+      license.installationId !== parsed.data.installationId) ||
     license.status !== "ACTIVE"
   ) {
     return NextResponse.json({ error: "Activation failed." }, { status: 403 });
@@ -38,6 +39,35 @@ export async function POST(request: Request) {
   const now = new Date();
   if (now < license.startsAt || now >= license.expiresAt) {
     return NextResponse.json({ error: "License is not currently active." }, { status: 403 });
+  }
+
+  let licenseFile: { payload: LicensePayload; signature: string } = {
+    payload: license.payload as LicensePayload,
+    signature: license.signature,
+  };
+
+  if (!license.installationId) {
+    const payload: LicensePayload = {
+      licenseNumber: license.licenseNumber,
+      shopName: license.shopName,
+      plan: license.plan,
+      installationId: parsed.data.installationId,
+      startsAt: license.startsAt.toISOString(),
+      expiresAt: license.expiresAt.toISOString(),
+      locationAddress: license.locationAddress ?? undefined,
+      latitude: license.latitude ?? undefined,
+      longitude: license.longitude ?? undefined,
+      features: license.features,
+    };
+    licenseFile = signLicense(payload);
+    await prisma.license.update({
+      where: { id: license.id },
+      data: {
+        installationId: parsed.data.installationId,
+        payload,
+        signature: licenseFile.signature,
+      },
+    });
   }
 
   await prisma.licenseEvent.create({
@@ -51,8 +81,8 @@ export async function POST(request: Request) {
   return NextResponse.json({
     data: {
       licenseFile: {
-        payload: license.payload,
-        signature: license.signature,
+        payload: licenseFile.payload,
+        signature: licenseFile.signature,
       },
     },
   });

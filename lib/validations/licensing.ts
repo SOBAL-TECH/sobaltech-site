@@ -6,7 +6,6 @@ export const CreateLicenseSchema = z
   .object({
     shopName: z.string().trim().min(1).max(200),
     plan: z.enum(["REGULAR", "PREMIUM", "ENTERPRISE", "CUSTOM"]),
-    installationId: z.string().trim().min(8).max(200),
     startsAt: dateValue,
     expiresAt: dateValue,
     locationAddress: z.string().trim().max(500).optional(),

@@ -48,7 +48,7 @@ export async function PATCH(
     licenseNumber: existing.licenseNumber,
     shopName: existing.shopName,
     plan: existing.plan,
-    installationId: existing.installationId,
+    installationId: existing.installationId ?? "",
     startsAt: startsAt.toISOString(),
     expiresAt: expiresAt.toISOString(),
     locationAddress,
