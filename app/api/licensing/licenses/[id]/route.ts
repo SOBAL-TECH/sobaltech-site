@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { signLicense, type LicensePayload } from "@/lib/licensing/license";
+import {
+  generateActivationCode,
+  hashActivationCode,
+  signLicense,
+  type LicensePayload,
+} from "@/lib/licensing/license";
 import { UpdateLicenseSchema } from "@/lib/validations/licensing";
 
 export const runtime = "nodejs";
@@ -38,6 +43,12 @@ export async function PATCH(
   if (!existing) {
     return NextResponse.json({ error: "License not found." }, { status: 404 });
   }
+  if (parsed.data.reissue && existing.status === "REVOKED") {
+    return NextResponse.json(
+      { error: "Revoked licenses cannot be reissued." },
+      { status: 400 }
+    );
+  }
 
   const startsAt = parsed.data.startsAt ?? existing.startsAt;
   const expiresAt = parsed.data.expiresAt ?? existing.expiresAt;
@@ -51,6 +62,7 @@ export async function PATCH(
   }
   const planPrice = pricing?.price ?? existing.planPrice;
   const currency = pricing?.currency ?? existing.currency;
+  const activationCode = parsed.data.reissue ? generateActivationCode() : undefined;
   const locationAddress = parsed.data.locationAddress ?? existing.locationAddress ?? undefined;
   const latitude = parsed.data.latitude ?? existing.latitude ?? undefined;
   const longitude = parsed.data.longitude ?? existing.longitude ?? undefined;
@@ -60,7 +72,7 @@ export async function PATCH(
     plan,
     planPrice: Number(planPrice),
     currency,
-    installationId: existing.installationId ?? "",
+    installationId: parsed.data.reissue ? "" : existing.installationId ?? "",
     startsAt: startsAt.toISOString(),
     expiresAt: expiresAt.toISOString(),
     locationAddress,
@@ -80,10 +92,14 @@ export async function PATCH(
     where: { id },
     data: {
       status: parsed.data.status ?? existing.status,
+      installationId: parsed.data.reissue ? null : existing.installationId,
       shopName,
       plan,
       planPrice,
       currency,
+      ...(activationCode
+        ? { activationCodeHash: hashActivationCode(activationCode) }
+        : {}),
       startsAt,
       expiresAt,
       locationAddress,
@@ -93,7 +109,7 @@ export async function PATCH(
       signature: licenseFile.signature,
       events: {
         create: {
-          type: eventType,
+          type: parsed.data.reissue ? "REISSUED" : eventType,
           metadata: { updatedById: user.id },
         },
       },
@@ -105,6 +121,7 @@ export async function PATCH(
       id: license.id,
       licenseNumber: license.licenseNumber,
       status: license.status,
+      activationCode,
       licenseFile,
     },
   });

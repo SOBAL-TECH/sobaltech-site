@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, Edit3, List, Loader2, Map, MapPin, RefreshCw, Search, ShieldAlert, ShieldOff, Store } from "lucide-react";
+import { CheckCircle2, Edit3, KeyRound, List, Loader2, Map, MapPin, RefreshCw, Search, ShieldAlert, ShieldOff, Store } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -49,6 +49,7 @@ export function ShopsManager() {
   const [editing, setEditing] = React.useState<Shop | null>(null);
   const [editForm, setEditForm] = React.useState({ shopName: "", plan: "REGULAR", expiresAt: "" });
   const [saving, setSaving] = React.useState(false);
+  const [notice, setNotice] = React.useState("");
 
   const loadShops = React.useCallback(async () => {
     setLoading(true);
@@ -89,6 +90,10 @@ export function ShopsManager() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? "Could not update shop.");
       setEditing(null);
+      if (result.data?.activationCode) {
+        await navigator.clipboard.writeText(result.data.activationCode);
+        setNotice("New activation code copied. Use it on the new machine.");
+      }
       await loadShops();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not update shop.");
@@ -146,6 +151,7 @@ export function ShopsManager() {
       </Card>
 
       {error && <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">{error}</div>}
+      {notice && <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 text-sm text-emerald-700">{notice}</div>}
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
       ) : view === "map" ? (
@@ -206,6 +212,13 @@ export function ShopsManager() {
                             ) : null}
                             {shop.status !== "REVOKED" && (
                               <>
+                                <Button type="button" size="icon" variant="ghost" title="Reissue for another machine" onClick={() => {
+                                  if (window.confirm(`Generate a new activation code for ${shop.shopName}?`)) {
+                                    void updateShop(shop, { reissue: true });
+                                  }
+                                }} disabled={saving}>
+                                  <KeyRound className="h-4 w-4" />
+                                </Button>
                                 <Button type="button" size="icon" variant="ghost" title="Renew one year" onClick={() => {
                                   const expiry = new Date(shop.expiresAt);
                                   expiry.setFullYear(expiry.getFullYear() + 1);

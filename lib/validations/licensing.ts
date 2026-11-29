@@ -31,6 +31,7 @@ export const ActivateLicenseSchema = z.object({
 
 export const UpdateLicenseSchema = z
   .object({
+    reissue: z.boolean().optional(),
     shopName: z.string().trim().min(1).max(200).optional(),
     plan: z.enum(["REGULAR", "PREMIUM", "ENTERPRISE", "CUSTOM"]).optional(),
     status: z.enum(["ACTIVE", "SUSPENDED", "REVOKED"]).optional(),

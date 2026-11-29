@@ -390,6 +390,7 @@ enum LicenseEventType {
   CHECKED
   RENEWED
   REVOKED
+  REISSUED
 }
 
 // ─── Site Settings ────────────────────────────────────────────────────────────
