@@ -14,6 +14,22 @@ export type ShopMapItem = {
   locationAddress?: string | null;
 };
 
+function markerColor(status: string) {
+  if (status === "ACTIVE") return "#16a34a";
+  if (status === "SUSPENDED") return "#d97706";
+  return "#64748b";
+}
+
+function shopMarkerIcon(status: string) {
+  const color = markerColor(status);
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="56" viewBox="0 0 48 56">
+      <path d="M24 2C11.85 2 2 11.85 2 24c0 16.5 22 30 22 30s22-13.5 22-30C46 11.85 36.15 2 24 2Z" fill="${color}" stroke="#fff" stroke-width="3"/>
+      <path d="M14 21.5 24 16l10 5.5v13H14v-13Zm4 2.4v7.2h4v-7.2h-4Zm8 0v7.2h4v-7.2h-4ZM13 35h22v3H13v-3Z" fill="#fff"/>
+    </svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
 export function ShopsMap({ shops }: { shops: ShopMapItem[] }) {
   const mapElement = React.useRef<HTMLDivElement>(null);
   const map = React.useRef<google.maps.Map | null>(null);
@@ -53,18 +69,49 @@ export function ShopsMap({ shops }: { shops: ShopMapItem[] }) {
             map: map.current,
             position: { lat: shop.latitude, lng: shop.longitude },
             title: shop.shopName,
+            icon: {
+              url: shopMarkerIcon(shop.status),
+              scaledSize: new google.maps.Size(42, 49),
+              anchor: new google.maps.Point(21, 49),
+            },
           });
           marker.addListener("click", () => {
             const content = document.createElement("div");
-            content.style.minWidth = "180px";
+            content.style.width = "260px";
+            content.style.padding = "4px";
+            content.style.fontFamily = "Arial, sans-serif";
             const title = document.createElement("strong");
             title.textContent = shop.shopName;
+            title.style.display = "block";
+            title.style.fontSize = "16px";
+            title.style.marginBottom = "8px";
             const details = document.createElement("div");
-            details.textContent = `${shop.plan} · ${shop.status}`;
+            details.textContent = `${shop.plan} plan  •  ${shop.status}`;
+            details.style.color = markerColor(shop.status);
+            details.style.fontWeight = "600";
+            details.style.fontSize = "12px";
+            details.style.marginBottom = "8px";
             const address = document.createElement("small");
             address.textContent =
               shop.locationAddress ?? `${shop.latitude}, ${shop.longitude}`;
-            content.append(title, document.createElement("br"), details, document.createElement("br"), address);
+            address.style.display = "block";
+            address.style.color = "#64748b";
+            address.style.lineHeight = "1.4";
+            address.style.marginBottom = "12px";
+            const directions = document.createElement("a");
+            directions.href = `https://www.google.com/maps/dir/?api=1&destination=${shop.latitude},${shop.longitude}`;
+            directions.target = "_blank";
+            directions.rel = "noopener noreferrer";
+            directions.textContent = "Get directions";
+            directions.style.display = "inline-block";
+            directions.style.background = "#2563eb";
+            directions.style.color = "#fff";
+            directions.style.padding = "7px 10px";
+            directions.style.borderRadius = "6px";
+            directions.style.fontSize = "12px";
+            directions.style.fontWeight = "600";
+            directions.style.textDecoration = "none";
+            content.append(title, details, address, directions);
             infoWindow.current?.setContent(content);
             infoWindow.current?.open({ map: map.current, anchor: marker });
           });
