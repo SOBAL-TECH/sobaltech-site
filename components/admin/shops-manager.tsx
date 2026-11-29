@@ -38,6 +38,32 @@ function formatDate(value: string) {
   return new Intl.DateTimeFormat("en-GH", { dateStyle: "medium" }).format(new Date(value));
 }
 
+async function copyActivationCode(value: string) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      // Fall back for browsers or contexts that deny the async clipboard API.
+    }
+  }
+
+  const textArea = document.createElement("textarea");
+  textArea.value = value;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  document.body.appendChild(textArea);
+  textArea.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(textArea);
+  }
+}
+
 export function ShopsManager() {
   const [shops, setShops] = React.useState<Shop[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -81,6 +107,7 @@ export function ShopsManager() {
   async function updateShop(shop: Shop, update: Record<string, unknown>) {
     setSaving(true);
     setError("");
+    setNotice("");
     try {
       const response = await fetch(`/api/licensing/licenses/${shop.id}`, {
         method: "PATCH",
@@ -91,8 +118,10 @@ export function ShopsManager() {
       if (!response.ok) throw new Error(result.error ?? "Could not update shop.");
       setEditing(null);
       if (result.data?.activationCode) {
-        await navigator.clipboard.writeText(result.data.activationCode);
-        setNotice("New activation code copied. Use it on the new machine.");
+        const copied = await copyActivationCode(result.data.activationCode);
+        setNotice(copied
+          ? "New activation code copied. Use it on the new machine."
+          : `New activation code: ${result.data.activationCode}. Clipboard access was blocked; copy it manually.`);
       }
       await loadShops();
     } catch (caught) {
