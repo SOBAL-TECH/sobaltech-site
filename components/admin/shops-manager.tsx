@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, Edit3, KeyRound, List, Loader2, Map, MapPin, RefreshCw, Search, ShieldAlert, ShieldOff, Store } from "lucide-react";
+import { CheckCircle2, Edit3, KeyRound, List, Loader2, Map, MapPin, MoreHorizontal, RefreshCw, Search, ShieldAlert, ShieldOff, Store } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +15,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 type Shop = ShopMapItem & {
   licenseNumber: string;
@@ -226,50 +233,60 @@ export function ShopsManager() {
                           )}
                         </td>
                         <td className="py-4">
-                          <div className="flex justify-end gap-1">
-                            <Button type="button" size="icon" variant="ghost" title="Edit shop" onClick={() => beginEdit(shop)} disabled={saving}>
-                              <Edit3 className="h-4 w-4" />
-                            </Button>
-                            {shop.status === "ACTIVE" ? (
-                              <Button type="button" size="icon" variant="ghost" title="Suspend shop" onClick={() => void updateShop(shop, { status: "SUSPENDED" })} disabled={saving}>
-                                <ShieldAlert className="h-4 w-4" />
-                              </Button>
-                            ) : shop.status === "SUSPENDED" ? (
-                              <Button type="button" size="icon" variant="ghost" title="Reactivate shop" onClick={() => void updateShop(shop, { status: "ACTIVE" })} disabled={saving}>
-                                <CheckCircle2 className="h-4 w-4" />
-                              </Button>
-                            ) : shop.status === "REVOKED" ? (
-                              <Button type="button" size="icon" variant="ghost" title="Restore license" onClick={() => {
-                                if (window.confirm(`Restore ${shop.shopName}? A new activation code will be generated.`)) {
-                                  void updateShop(shop, { restore: true });
-                                }
-                              }} disabled={saving}>
-                                <CheckCircle2 className="h-4 w-4" />
-                              </Button>
-                            ) : null}
-                            {shop.status !== "REVOKED" && (
-                              <>
-                                <Button type="button" size="icon" variant="ghost" title="Reissue for another machine" onClick={() => {
-                                  if (window.confirm(`Generate a new activation code for ${shop.shopName}?`)) {
-                                    void updateShop(shop, { reissue: true });
-                                  }
-                                }} disabled={saving}>
-                                  <KeyRound className="h-4 w-4" />
+                          <div className="flex justify-end">
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button type="button" size="icon" variant="outline" aria-label={`Actions for ${shop.shopName}`} disabled={saving}>
+                                  <MoreHorizontal className="h-4 w-4" />
                                 </Button>
-                                <Button type="button" size="icon" variant="ghost" title="Renew one year" onClick={() => {
-                                  const expiry = new Date(shop.expiresAt);
-                                  expiry.setFullYear(expiry.getFullYear() + 1);
-                                  void updateShop(shop, { expiresAt: expiry.toISOString().slice(0, 10) });
-                                }} disabled={saving}>
-                                  <RefreshCw className="h-4 w-4" />
-                                </Button>
-                                <Button type="button" size="icon" variant="ghost" title="Revoke shop" className="text-destructive hover:text-destructive" onClick={() => {
-                                  if (window.confirm(`Revoke ${shop.shopName}?`)) void updateShop(shop, { status: "REVOKED" });
-                                }} disabled={saving}>
-                                  <ShieldOff className="h-4 w-4" />
-                                </Button>
-                              </>
-                            )}
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuItem onSelect={() => beginEdit(shop)}>
+                                  <Edit3 /> Edit shop
+                                </DropdownMenuItem>
+                                {shop.status === "ACTIVE" ? (
+                                  <DropdownMenuItem onSelect={() => void updateShop(shop, { status: "SUSPENDED" })}>
+                                    <ShieldAlert /> Suspend shop
+                                  </DropdownMenuItem>
+                                ) : shop.status === "SUSPENDED" ? (
+                                  <DropdownMenuItem onSelect={() => void updateShop(shop, { status: "ACTIVE" })}>
+                                    <CheckCircle2 /> Reactivate shop
+                                  </DropdownMenuItem>
+                                ) : shop.status === "REVOKED" ? (
+                                  <DropdownMenuItem onSelect={() => {
+                                    if (window.confirm(`Restore ${shop.shopName}? A new activation code will be generated.`)) {
+                                      void updateShop(shop, { restore: true });
+                                    }
+                                  }}>
+                                    <CheckCircle2 /> Restore license
+                                  </DropdownMenuItem>
+                                ) : null}
+                                {shop.status !== "REVOKED" && (
+                                  <>
+                                    <DropdownMenuItem onSelect={() => {
+                                      if (window.confirm(`Generate a new activation code for ${shop.shopName}?`)) {
+                                        void updateShop(shop, { reissue: true });
+                                      }
+                                    }}>
+                                      <KeyRound /> Reissue activation
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => {
+                                      const expiry = new Date(shop.expiresAt);
+                                      expiry.setFullYear(expiry.getFullYear() + 1);
+                                      void updateShop(shop, { expiresAt: expiry.toISOString().slice(0, 10) });
+                                    }}>
+                                      <RefreshCw /> Renew one year
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={() => {
+                                      if (window.confirm(`Revoke ${shop.shopName}?`)) void updateShop(shop, { status: "REVOKED" });
+                                    }}>
+                                      <ShieldOff /> Revoke shop
+                                    </DropdownMenuItem>
+                                  </>
+                                )}
+                              </DropdownMenuContent>
+                            </DropdownMenu>
                           </div>
                         </td>
                       </tr>

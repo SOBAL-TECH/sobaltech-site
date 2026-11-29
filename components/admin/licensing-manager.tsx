@@ -234,8 +234,28 @@ export function LicensingManager() {
   }
 
   async function copy(value: string, message: string) {
-    await navigator.clipboard.writeText(value);
-    setNotice(message);
+      try {
+        await navigator.clipboard.writeText(value);
+        setNotice(message);
+        return;
+      } catch {
+        const textArea = document.createElement("textarea");
+        textArea.value = value;
+        textArea.setAttribute("readonly", "");
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          if (document.execCommand("copy")) {
+            setNotice(message);
+          } else {
+            setNotice("Clipboard access was blocked. Select the license text and copy it manually.");
+          }
+        } finally {
+          document.body.removeChild(textArea);
+        }
+      }
   }
 
   return (
@@ -445,10 +465,21 @@ export function LicensingManager() {
                     </div>
                   </div>
                 )}
-                <Button type="button" variant="outline" className="w-full gap-2" onClick={downloadLicense}>
-                  <Download className="h-4 w-4" />
-                  Download license file
-                </Button>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full gap-2"
+                    onClick={() => void copy(JSON.stringify(created.licenseFile, null, 2), "License copied.")}
+                  >
+                    <Copy className="h-4 w-4" />
+                    Copy license
+                  </Button>
+                  <Button type="button" variant="outline" className="w-full gap-2" onClick={downloadLicense}>
+                    <Download className="h-4 w-4" />
+                    Download license
+                  </Button>
+                </div>
               </div>
             ) : (
               <div className="flex min-h-48 flex-col items-center justify-center rounded-lg border border-dashed text-center">
