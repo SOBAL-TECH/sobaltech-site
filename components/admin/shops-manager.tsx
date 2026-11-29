@@ -209,6 +209,14 @@ export function ShopsManager() {
                               <Button type="button" size="icon" variant="ghost" title="Reactivate shop" onClick={() => void updateShop(shop, { status: "ACTIVE" })} disabled={saving}>
                                 <CheckCircle2 className="h-4 w-4" />
                               </Button>
+                            ) : shop.status === "REVOKED" ? (
+                              <Button type="button" size="icon" variant="ghost" title="Restore license" onClick={() => {
+                                if (window.confirm(`Restore ${shop.shopName}? A new activation code will be generated.`)) {
+                                  void updateShop(shop, { restore: true });
+                                }
+                              }} disabled={saving}>
+                                <CheckCircle2 className="h-4 w-4" />
+                              </Button>
                             ) : null}
                             {shop.status !== "REVOKED" && (
                               <>

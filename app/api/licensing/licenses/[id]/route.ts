@@ -43,9 +43,15 @@ export async function PATCH(
   if (!existing) {
     return NextResponse.json({ error: "License not found." }, { status: 404 });
   }
-  if (parsed.data.reissue && existing.status === "REVOKED") {
+  if (parsed.data.reissue && existing.status === "REVOKED" && !parsed.data.restore) {
     return NextResponse.json(
       { error: "Revoked licenses cannot be reissued." },
+      { status: 400 }
+    );
+  }
+  if (parsed.data.restore && existing.status !== "REVOKED") {
+    return NextResponse.json(
+      { error: "Only revoked licenses can be restored." },
       { status: 400 }
     );
   }
@@ -62,7 +68,8 @@ export async function PATCH(
   }
   const planPrice = pricing?.price ?? existing.planPrice;
   const currency = pricing?.currency ?? existing.currency;
-  const activationCode = parsed.data.reissue ? generateActivationCode() : undefined;
+  const shouldReissue = parsed.data.reissue || parsed.data.restore;
+  const activationCode = shouldReissue ? generateActivationCode() : undefined;
   const locationAddress = parsed.data.locationAddress ?? existing.locationAddress ?? undefined;
   const latitude = parsed.data.latitude ?? existing.latitude ?? undefined;
   const longitude = parsed.data.longitude ?? existing.longitude ?? undefined;
@@ -72,7 +79,7 @@ export async function PATCH(
     plan,
     planPrice: Number(planPrice),
     currency,
-    installationId: parsed.data.reissue ? "" : existing.installationId ?? "",
+    installationId: shouldReissue ? "" : existing.installationId ?? "",
     startsAt: startsAt.toISOString(),
     expiresAt: expiresAt.toISOString(),
     locationAddress,
@@ -91,8 +98,8 @@ export async function PATCH(
   const license = await prisma.license.update({
     where: { id },
     data: {
-      status: parsed.data.status ?? existing.status,
-      installationId: parsed.data.reissue ? null : existing.installationId,
+      status: parsed.data.restore ? "ACTIVE" : parsed.data.status ?? existing.status,
+      installationId: shouldReissue ? null : existing.installationId,
       shopName,
       plan,
       planPrice,
@@ -109,7 +116,11 @@ export async function PATCH(
       signature: licenseFile.signature,
       events: {
         create: {
-          type: parsed.data.reissue ? "REISSUED" : eventType,
+          type: parsed.data.restore
+            ? "RESTORED"
+            : parsed.data.reissue
+              ? "REISSUED"
+              : eventType,
           metadata: { updatedById: user.id },
         },
       },
