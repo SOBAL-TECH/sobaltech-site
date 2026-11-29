@@ -165,3 +165,18 @@ npx prisma db push
 
 The Shopee client will verify the returned license file locally using the matching
 public key, so normal shop operation does not require an internet connection.
+
+### License key setup
+
+Generate the Ed25519 key pair from the repository root:
+
+```bash
+chmod +x scripts/generate-license-keys.sh
+scripts/generate-license-keys.sh
+```
+
+The generated files are stored under the ignored `secrets/licensing/` directory.
+Keep `license-private.pem` only in SobalTech/Vercel. Put the value from
+`license-public.base64` in Shopee's `LICENSE_PUBLIC_KEY` environment variable.
+Configure `LICENSE_PRIVATE_KEY` in SobalTech's local `.env.local` and in the
+Vercel production environment; never commit either key.
