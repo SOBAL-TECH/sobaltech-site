@@ -137,3 +137,31 @@ The admin dashboard (`/admin`) allows full CMS control over:
 4. Deploy
 
 Make sure to set up a managed PostgreSQL database (Vercel Postgres, Neon, Supabase, etc.).
+
+## Licensing API
+
+SobalTech also provides the online licensing control plane for the Shopee
+offline shop application.
+
+Admin endpoints:
+
+- `GET /api/licensing/licenses` — list licenses (SUPER_ADMIN only)
+- `POST /api/licensing/licenses` — create a signed license (SUPER_ADMIN only)
+- `PATCH /api/licensing/licenses/:id` — suspend, revoke, reactivate, or renew a license (SUPER_ADMIN only)
+
+Customer activation endpoint:
+
+- `POST /api/licensing/activate` — exchange a license number and activation code for
+  the signed license file
+
+Configure `LICENSE_PRIVATE_KEY` in Vercel as an Ed25519 private key. Keep this key
+only in SobalTech; never ship it with Shopee or commit it to source control.
+
+After adding the licensing schema, apply it to the production database with:
+
+```bash
+npx prisma db push
+```
+
+The Shopee client will verify the returned license file locally using the matching
+public key, so normal shop operation does not require an internet connection.

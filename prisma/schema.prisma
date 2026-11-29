@@ -121,26 +121,26 @@ model Product {
 // ─── Projects / Portfolio ──────────────────────────────────────────────────────
 
 model Project {
-  id           String        @id @default(cuid())
-  title        String
-  slug         String        @unique
-  summary      String
-  description  String        @db.Text
-  coverImage   String?
-  images       String[]      @default([])
-  tags         String[]      @default([])
-  client       String?
-  liveUrl      String?
-  githubUrl    String?
-  status       ProjectStatus @default(COMPLETED)
-  isFeatured   Boolean       @default(false)
-  order        Int           @default(0)
-  isPublished  Boolean       @default(true)
-  completedAt  DateTime?
-  seoTitle     String?
-  seoDesc      String?
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  summary     String
+  description String        @db.Text
+  coverImage  String?
+  images      String[]      @default([])
+  tags        String[]      @default([])
+  client      String?
+  liveUrl     String?
+  githubUrl   String?
+  status      ProjectStatus @default(COMPLETED)
+  isFeatured  Boolean       @default(false)
+  order       Int           @default(0)
+  isPublished Boolean       @default(true)
+  completedAt DateTime?
+  seoTitle    String?
+  seoDesc     String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 
   @@map("projects")
 }
@@ -154,24 +154,24 @@ enum ProjectStatus {
 // ─── Blog ─────────────────────────────────────────────────────────────────────
 
 model BlogPost {
-  id          String      @id @default(cuid())
+  id          String     @id @default(cuid())
   title       String
-  slug        String      @unique
+  slug        String     @unique
   excerpt     String
-  content     String      @db.Text
+  content     String     @db.Text
   coverImage  String?
-  tags        String[]    @default([])
-  author      String      @default("SobalTech Team")
+  tags        String[]   @default([])
+  author      String     @default("SobalTech Team")
   authorImage String?
-  status      PostStatus  @default(DRAFT)
-  isFeatured  Boolean     @default(false)
-  readTime    Int         @default(5)
-  views       Int         @default(0)
+  status      PostStatus @default(DRAFT)
+  isFeatured  Boolean    @default(false)
+  readTime    Int        @default(5)
+  views       Int        @default(0)
   seoTitle    String?
   seoDesc     String?
   publishedAt DateTime?
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
 
   @@map("blog_posts")
 }
@@ -204,19 +204,19 @@ model Testimonial {
 // ─── Team ─────────────────────────────────────────────────────────────────────
 
 model TeamMember {
-  id         String   @id @default(cuid())
-  name       String
-  role       String
-  bio        String?  @db.Text
-  avatar     String?
-  email      String?
-  linkedIn   String?
-  twitter    String?
-  github     String?
-  order      Int      @default(0)
-  isPublished Boolean @default(true)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id          String   @id @default(cuid())
+  name        String
+  role        String
+  bio         String?  @db.Text
+  avatar      String?
+  email       String?
+  linkedIn    String?
+  twitter     String?
+  github      String?
+  order       Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@map("team_members")
 }
@@ -224,23 +224,23 @@ model TeamMember {
 // ─── Contact & Quotes ─────────────────────────────────────────────────────────
 
 model ContactSubmission {
-  id        String          @id @default(cuid())
+  id        String           @id @default(cuid())
   name      String
   email     String
   phone     String?
   company   String?
   subject   String
-  message   String          @db.Text
+  message   String           @db.Text
   status    SubmissionStatus @default(NEW)
-  notes     String?         @db.Text
-  createdAt DateTime        @default(now())
-  updatedAt DateTime        @updatedAt
+  notes     String?          @db.Text
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
 
   @@map("contact_submissions")
 }
 
 model QuoteRequest {
-  id          String          @id @default(cuid())
+  id          String           @id @default(cuid())
   name        String
   email       String
   phone       String?
@@ -248,12 +248,12 @@ model QuoteRequest {
   projectType String
   budget      String?
   timeline    String?
-  description String          @db.Text
-  services    String[]        @default([])
+  description String           @db.Text
+  services    String[]         @default([])
   status      SubmissionStatus @default(NEW)
-  notes       String?         @db.Text
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
+  notes       String?          @db.Text
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
 
   @@map("quote_requests")
 }
@@ -316,6 +316,56 @@ enum ApplicationStatus {
   INTERVIEWED
   OFFERED
   REJECTED
+}
+
+// ─── Licensing ───────────────────────────────────────────────────────────────
+
+model License {
+  id                 String         @id @default(cuid())
+  licenseNumber      String         @unique
+  shopName           String
+  installationId     String
+  activationCodeHash String         @db.Text
+  startsAt           DateTime
+  expiresAt          DateTime
+  features           String[]       @default([])
+  status             LicenseStatus  @default(ACTIVE)
+  payload            Json
+  signature          String         @db.Text
+  createdById        String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  events             LicenseEvent[]
+
+  @@index([installationId])
+  @@index([status])
+  @@map("licenses")
+}
+
+model LicenseEvent {
+  id        String           @id @default(cuid())
+  licenseId String
+  type      LicenseEventType
+  metadata  Json?
+  createdAt DateTime         @default(now())
+  license   License          @relation(fields: [licenseId], references: [id], onDelete: Cascade)
+
+  @@index([licenseId, createdAt])
+  @@map("license_events")
+}
+
+enum LicenseStatus {
+  ACTIVE
+  SUSPENDED
+  REVOKED
+}
+
+enum LicenseEventType {
+  CREATED
+  ACTIVATED
+  CHECKED
+  RENEWED
+  REVOKED
 }
 
 // ─── Site Settings ────────────────────────────────────────────────────────────

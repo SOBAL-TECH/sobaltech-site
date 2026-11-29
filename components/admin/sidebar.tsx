@@ -20,6 +20,7 @@ import {
   Menu,
   X,
   UserCheck,
+  KeyRound,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Team", href: "/admin/team", icon: Users },
   { label: "Careers", href: "/admin/careers", icon: UserCheck },
   { label: "Inbox", href: "/admin/inbox", icon: Mail },
+  { label: "Licensing", href: "/admin/licensing", icon: KeyRound },
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 

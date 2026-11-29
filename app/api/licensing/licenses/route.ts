@@ -1,0 +1,107 @@
+import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import {
+  generateActivationCode,
+  generateLicenseNumber,
+  hashActivationCode,
+  signLicense,
+  type LicensePayload,
+} from "@/lib/licensing/license";
+import { CreateLicenseSchema } from "@/lib/validations/licensing";
+
+export const runtime = "nodejs";
+
+async function requireSuperAdmin() {
+  const session = await auth();
+  if (!session?.user || session.user.role !== "SUPER_ADMIN") {
+    return null;
+  }
+
+  return session.user;
+}
+
+export async function GET() {
+  if (!(await requireSuperAdmin())) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  const licenses = await prisma.license.findMany({
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      licenseNumber: true,
+      shopName: true,
+      installationId: true,
+      startsAt: true,
+      expiresAt: true,
+      features: true,
+      status: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  return NextResponse.json({ data: licenses });
+}
+
+export async function POST(request: Request) {
+  const user = await requireSuperAdmin();
+  if (!user) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  const body = await request.json().catch(() => null);
+  const parsed = CreateLicenseSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Invalid license data.", details: parsed.error.flatten() },
+      { status: 400 }
+    );
+  }
+
+  const licenseNumber = generateLicenseNumber();
+  const activationCode = generateActivationCode();
+  const payload: LicensePayload = {
+    licenseNumber,
+    shopName: parsed.data.shopName,
+    installationId: parsed.data.installationId,
+    startsAt: parsed.data.startsAt.toISOString(),
+    expiresAt: parsed.data.expiresAt.toISOString(),
+    features: parsed.data.features,
+  };
+  const licenseFile = signLicense(payload);
+
+  const license = await prisma.license.create({
+    data: {
+      licenseNumber,
+      shopName: payload.shopName,
+      installationId: payload.installationId,
+      activationCodeHash: hashActivationCode(activationCode),
+      startsAt: parsed.data.startsAt,
+      expiresAt: parsed.data.expiresAt,
+      features: payload.features,
+      payload,
+      signature: licenseFile.signature,
+      createdById: user.id,
+      events: {
+        create: {
+          type: "CREATED",
+          metadata: { createdById: user.id },
+        },
+      },
+    },
+  });
+
+  return NextResponse.json(
+    {
+      data: {
+        id: license.id,
+        licenseNumber,
+        activationCode,
+        licenseFile,
+      },
+    },
+    { status: 201 }
+  );
+}

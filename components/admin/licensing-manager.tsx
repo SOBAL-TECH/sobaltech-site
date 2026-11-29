@@ -1,0 +1,452 @@
+"use client";
+
+import * as React from "react";
+import {
+  CheckCircle2,
+  Copy,
+  Download,
+  KeyRound,
+  Loader2,
+  Plus,
+  RefreshCw,
+  ShieldAlert,
+  ShieldOff,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+type LicenseStatus = "ACTIVE" | "SUSPENDED" | "REVOKED";
+
+type License = {
+  id: string;
+  licenseNumber: string;
+  shopName: string;
+  installationId: string;
+  startsAt: string;
+  expiresAt: string;
+  features: string[];
+  status: LicenseStatus;
+  createdAt: string;
+};
+
+type CreatedLicense = {
+  licenseNumber: string;
+  activationCode?: string;
+  licenseFile: {
+    payload: Record<string, unknown>;
+    signature: string;
+  };
+};
+
+const FEATURES = ["sales", "inventory", "receipts", "reports", "purchases", "pharmacy"];
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("en-GH", {
+    dateStyle: "medium",
+  }).format(new Date(value));
+}
+
+function statusClass(status: LicenseStatus) {
+  if (status === "ACTIVE") return "border-emerald-500/20 bg-emerald-500/10 text-emerald-600";
+  if (status === "SUSPENDED") return "border-amber-500/20 bg-amber-500/10 text-amber-600";
+  return "border-destructive/20 bg-destructive/10 text-destructive";
+}
+
+export function LicensingManager() {
+  const [licenses, setLicenses] = React.useState<License[]>([]);
+  const [loading, setLoading] = React.useState(true);
+  const [saving, setSaving] = React.useState(false);
+  const [error, setError] = React.useState("");
+  const [notice, setNotice] = React.useState("");
+  const [created, setCreated] = React.useState<CreatedLicense | null>(null);
+  const [form, setForm] = React.useState({
+    shopName: "",
+    installationId: "",
+    startsAt: new Date().toISOString().slice(0, 10),
+    expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10),
+    features: ["sales", "inventory", "receipts", "reports"],
+  });
+
+  const loadLicenses = React.useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch("/api/licensing/licenses", { cache: "no-store" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not load licenses.");
+      setLicenses(result.data);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not load licenses.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  React.useEffect(() => {
+    void loadLicenses();
+  }, [loadLicenses]);
+
+  function toggleFeature(feature: string) {
+    setForm((current) => ({
+      ...current,
+      features: current.features.includes(feature)
+        ? current.features.filter((item) => item !== feature)
+        : [...current.features, feature],
+    }));
+  }
+
+  async function createLicense(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/licensing/licenses", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not create license.");
+      setCreated(result.data);
+      setNotice("License created. Save the activation code and license file securely.");
+      setForm((current) => ({ ...current, shopName: "", installationId: "" }));
+      await loadLicenses();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not create license.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function updateLicense(
+    license: License,
+    update: { status?: LicenseStatus; expiresAt?: string }
+  ) {
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch(`/api/licensing/licenses/${license.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(update),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not update license.");
+      if (result.data?.licenseFile) {
+        setCreated({
+          licenseNumber: result.data.licenseNumber,
+          licenseFile: result.data.licenseFile,
+        });
+      }
+      setNotice(`${license.licenseNumber} updated.`);
+      await loadLicenses();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not update license.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function downloadLicense() {
+    if (!created) return;
+    const blob = new Blob([JSON.stringify(created.licenseFile, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `${created.licenseNumber}.json`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function copy(value: string, message: string) {
+    await navigator.clipboard.writeText(value);
+    setNotice(message);
+  }
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <div className="flex items-center gap-2">
+          <KeyRound className="h-5 w-5 text-brand-500" />
+          <h1 className="text-2xl font-bold tracking-tight">Licensing</h1>
+        </div>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Create and manage activations for Shopee customer installations.
+        </p>
+      </div>
+
+      {error && (
+        <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+          {error}
+        </div>
+      )}
+      {notice && (
+        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 text-sm text-emerald-700">
+          {notice}
+        </div>
+      )}
+
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <Plus className="h-4 w-4" />
+              Create shop license
+            </CardTitle>
+            <CardDescription>
+              Generate a one-time activation code and an offline license file.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form className="space-y-4" onSubmit={createLicense}>
+              <div className="space-y-2">
+                <Label htmlFor="shopName">Shop name</Label>
+                <Input
+                  id="shopName"
+                  required
+                  value={form.shopName}
+                  onChange={(event) => setForm({ ...form, shopName: event.target.value })}
+                  placeholder="Accra Family Pharmacy"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="installationId">Installation ID</Label>
+                <Input
+                  id="installationId"
+                  required
+                  value={form.installationId}
+                  onChange={(event) =>
+                    setForm({ ...form, installationId: event.target.value })
+                  }
+                  placeholder="Generated by Shopee during setup"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                  <Label htmlFor="startsAt">Starts</Label>
+                  <Input
+                    id="startsAt"
+                    type="date"
+                    required
+                    value={form.startsAt}
+                    onChange={(event) => setForm({ ...form, startsAt: event.target.value })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="expiresAt">Expires</Label>
+                  <Input
+                    id="expiresAt"
+                    type="date"
+                    required
+                    value={form.expiresAt}
+                    onChange={(event) => setForm({ ...form, expiresAt: event.target.value })}
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label>Enabled features</Label>
+                <div className="flex flex-wrap gap-2">
+                  {FEATURES.map((feature) => {
+                    const selected = form.features.includes(feature);
+                    return (
+                      <button
+                        key={feature}
+                        type="button"
+                        onClick={() => toggleFeature(feature)}
+                        className={`rounded-full border px-3 py-1 text-xs transition ${
+                          selected
+                            ? "border-brand-500 bg-brand-500/10 text-brand-600"
+                            : "border-border text-muted-foreground hover:bg-muted"
+                        }`}
+                      >
+                        {feature}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <Button className="w-full gap-2" disabled={saving}>
+                {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
+                Generate license
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Latest activation package</CardTitle>
+            <CardDescription>
+              Send both the activation code and JSON license file to the shop owner.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {created ? (
+              <div className="space-y-4">
+                <div className="rounded-lg border bg-muted/40 p-4">
+                  <p className="text-xs text-muted-foreground">License number</p>
+                  <p className="mt-1 font-mono text-sm">{created.licenseNumber}</p>
+                </div>
+                {created.activationCode && (
+                  <div className="space-y-2">
+                    <Label>Activation code</Label>
+                    <div className="flex gap-2">
+                      <Input readOnly value={created.activationCode} className="font-mono" />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() =>
+                          void copy(created.activationCode!, "Activation code copied.")
+                        }
+                      >
+                        <Copy className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+                <Button type="button" variant="outline" className="w-full gap-2" onClick={downloadLicense}>
+                  <Download className="h-4 w-4" />
+                  Download license file
+                </Button>
+              </div>
+            ) : (
+              <div className="flex min-h-48 flex-col items-center justify-center rounded-lg border border-dashed text-center">
+                <KeyRound className="mb-3 h-8 w-8 text-muted-foreground/50" />
+                <p className="text-sm font-medium">No license generated yet</p>
+                <p className="mt-1 max-w-xs text-xs text-muted-foreground">
+                  Generate a license after receiving the installation ID from Shopee.
+                </p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader className="flex-row items-center justify-between space-y-0">
+          <div>
+            <CardTitle className="text-base">Customer installations</CardTitle>
+            <CardDescription>{licenses.length} license(s) registered</CardDescription>
+          </div>
+          <Button type="button" variant="outline" size="sm" onClick={() => void loadLicenses()} disabled={loading}>
+            <RefreshCw className={`mr-2 h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+            Refresh
+          </Button>
+        </CardHeader>
+        <CardContent>
+          {loading ? (
+            <div className="flex justify-center py-10">
+              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            </div>
+          ) : licenses.length === 0 ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">No licenses created yet.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[760px] text-left text-sm">
+                <thead className="border-b text-xs text-muted-foreground">
+                  <tr>
+                    <th className="pb-3 font-medium">Shop</th>
+                    <th className="pb-3 font-medium">License</th>
+                    <th className="pb-3 font-medium">Validity</th>
+                    <th className="pb-3 font-medium">Status</th>
+                    <th className="pb-3 text-right font-medium">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  {licenses.map((license) => (
+                    <tr key={license.id}>
+                      <td className="py-4">
+                        <p className="font-medium">{license.shopName}</p>
+                        <p className="font-mono text-xs text-muted-foreground">{license.installationId}</p>
+                      </td>
+                      <td className="py-4 font-mono text-xs">{license.licenseNumber}</td>
+                      <td className="py-4 text-xs text-muted-foreground">
+                        {formatDate(license.startsAt)} – {formatDate(license.expiresAt)}
+                      </td>
+                      <td className="py-4">
+                        <Badge variant="outline" className={statusClass(license.status)}>
+                          {license.status}
+                        </Badge>
+                      </td>
+                      <td className="py-4">
+                        <div className="flex justify-end gap-2">
+                          {license.status === "ACTIVE" ? (
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className="gap-1.5"
+                              onClick={() => void updateLicense(license, { status: "SUSPENDED" })}
+                              disabled={saving}
+                            >
+                              <ShieldAlert className="h-3.5 w-3.5" />
+                              Suspend
+                            </Button>
+                          ) : license.status === "SUSPENDED" ? (
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className="gap-1.5"
+                              onClick={() => void updateLicense(license, { status: "ACTIVE" })}
+                              disabled={saving}
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              Activate
+                            </Button>
+                          ) : null}
+                          {license.status !== "REVOKED" && (
+                            <>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                className="gap-1.5"
+                                onClick={() => {
+                                  const nextExpiry = new Date(license.expiresAt);
+                                  nextExpiry.setFullYear(nextExpiry.getFullYear() + 1);
+                                  void updateLicense(license, {
+                                    expiresAt: nextExpiry.toISOString().slice(0, 10),
+                                  });
+                                }}
+                                disabled={saving}
+                              >
+                                <RefreshCw className="h-3.5 w-3.5" />
+                                Renew
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                className="gap-1.5 text-destructive hover:text-destructive"
+                                onClick={() => void updateLicense(license, { status: "REVOKED" })}
+                                disabled={saving}
+                              >
+                                <ShieldOff className="h-3.5 w-3.5" />
+                                Revoke
+                              </Button>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
