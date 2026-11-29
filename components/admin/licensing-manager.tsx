@@ -223,7 +223,11 @@ export function LicensingManager() {
           licenseFile: result.data.licenseFile,
         });
       }
-      setNotice(`${license.licenseNumber} updated.`);
+      if (result.data?.activationCode) {
+        await copy(result.data.activationCode, "New activation code copied.");
+      } else {
+        setNotice(`${license.licenseNumber} updated.`);
+      }
       await loadLicenses();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not update license.");
