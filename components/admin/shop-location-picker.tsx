@@ -16,11 +16,14 @@ type Props = {
 
 export function ShopLocationPicker({ address, latitude, longitude, onChange }: Props) {
   const mapElement = React.useRef<HTMLDivElement>(null);
+  const inputElement = React.useRef<HTMLInputElement>(null);
   const map = React.useRef<google.maps.Map | null>(null);
   const marker = React.useRef<google.maps.Marker | null>(null);
   const geocoder = React.useRef<google.maps.Geocoder | null>(null);
+  const autocomplete = React.useRef<google.maps.places.Autocomplete | null>(null);
   const [query, setQuery] = React.useState(address);
   const [error, setError] = React.useState("");
+  const queryRef = React.useRef(query);
   const defaultCenter = { lat: 5.6037, lng: -0.187 };
 
   const setLocation = React.useCallback(
@@ -29,12 +32,14 @@ export function ShopLocationPicker({ address, latitude, longitude, onChange }: P
       marker.current.setPosition(position);
       map.current.panTo(position);
       map.current.setZoom(16);
-      const nextAddress = formattedAddress ?? address;
+      const nextAddress = formattedAddress ?? queryRef.current;
       setQuery(nextAddress);
       onChange({ address: nextAddress, latitude: position.lat, longitude: position.lng });
     },
-    [address, onChange]
+    [onChange]
   );
+
+  queryRef.current = query;
 
   React.useEffect(() => {
     let active = true;
@@ -45,7 +50,7 @@ export function ShopLocationPicker({ address, latitude, longitude, onChange }: P
     }
 
     setOptions({ key: apiKey, v: "weekly" });
-    importLibrary("maps")
+    Promise.all([importLibrary("maps"), importLibrary("places")])
       .then(() => {
         if (!active || !mapElement.current) return;
         const center = latitude !== null && longitude !== null
@@ -60,6 +65,24 @@ export function ShopLocationPicker({ address, latitude, longitude, onChange }: P
         });
         marker.current = new google.maps.Marker({ map: map.current, position: center, draggable: true });
         geocoder.current = new google.maps.Geocoder();
+        if (inputElement.current) {
+          autocomplete.current = new google.maps.places.Autocomplete(inputElement.current, {
+            fields: ["formatted_address", "geometry", "name"],
+          });
+          autocomplete.current.addListener("place_changed", () => {
+            const place = autocomplete.current?.getPlace();
+            const position = place?.geometry?.location;
+            if (!position) {
+              setError("Select a location with a map position from the suggestions.");
+              return;
+            }
+            setError("");
+            setLocation(
+              position.toJSON(),
+              place.formatted_address ?? place.name ?? queryRef.current
+            );
+          });
+        }
         map.current.addListener("click", (event: google.maps.MapMouseEvent) => {
           if (event.latLng) setLocation(event.latLng.toJSON());
         });
@@ -72,6 +95,7 @@ export function ShopLocationPicker({ address, latitude, longitude, onChange }: P
 
     return () => {
       active = false;
+    autocomplete.current = null;
     };
   }, [latitude, longitude, setLocation]);
 
@@ -106,7 +130,7 @@ export function ShopLocationPicker({ address, latitude, longitude, onChange }: P
     <div className="space-y-3">
       <Label>Shop location</Label>
       <form className="flex gap-2" onSubmit={searchLocation}>
-        <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search address or landmark" />
+        <Input ref={inputElement} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search address or landmark" />
         <Button type="submit" variant="outline" size="icon" title="Search location">
           <Search className="h-4 w-4" />
         </Button>
