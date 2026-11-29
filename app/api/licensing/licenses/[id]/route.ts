@@ -48,6 +48,8 @@ export async function PATCH(
     licenseNumber: existing.licenseNumber,
     shopName: existing.shopName,
     plan: existing.plan,
+    planPrice: Number(existing.planPrice),
+    currency: existing.currency,
     installationId: existing.installationId ?? "",
     startsAt: startsAt.toISOString(),
     expiresAt: expiresAt.toISOString(),

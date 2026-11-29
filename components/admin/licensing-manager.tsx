@@ -28,6 +28,8 @@ type License = {
   licenseNumber: string;
   shopName: string;
   plan: LicensePlan;
+  planPrice: number;
+  currency: string;
   installationId: string | null;
   startsAt: string;
   expiresAt: string;
@@ -69,6 +71,13 @@ export function LicensingManager() {
   const [error, setError] = React.useState("");
   const [notice, setNotice] = React.useState("");
   const [created, setCreated] = React.useState<CreatedLicense | null>(null);
+  const [pricing, setPricing] = React.useState<Record<LicensePlan, { price: number; currency: string }>>({
+    REGULAR: { price: 0, currency: "GHS" },
+    PREMIUM: { price: 0, currency: "GHS" },
+    ENTERPRISE: { price: 0, currency: "GHS" },
+    CUSTOM: { price: 0, currency: "GHS" },
+  });
+  const [pricingSaving, setPricingSaving] = React.useState("");
   const [form, setForm] = React.useState({
     shopName: "",
     plan: "REGULAR" as LicensePlan,
@@ -100,6 +109,37 @@ export function LicensingManager() {
   React.useEffect(() => {
     void loadLicenses();
   }, [loadLicenses]);
+
+  React.useEffect(() => {
+    fetch("/api/licensing/plans", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((result) => {
+        if (result.data) {
+          setPricing(
+            Object.fromEntries(
+              result.data.map((item: { plan: LicensePlan; price: number; currency: string }) => [
+                item.plan,
+                { price: item.price, currency: item.currency },
+              ])
+            ) as Record<LicensePlan, { price: number; currency: string }>
+          );
+        }
+      })
+      .catch(() => undefined);
+  }, []);
+
+  async function savePricing(plan: LicensePlan) {
+    setPricingSaving(plan);
+    try {
+      await fetch("/api/licensing/plans", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan, ...pricing[plan] }),
+      });
+    } finally {
+      setPricingSaving("");
+    }
+  }
 
   function toggleFeature(feature: string) {
     setForm((current) => ({
@@ -222,6 +262,47 @@ export function LicensingManager() {
       )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <Card className="xl:col-span-2">
+          <CardHeader>
+            <CardTitle className="text-base">Plan pricing</CardTitle>
+            <CardDescription>Set the price used when new licenses are created. Existing licenses keep their original price.</CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {(["REGULAR", "PREMIUM", "ENTERPRISE", "CUSTOM"] as LicensePlan[]).map((plan) => (
+              <div key={plan} className="space-y-2 rounded-lg border p-3">
+                <p className="text-sm font-medium">{plan}</p>
+                <div className="flex gap-2">
+                  <Input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={pricing[plan].price}
+                    onChange={(event) =>
+                      setPricing((current) => ({
+                        ...current,
+                        [plan]: { ...current[plan], price: Number(event.target.value) },
+                      }))
+                    }
+                  />
+                  <Input
+                    className="w-20"
+                    maxLength={3}
+                    value={pricing[plan].currency}
+                    onChange={(event) =>
+                      setPricing((current) => ({
+                        ...current,
+                        [plan]: { ...current[plan], currency: event.target.value.toUpperCase() },
+                      }))
+                    }
+                  />
+                </div>
+                <Button type="button" size="sm" variant="outline" onClick={() => void savePricing(plan)} disabled={pricingSaving === plan}>
+                  {pricingSaving === plan ? "Saving..." : "Save price"}
+                </Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
@@ -259,6 +340,9 @@ export function LicensingManager() {
                 </select>
                 <p className="text-xs text-muted-foreground">
                   The plan controls the default features included in the Shopee license.
+                </p>
+                <p className="text-sm font-medium text-brand-600">
+                  {pricing[form.plan].currency} {pricing[form.plan].price.toFixed(2)}
                 </p>
               </div>
               <ShopLocationPicker
@@ -427,7 +511,7 @@ export function LicensingManager() {
                         )}
                       </td>
                       <td className="py-4 text-xs font-medium">
-                        {license.plan}
+                        {license.plan} · {license.currency} {license.planPrice.toFixed(2)}
                       </td>
                       <td className="py-4 font-mono text-xs">{license.licenseNumber}</td>
                       <td className="py-4 text-xs text-muted-foreground">

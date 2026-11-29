@@ -51,6 +51,8 @@ export async function POST(request: Request) {
       licenseNumber: license.licenseNumber,
       shopName: license.shopName,
       plan: license.plan,
+      planPrice: Number(license.planPrice),
+      currency: license.currency,
       installationId: parsed.data.installationId,
       startsAt: license.startsAt.toISOString(),
       expiresAt: license.expiresAt.toISOString(),

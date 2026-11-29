@@ -325,6 +325,8 @@ model License {
   licenseNumber      String         @unique
   shopName           String
   plan               LicensePlan    @default(REGULAR)
+  planPrice          Decimal        @default(0) @db.Decimal(12, 2)
+  currency           String         @default("GHS")
   installationId     String?
   activationCodeHash String         @db.Text
   startsAt           DateTime
@@ -344,6 +346,17 @@ model License {
   @@index([installationId])
   @@index([status])
   @@map("licenses")
+}
+
+model LicensePlanPricing {
+  id        String      @id @default(cuid())
+  plan      LicensePlan @unique
+  price     Decimal     @default(0) @db.Decimal(12, 2)
+  currency  String      @default("GHS")
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@map("license_plan_pricing")
 }
 
 model LicenseEvent {

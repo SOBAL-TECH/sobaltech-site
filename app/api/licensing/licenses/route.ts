@@ -33,6 +33,8 @@ export async function GET() {
       licenseNumber: true,
       shopName: true,
       plan: true,
+      planPrice: true,
+      currency: true,
       installationId: true,
       startsAt: true,
       expiresAt: true,
@@ -66,10 +68,21 @@ export async function POST(request: Request) {
 
   const licenseNumber = generateLicenseNumber();
   const activationCode = generateActivationCode();
+  const pricing = await prisma.licensePlanPricing.findUnique({
+    where: { plan: parsed.data.plan },
+  });
+  if (!pricing) {
+    return NextResponse.json(
+      { error: "Configure the selected plan price before creating a license." },
+      { status: 400 }
+    );
+  }
   const payload: LicensePayload = {
     licenseNumber,
     shopName: parsed.data.shopName,
     plan: parsed.data.plan,
+    planPrice: Number(pricing.price),
+    currency: pricing.currency,
     installationId: "",
     startsAt: parsed.data.startsAt.toISOString(),
     expiresAt: parsed.data.expiresAt.toISOString(),
@@ -85,6 +98,8 @@ export async function POST(request: Request) {
       licenseNumber,
       shopName: payload.shopName,
       plan: payload.plan,
+      planPrice: pricing.price,
+      currency: pricing.currency,
       installationId: null,
       activationCodeHash: hashActivationCode(activationCode),
       startsAt: parsed.data.startsAt,

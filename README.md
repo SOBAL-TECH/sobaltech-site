@@ -160,6 +160,10 @@ licensing page supports address search, current-location detection, and clicking
 or dragging the marker on Google Maps. Restrict `GOOGLE_MAPS_API_KEY` by allowed
 HTTP referrers and Maps APIs in Google Cloud Console.
 
+Plan prices and currencies are managed from the Licensing page. Each license
+stores a price snapshot, so changing a plan price affects only newly created
+licenses.
+
 Configure `LICENSE_PRIVATE_KEY` in Vercel as an Ed25519 private key. Keep this key
 only in SobalTech; never ship it with Shopee or commit it to source control.
 

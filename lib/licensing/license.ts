@@ -9,6 +9,8 @@ export type LicensePayload = {
   licenseNumber: string;
   shopName: string;
   plan: "REGULAR" | "PREMIUM" | "ENTERPRISE" | "CUSTOM";
+  planPrice?: number;
+  currency?: string;
   installationId: string;
   startsAt: string;
   expiresAt: string;
@@ -28,6 +30,8 @@ function canonicalize(payload: LicensePayload): string {
     licenseNumber: payload.licenseNumber,
     shopName: payload.shopName,
     plan: payload.plan,
+    planPrice: payload.planPrice ?? null,
+    currency: payload.currency ?? null,
     installationId: payload.installationId,
     startsAt: payload.startsAt,
     expiresAt: payload.expiresAt,

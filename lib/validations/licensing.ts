@@ -18,6 +18,11 @@ export const CreateLicenseSchema = z
     path: ["expiresAt"],
   });
 
+export const UpdatePlanPricingSchema = z.object({
+  price: z.coerce.number().min(0).max(999999999),
+  currency: z.string().trim().regex(/^[A-Z]{3}$/),
+});
+
 export const ActivateLicenseSchema = z.object({
   licenseNumber: z.string().trim().min(1).max(100),
   activationCode: z.string().trim().min(8).max(100),
