@@ -41,15 +41,25 @@ export async function PATCH(
 
   const startsAt = parsed.data.startsAt ?? existing.startsAt;
   const expiresAt = parsed.data.expiresAt ?? existing.expiresAt;
+  const shopName = parsed.data.shopName ?? existing.shopName;
+  const plan = parsed.data.plan ?? existing.plan;
+  const pricing = parsed.data.plan
+    ? await prisma.licensePlanPricing.findUnique({ where: { plan: parsed.data.plan } })
+    : null;
+  if (parsed.data.plan && !pricing) {
+    return NextResponse.json({ error: "The selected plan has no configured price." }, { status: 400 });
+  }
+  const planPrice = pricing?.price ?? existing.planPrice;
+  const currency = pricing?.currency ?? existing.currency;
   const locationAddress = parsed.data.locationAddress ?? existing.locationAddress ?? undefined;
   const latitude = parsed.data.latitude ?? existing.latitude ?? undefined;
   const longitude = parsed.data.longitude ?? existing.longitude ?? undefined;
   const payload: LicensePayload = {
     licenseNumber: existing.licenseNumber,
-    shopName: existing.shopName,
-    plan: existing.plan,
-    planPrice: Number(existing.planPrice),
-    currency: existing.currency,
+    shopName,
+    plan,
+    planPrice: Number(planPrice),
+    currency,
     installationId: existing.installationId ?? "",
     startsAt: startsAt.toISOString(),
     expiresAt: expiresAt.toISOString(),
@@ -70,6 +80,10 @@ export async function PATCH(
     where: { id },
     data: {
       status: parsed.data.status ?? existing.status,
+      shopName,
+      plan,
+      planPrice,
+      currency,
       startsAt,
       expiresAt,
       locationAddress,

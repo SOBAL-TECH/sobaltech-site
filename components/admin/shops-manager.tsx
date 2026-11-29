@@ -1,12 +1,20 @@
 "use client";
 
 import * as React from "react";
-import { List, Loader2, Map, MapPin, Search, Store } from "lucide-react";
+import { CheckCircle2, Edit3, List, Loader2, Map, MapPin, RefreshCw, Search, ShieldAlert, ShieldOff, Store } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ShopsMap, type ShopMapItem } from "@/components/admin/shops-map";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 type Shop = ShopMapItem & {
   licenseNumber: string;
@@ -38,17 +46,56 @@ export function ShopsManager() {
   const [plan, setPlan] = React.useState("ALL");
   const [status, setStatus] = React.useState("ALL");
   const [view, setView] = React.useState<"list" | "map">("list");
+  const [editing, setEditing] = React.useState<Shop | null>(null);
+  const [editForm, setEditForm] = React.useState({ shopName: "", plan: "REGULAR", expiresAt: "" });
+  const [saving, setSaving] = React.useState(false);
+
+  const loadShops = React.useCallback(async () => {
+    setLoading(true);
+    try {
+      const response = await fetch("/api/licensing/licenses", { cache: "no-store" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not load shops.");
+      setShops(result.data);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not load shops.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   React.useEffect(() => {
-    fetch("/api/licensing/licenses", { cache: "no-store" })
-      .then(async (response) => {
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error ?? "Could not load shops.");
-        setShops(result.data);
-      })
-      .catch((caught) => setError(caught instanceof Error ? caught.message : "Could not load shops."))
-      .finally(() => setLoading(false));
-  }, []);
+    void loadShops();
+  }, [loadShops]);
+
+  function beginEdit(shop: Shop) {
+    setEditing(shop);
+    setEditForm({
+      shopName: shop.shopName,
+      plan: shop.plan,
+      expiresAt: shop.expiresAt.slice(0, 10),
+    });
+  }
+
+  async function updateShop(shop: Shop, update: Record<string, unknown>) {
+    setSaving(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/licensing/licenses/${shop.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(update),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not update shop.");
+      setEditing(null);
+      await loadShops();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not update shop.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   const filtered = shops.filter((shop) => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -122,6 +169,7 @@ export function ShopsManager() {
                       <th className="pb-3 font-medium">Status</th>
                       <th className="pb-3 font-medium">Validity</th>
                       <th className="pb-3 font-medium">Location</th>
+                      <th className="pb-3 text-right font-medium">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y">
@@ -142,6 +190,38 @@ export function ShopsManager() {
                             <span className="mt-1 flex items-center gap-1"><MapPin className="h-3 w-3" /> Mapped</span>
                           )}
                         </td>
+                        <td className="py-4">
+                          <div className="flex justify-end gap-1">
+                            <Button type="button" size="icon" variant="ghost" title="Edit shop" onClick={() => beginEdit(shop)} disabled={saving}>
+                              <Edit3 className="h-4 w-4" />
+                            </Button>
+                            {shop.status === "ACTIVE" ? (
+                              <Button type="button" size="icon" variant="ghost" title="Suspend shop" onClick={() => void updateShop(shop, { status: "SUSPENDED" })} disabled={saving}>
+                                <ShieldAlert className="h-4 w-4" />
+                              </Button>
+                            ) : shop.status === "SUSPENDED" ? (
+                              <Button type="button" size="icon" variant="ghost" title="Reactivate shop" onClick={() => void updateShop(shop, { status: "ACTIVE" })} disabled={saving}>
+                                <CheckCircle2 className="h-4 w-4" />
+                              </Button>
+                            ) : null}
+                            {shop.status !== "REVOKED" && (
+                              <>
+                                <Button type="button" size="icon" variant="ghost" title="Renew one year" onClick={() => {
+                                  const expiry = new Date(shop.expiresAt);
+                                  expiry.setFullYear(expiry.getFullYear() + 1);
+                                  void updateShop(shop, { expiresAt: expiry.toISOString().slice(0, 10) });
+                                }} disabled={saving}>
+                                  <RefreshCw className="h-4 w-4" />
+                                </Button>
+                                <Button type="button" size="icon" variant="ghost" title="Revoke shop" className="text-destructive hover:text-destructive" onClick={() => {
+                                  if (window.confirm(`Revoke ${shop.shopName}?`)) void updateShop(shop, { status: "REVOKED" });
+                                }} disabled={saving}>
+                                  <ShieldOff className="h-4 w-4" />
+                                </Button>
+                              </>
+                            )}
+                          </div>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -151,6 +231,27 @@ export function ShopsManager() {
           </CardContent>
         </Card>
       )}
+      <Dialog open={editing !== null} onOpenChange={(open) => !open && setEditing(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit shop</DialogTitle>
+            <DialogDescription>Update the shop record and license plan.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <Input value={editForm.shopName} onChange={(event) => setEditForm({ ...editForm, shopName: event.target.value })} placeholder="Shop name" />
+            <select className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={editForm.plan} onChange={(event) => setEditForm({ ...editForm, plan: event.target.value })}>
+              {plans.filter((item) => item !== "ALL").map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+            <Input type="date" value={editForm.expiresAt} onChange={(event) => setEditForm({ ...editForm, expiresAt: event.target.value })} />
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => setEditing(null)}>Cancel</Button>
+            <Button type="button" disabled={saving || !editing} onClick={() => editing && void updateShop(editing, editForm)}>
+              {saving ? "Saving..." : "Save changes"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
