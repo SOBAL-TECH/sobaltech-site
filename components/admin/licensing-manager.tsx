@@ -8,6 +8,7 @@ import {
   KeyRound,
   Loader2,
   MapPin,
+  MoreHorizontal,
   Plus,
   RefreshCw,
   ShieldAlert,
@@ -19,6 +20,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ShopLocationPicker } from "@/components/admin/shop-location-picker";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 type LicenseStatus = "ACTIVE" | "SUSPENDED" | "REVOKED";
 type LicensePlan = "REGULAR" | "PREMIUM" | "ENTERPRISE" | "CUSTOM";
@@ -434,11 +441,35 @@ export function LicensingManager() {
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Latest activation package</CardTitle>
-            <CardDescription>
-              Send the activation code to the shop owner. No installation ID is required.
-            </CardDescription>
+          <CardHeader className="flex-row items-start justify-between space-y-0">
+            <div>
+              <CardTitle className="text-base">Latest activation package</CardTitle>
+              <CardDescription>
+                Send the activation code to the shop owner. No installation ID is required.
+              </CardDescription>
+            </div>
+            {created && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button type="button" size="icon" variant="outline" aria-label="License actions">
+                    <MoreHorizontal className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {created.activationCode && (
+                    <DropdownMenuItem onSelect={() => void copy(created.activationCode!, "Activation code copied.")}>
+                      <Copy /> Copy activation
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem onSelect={() => void copy(JSON.stringify(created.licenseFile, null, 2), "License file copied.")}>
+                    <Copy /> Copy license file
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={downloadLicense}>
+                    <Download /> Download license
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </CardHeader>
           <CardContent>
             {created ? (
@@ -450,36 +481,9 @@ export function LicensingManager() {
                 {created.activationCode && (
                   <div className="space-y-2">
                     <Label>Activation code</Label>
-                    <div className="flex gap-2">
-                      <Input readOnly value={created.activationCode} className="font-mono" />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="shrink-0 gap-2"
-                        onClick={() => void copy(created.activationCode!, "Activation code copied.")}
-                      >
-                        <Copy className="h-4 w-4" />
-                        Copy activation
-                      </Button>
-                    </div>
+                    <Input readOnly value={created.activationCode} className="font-mono" />
                   </div>
                 )}
-                <div className="grid gap-2 sm:grid-cols-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full gap-2"
-                    onClick={() => void copy(JSON.stringify(created.licenseFile, null, 2), "License copied.")}
-                  >
-                    <Copy className="h-4 w-4" />
-                    Copy license file
-                  </Button>
-                  <Button type="button" variant="outline" className="w-full gap-2" onClick={downloadLicense}>
-                    <Download className="h-4 w-4" />
-                    Download license
-                  </Button>
-                </div>
               </div>
             ) : (
               <div className="flex min-h-48 flex-col items-center justify-center rounded-lg border border-dashed text-center">
