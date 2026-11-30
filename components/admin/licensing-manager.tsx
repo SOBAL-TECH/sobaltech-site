@@ -226,7 +226,12 @@ export function LicensingManager() {
         });
       }
       if (result.data?.activationCode) {
-        await copy(result.data.activationCode, "New activation code copied.");
+        await copy(
+          result.data.licenseFile?.activationCode
+            ? JSON.stringify(result.data.licenseFile, null, 2)
+            : result.data.activationCode,
+          "Complete activation package copied."
+        );
       } else {
         setNotice(`${license.licenseNumber} updated.`);
       }
@@ -577,9 +582,6 @@ export function LicensingManager() {
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                              <DropdownMenuItem onSelect={() => void copy(JSON.stringify(license.licenseFile, null, 2), "License file copied.")}>
-                                <Copy /> Copy license file
-                              </DropdownMenuItem>
                               {license.status === "ACTIVE" ? (
                                 <DropdownMenuItem onSelect={() => void updateLicense(license, { status: "SUSPENDED" })}>
                                   <ShieldAlert /> Suspend
@@ -596,7 +598,7 @@ export function LicensingManager() {
                               {license.status !== "REVOKED" && (
                                 <>
                                   <DropdownMenuItem onSelect={() => void updateLicense(license, { reissue: true })}>
-                                    <KeyRound /> Reissue activation
+                                    <KeyRound /> Generate activation package
                                   </DropdownMenuItem>
                                   <DropdownMenuItem onSelect={() => {
                                     const nextExpiry = new Date(license.expiresAt);

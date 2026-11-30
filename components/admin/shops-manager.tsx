@@ -129,10 +129,13 @@ export function ShopsManager() {
       if (!response.ok) throw new Error(result.error ?? "Could not update shop.");
       setEditing(null);
       if (result.data?.activationCode) {
-        const copied = await copyActivationCode(result.data.activationCode);
+        const packageValue = result.data.licenseFile?.activationCode
+          ? JSON.stringify(result.data.licenseFile, null, 2)
+          : result.data.activationCode;
+        const copied = await copyActivationCode(packageValue);
         setNotice(copied
-          ? "New activation code copied. Use it on the new machine."
-          : `New activation code: ${result.data.activationCode}. Clipboard access was blocked; copy it manually.`);
+          ? "Complete activation package copied. Use it on the new machine."
+          : "Clipboard access was blocked; copy the activation package manually.");
       }
       await loadShops();
     } catch (caught) {
@@ -248,13 +251,6 @@ export function ShopsManager() {
                                 <DropdownMenuItem onSelect={() => beginEdit(shop)}>
                                   <Edit3 /> Edit shop
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onSelect={() => {
-                                  void copyActivationCode(JSON.stringify(shop.licenseFile, null, 2)).then((copied) => {
-                                    setNotice(copied ? "License file copied." : "Clipboard access was blocked; select the license file manually.");
-                                  });
-                                }}>
-                                  <KeyRound /> Copy license file
-                                </DropdownMenuItem>
                                 {shop.status === "ACTIVE" ? (
                                   <DropdownMenuItem onSelect={() => void updateShop(shop, { status: "SUSPENDED" })}>
                                     <ShieldAlert /> Suspend shop
@@ -279,7 +275,7 @@ export function ShopsManager() {
                                         void updateShop(shop, { reissue: true });
                                       }
                                     }}>
-                                      <KeyRound /> Reissue activation
+                                      <KeyRound /> Generate activation package
                                     </DropdownMenuItem>
                                     <DropdownMenuItem onSelect={() => {
                                       const expiry = new Date(shop.expiresAt);
