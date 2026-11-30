@@ -38,6 +38,7 @@ type License = {
   planPrice: number;
   currency: string;
   installationId: string | null;
+  activationCode?: string | null;
   startsAt: string;
   expiresAt: string;
   locationAddress?: string | null;
@@ -582,7 +583,16 @@ export function LicensingManager() {
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                              <DropdownMenuItem onSelect={() => void copy(JSON.stringify(license.licenseFile, null, 2), "License file copied.")}>
+                              <DropdownMenuItem onSelect={() => {
+                                if (!license.activationCode) {
+                                  void updateLicense(license, { reissue: true });
+                                  return;
+                                }
+                                void copy(JSON.stringify({
+                                  ...license.licenseFile,
+                                  activationCode: license.activationCode,
+                                }, null, 2), "License package copied.");
+                              }}>
                                 <Copy /> Copy license file
                               </DropdownMenuItem>
                               {license.status === "ACTIVE" ? (

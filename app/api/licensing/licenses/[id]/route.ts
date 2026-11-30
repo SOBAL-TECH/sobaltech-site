@@ -105,7 +105,10 @@ export async function PATCH(
       planPrice,
       currency,
       ...(activationCode
-        ? { activationCodeHash: hashActivationCode(activationCode) }
+        ? {
+            activationCodeHash: hashActivationCode(activationCode),
+            activationCode,
+          }
         : {}),
       startsAt,
       expiresAt,

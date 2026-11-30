@@ -329,6 +329,7 @@ model License {
   currency           String         @default("GHS")
   installationId     String?
   activationCodeHash String         @db.Text
+  activationCode     String?
   startsAt           DateTime
   expiresAt          DateTime
   locationAddress    String?

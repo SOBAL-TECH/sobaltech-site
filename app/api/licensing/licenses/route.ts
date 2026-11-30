@@ -36,6 +36,7 @@ export async function GET() {
       planPrice: true,
       currency: true,
       installationId: true,
+      activationCode: true,
       startsAt: true,
       expiresAt: true,
       locationAddress: true,
@@ -57,6 +58,7 @@ export async function GET() {
       licenseFile: {
         payload: license.payload,
         signature: license.signature,
+        activationCode: license.activationCode ?? undefined,
       },
     })),
   });
@@ -113,6 +115,7 @@ export async function POST(request: Request) {
       currency: pricing.currency,
       installationId: null,
       activationCodeHash: hashActivationCode(activationCode),
+      activationCode,
       startsAt: parsed.data.startsAt,
       expiresAt: parsed.data.expiresAt,
       locationAddress: parsed.data.locationAddress,

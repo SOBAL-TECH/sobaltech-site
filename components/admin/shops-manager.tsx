@@ -26,6 +26,7 @@ import {
 type Shop = ShopMapItem & {
   licenseNumber: string;
   installationId: string;
+  activationCode?: string | null;
   startsAt: string;
   expiresAt: string;
   features: string[];
@@ -251,9 +252,15 @@ export function ShopsManager() {
                                 <DropdownMenuItem onSelect={() => beginEdit(shop)}>
                                   <Edit3 /> Edit shop
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onSelect={() => void copyActivationCode(JSON.stringify(shop.licenseFile, null, 2)).then((copied) => {
-                                  setNotice(copied ? "License file copied." : "Clipboard access was blocked; select the license file manually.");
-                                })}>
+                                <DropdownMenuItem onSelect={() => {
+                                  if (!shop.activationCode) {
+                                    void updateShop(shop, { reissue: true });
+                                    return;
+                                  }
+                                  void copyActivationCode(JSON.stringify(shop.licenseFile, null, 2)).then((copied) => {
+                                    setNotice(copied ? "License package copied." : "Clipboard access was blocked; select the license package manually.");
+                                  });
+                                }}>
                                   <KeyRound /> Copy license file
                                 </DropdownMenuItem>
                                 {shop.status === "ACTIVE" ? (
