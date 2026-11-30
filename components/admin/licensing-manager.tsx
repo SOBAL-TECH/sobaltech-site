@@ -582,6 +582,9 @@ export function LicensingManager() {
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
+                              <DropdownMenuItem onSelect={() => void copy(JSON.stringify(license.licenseFile, null, 2), "License file copied.")}>
+                                <Copy /> Copy license file
+                              </DropdownMenuItem>
                               {license.status === "ACTIVE" ? (
                                 <DropdownMenuItem onSelect={() => void updateLicense(license, { status: "SUSPENDED" })}>
                                   <ShieldAlert /> Suspend
