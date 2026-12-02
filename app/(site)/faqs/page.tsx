@@ -64,7 +64,7 @@ const FAQS = [
   {
     category: "process",
     q: "Do you take on small projects or only large builds?",
-    a: "We take on both. Whether you need a focused landing page, a code audit, a specific feature addition, or a full product build from scratch, we will scope the engagement accordingly. Minimum engagement size is ₵5,000.",
+    a: "We take on both. Whether you need a focused landing page, a code audit, a specific feature addition, or a full product build from scratch, we will scope the engagement accordingly. Projects can start as low as GHS 1,000, depending on scope.",
   },
   {
     category: "process",
@@ -81,7 +81,7 @@ const FAQS = [
   {
     category: "pricing",
     q: "How much does a project cost?",
-    a: "Pricing depends entirely on scope, complexity, and timeline. A simple website might start from ₵5,000. A custom SaaS product or mobile app typically starts from ₵25,000. We provide fixed-price proposals after a discovery session so you know exactly what you are committing to before signing.",
+    a: "Pricing depends entirely on scope, complexity, and timeline. Projects can start as low as GHS 1,000, while a custom SaaS product or mobile app will require a larger scope-based budget. We provide fixed-price proposals after a discovery session so you know exactly what you are committing to before signing.",
   },
   {
     category: "pricing",
