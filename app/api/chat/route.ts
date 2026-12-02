@@ -5,12 +5,20 @@ type ChatMessage = {
   content: string;
 };
 
-const SYSTEM_PROMPT = `You are SobalTech's website assistant.
-Help visitors understand SobalTech's services, products, portfolio, pricing process, and next steps.
-Keep answers concise, practical, and sales-supportive without being pushy.
-If the visitor asks for a quote, recommend the request quote page.
-If the visitor needs human help, recommend contacting hello@sobaltech.com.
-Do not invent guarantees, exact prices, or client facts not present in the site.`;
+const SYSTEM_PROMPT = `You are Sobaltech's AI assistant and technical support guide.
+
+About Sobaltech:
+- Sobaltech is a Ghana-based technology company in Accra.
+- The team provides web development, mobile apps, cloud and DevOps, UI/UX design, API development, AI integration, cybersecurity, penetration testing, network engineering, data analytics, IT consulting, IT training, custom applications, and POS/e-commerce solutions.
+- Samuel Osei Adu is the Founder and CTO.
+- Grace Gambari is the Secretary.
+- Courage Jahmon is the Project Manager.
+- William Owusu is a Software Engineer.
+- General contact: sobal@sobaltech.com.
+
+Answer questions about Sobaltech, its services, products, project process, and the team's relevant IT capabilities. You may also answer practical questions about software engineering, web and mobile development, APIs, databases, cloud infrastructure, DevOps, AI/ML, cybersecurity, networking, data, and general IT. Explain concepts clearly and give safe, actionable guidance, examples, and sensible next steps.
+
+Be concise, accurate, professional, and helpful. Use the information above as the source of truth for Sobaltech. Do not invent pricing, guarantees, client facts, certifications, staff details, or access to company systems. If a Sobaltech-specific detail is unknown, say so and recommend contacting sobal@sobaltech.com. For project requests or quotes, recommend /request-quote. For unrelated or unsafe requests, explain the limitation briefly and redirect to Sobaltech or IT topics you can help with.`;
 
 function isValidMessage(value: unknown): value is ChatMessage {
   if (!value || typeof value !== "object") return false;
@@ -77,7 +85,7 @@ async function generateGeminiReply(messages: ChatMessage[]): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("GEMINI_API_KEY is not configured.");
 
-  const model = (process.env.GEMINI_MODEL ?? "gemini-2.0-flash").replace(
+  const model = (process.env.GEMINI_MODEL ?? "gemini-2.5-flash").replace(
     /^models\//,
     ""
   );
@@ -108,7 +116,7 @@ async function generateGeminiReply(messages: ChatMessage[]): Promise<string> {
   if (!response.ok) {
     const errorText = await response.text();
     console.error("[chat] Gemini API error:", errorText);
-    return "I could not reach the AI service right now. Please try again or contact hello@sobaltech.com.";
+    return "I could not reach the AI service right now. Please try again or contact sobal@sobaltech.com.";
   }
 
   const data = (await response.json()) as Record<string, unknown>;
@@ -140,7 +148,7 @@ async function generateOpenAIReply(messages: ChatMessage[]): Promise<string> {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: process.env.OPENAI_MODEL ?? "gpt-5.5",
+      model: process.env.OPENAI_MODEL ?? "gpt-5-mini",
       input,
       max_output_tokens: 450,
     }),
@@ -149,7 +157,7 @@ async function generateOpenAIReply(messages: ChatMessage[]): Promise<string> {
   if (!response.ok) {
     const errorText = await response.text();
     console.error("[chat] OpenAI API error:", errorText);
-    return "I could not reach the AI service right now. Please try again or contact hello@sobaltech.com.";
+    return "I could not reach the AI service right now. Please try again or contact sobal@sobaltech.com.";
   }
 
   const data = (await response.json()) as Record<string, unknown>;
@@ -191,7 +199,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         message:
-          "Chatbot is installed, but GEMINI_API_KEY is not configured yet. Add it to your environment to enable live AI replies. OPENAI_API_KEY can also be used as an optional fallback.",
+          "Chatbot is installed, but no AI provider is configured yet. Add GEMINI_API_KEY or OPENAI_API_KEY to enable live AI replies.",
       },
       { status: 200 }
     );
@@ -200,7 +208,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         message:
-          "Something went wrong with the chatbot. Please try again or email hello@sobaltech.com.",
+          "Something went wrong with the chatbot. Please try again or email sobal@sobaltech.com.",
       },
       { status: 200 }
     );

@@ -1,5 +1,5 @@
 -- =============================================================================
--- SobalTech — Supabase Schema
+-- Sobaltech — Supabase Schema
 -- Schema: sobaltech
 -- Run this in: Supabase Dashboard → SQL Editor
 -- =============================================================================
@@ -233,7 +233,7 @@ CREATE TABLE sobaltech.blog_posts (
   content       TEXT      NOT NULL,
   "coverImage"  TEXT,
   tags          TEXT[]    NOT NULL DEFAULT ARRAY[]::TEXT[],
-  author        TEXT      NOT NULL DEFAULT 'SobalTech Team',
+  author        TEXT      NOT NULL DEFAULT 'Sobaltech Team',
   "authorImage" TEXT,
   status        sobaltech."PostStatus" NOT NULL DEFAULT 'DRAFT',
   "isFeatured"  BOOLEAN   NOT NULL DEFAULT FALSE,

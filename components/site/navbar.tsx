@@ -115,7 +115,7 @@ const MENUS: Record<string, MenuConfig> = {
     ],
     featured: {
       eyebrow: "Now hiring",
-      heading: "Join the SobalTech team",
+      heading: "Join the Sobaltech team",
       description:
         "Senior engineers & designers who care about the craft. Remote-first, equity included.",
       cta: "See open positions",
@@ -705,7 +705,7 @@ export function Navbar() {
                 ST
               </span>
               <span className="hidden text-[15px] tracking-tight sm:block">
-                SobalTech
+                Sobaltech
               </span>
             </Link>
 

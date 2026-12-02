@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
               <Zap className="h-5 w-5" />
             </div>
-            <span className="text-xl font-bold tracking-tight">SobalTech</span>
+            <span className="text-xl font-bold tracking-tight">Sobaltech</span>
           </Link>
         </div>
 
@@ -95,7 +95,7 @@ export default function AdminLoginPage() {
               Admin Sign In
             </CardTitle>
             <CardDescription className="text-center">
-              Sign in to access the SobalTech dashboard
+              Sign in to access the Sobaltech dashboard
             </CardDescription>
           </CardHeader>
 
@@ -265,7 +265,7 @@ export default function AdminLoginPage() {
         </Card>
 
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          &copy; {new Date().getFullYear()} SobalTech. All rights reserved.
+          &copy; {new Date().getFullYear()} Sobaltech. All rights reserved.
         </p>
       </div>
     </div>

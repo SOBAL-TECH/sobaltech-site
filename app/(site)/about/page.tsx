@@ -12,9 +12,9 @@ import type { TeamMember } from "@/types";
 // ─── SEO ──────────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = buildMeta({
-  title: "About SobalTech: Our Story and Mission",
+  title: "About Sobaltech: Our Story and Mission",
   description:
-    "Learn about SobalTech, a Ghana-based technology company building software, AI, cloud, cybersecurity, networking, and digital transformation solutions.",
+    "Learn about Sobaltech, a Ghana-based technology company building software, AI, cloud, cybersecurity, networking, and digital transformation solutions.",
   path: "/about",
 });
 
@@ -39,7 +39,7 @@ export default async function AboutPage() {
   return (
     <>
       <PageHeader
-        title="About SobalTech"
+        title="About Sobaltech"
         description="We're a Ghana-based technology company helping businesses design, build, secure, and scale practical digital systems."
         breadcrumbs={[{ label: "About", href: "/about" }]}
       >

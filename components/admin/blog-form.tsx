@@ -55,7 +55,7 @@ export function BlogForm({ post }: BlogFormProps) {
       content: post?.content ?? "",
       coverImage: post?.coverImage ?? "",
       tags: post?.tags ?? [],
-      author: post?.author ?? "SobalTech Team",
+      author: post?.author ?? "Sobaltech Team",
       authorImage: post?.authorImage ?? "",
       status: post?.status ?? "DRAFT",
       isFeatured: post?.isFeatured ?? false,
@@ -357,7 +357,7 @@ export function BlogForm({ post }: BlogFormProps) {
                     <FormItem>
                       <FormLabel>Name *</FormLabel>
                       <FormControl>
-                        <Input placeholder="SobalTech Team" {...field} />
+                        <Input placeholder="Sobaltech Team" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

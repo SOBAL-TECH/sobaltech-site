@@ -67,7 +67,7 @@ export function HeroSection() {
             variants={fadeUp}
             className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg"
           >
-            SobalTech helps ambitious teams design, build and launch web apps,
+            Sobaltech helps ambitious teams design, build and launch web apps,
             mobile products, dashboards, APIs, cloud systems and AI-powered
             workflows.
           </motion.p>

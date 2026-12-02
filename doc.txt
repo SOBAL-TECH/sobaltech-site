@@ -36,7 +36,7 @@ Take strong visual inspiration from **Stripe.com**:
 * Elegant navigation
 * Responsive design excellence
 
-Do not copy Stripe directly. Create an original brand identity for **SobalTech** inspired by Stripe’s level of polish, clarity, and modern feel.
+Do not copy Stripe directly. Create an original brand identity for **Sobaltech** inspired by Stripe’s level of polish, clarity, and modern feel.
 
 ## Code Quality Requirements
 

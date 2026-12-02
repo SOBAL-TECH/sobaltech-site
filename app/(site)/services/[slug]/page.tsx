@@ -80,7 +80,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "SEO and performance optimization",
       "Production deployment",
     ],
-    seoTitle: "Web Development Services | SobalTech",
+    seoTitle: "Web Development Services | Sobaltech",
     seoDesc: "Custom web development for SaaS, dashboards, marketing sites, and full-stack platforms.",
   },
   {
@@ -100,7 +100,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Push notifications",
       "Store release support",
     ],
-    seoTitle: "Mobile App Development | SobalTech",
+    seoTitle: "Mobile App Development | Sobaltech",
     seoDesc: "Cross-platform mobile app development for iOS and Android using React Native and Expo.",
   },
   {
@@ -120,7 +120,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Monitoring and alerts",
       "Production readiness reviews",
     ],
-    seoTitle: "Cloud & DevOps Services | SobalTech",
+    seoTitle: "Cloud & DevOps Services | Sobaltech",
     seoDesc: "Cloud infrastructure, CI/CD, monitoring, and DevOps setup for modern applications.",
   },
   {
@@ -140,7 +140,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Accessibility-aware layouts",
       "Product UX audits",
     ],
-    seoTitle: "UI/UX Design Services | SobalTech",
+    seoTitle: "UI/UX Design Services | Sobaltech",
     seoDesc: "Product design, UX strategy, prototypes, and design systems for web and mobile apps.",
   },
   {
@@ -160,7 +160,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Background jobs",
       "API documentation",
     ],
-    seoTitle: "API Development Services | SobalTech",
+    seoTitle: "API Development Services | Sobaltech",
     seoDesc: "Secure API development, backend systems, integrations, and webhook workflows.",
   },
   {
@@ -180,7 +180,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Workflow assistants",
       "Evaluation and monitoring",
     ],
-    seoTitle: "AI Integration Services | SobalTech",
+    seoTitle: "AI Integration Services | Sobaltech",
     seoDesc: "AI integrations for assistants, knowledge search, document workflows, and automation.",
   },
   {
@@ -189,7 +189,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
     slug: "cybersecurity",
     description:
       "Security assessments, secure SDLC reviews, data protection guidance, and practical controls for growing digital products.",
-    content: `<h2>Security built into the way your systems operate</h2><p>SobalTech helps teams reduce avoidable risk across software, cloud infrastructure, data handling, and day-to-day operations. We combine hands-on engineering experience with cybersecurity and digital forensics knowledge, so recommendations stay practical instead of theoretical.</p><h3>What we support</h3><ul><li>Secure software development lifecycle reviews</li><li>Application and cloud security assessments</li><li>Data protection and encryption guidance</li><li>Dependency, access control, and configuration reviews</li><li>Security awareness for product and operations teams</li><li>Remediation planning after audits or incidents</li></ul><h3>Outcome</h3><p>You get a clear view of the risks that matter, prioritized fixes, and better security habits inside the team.</p>`,
+    content: `<h2>Security built into the way your systems operate</h2><p>Sobaltech helps teams reduce avoidable risk across software, cloud infrastructure, data handling, and day-to-day operations. We combine hands-on engineering experience with cybersecurity and digital forensics knowledge, so recommendations stay practical instead of theoretical.</p><h3>What we support</h3><ul><li>Secure software development lifecycle reviews</li><li>Application and cloud security assessments</li><li>Data protection and encryption guidance</li><li>Dependency, access control, and configuration reviews</li><li>Security awareness for product and operations teams</li><li>Remediation planning after audits or incidents</li></ul><h3>Outcome</h3><p>You get a clear view of the risks that matter, prioritized fixes, and better security habits inside the team.</p>`,
     icon: "ShieldCheck",
     image: null,
     features: [
@@ -200,7 +200,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Dependency and access reviews",
       "Remediation planning",
     ],
-    seoTitle: "Cybersecurity Services | SobalTech",
+    seoTitle: "Cybersecurity Services | Sobaltech",
     seoDesc: "Cybersecurity services for software teams, including security assessments, secure SDLC, data protection, and remediation planning.",
   },
   {
@@ -220,7 +220,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Technical reports",
       "Retesting support",
     ],
-    seoTitle: "Penetration Testing Services | SobalTech",
+    seoTitle: "Penetration Testing Services | Sobaltech",
     seoDesc: "Penetration testing for web applications, APIs, authentication flows, and infrastructure configurations.",
   },
   {
@@ -240,7 +240,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Operational documentation",
       "Support handoff",
     ],
-    seoTitle: "Network Engineering Services | SobalTech",
+    seoTitle: "Network Engineering Services | Sobaltech",
     seoDesc: "Network design, server administration, monitoring, backup planning, and IT infrastructure support.",
   },
   {
@@ -260,7 +260,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Data quality checks",
       "Metric definitions",
     ],
-    seoTitle: "Data Analytics Services | SobalTech",
+    seoTitle: "Data Analytics Services | Sobaltech",
     seoDesc: "Data analytics, dashboards, reporting systems, and operational insights for growing businesses.",
   },
   {
@@ -269,7 +269,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
     slug: "it-consulting",
     description:
       "Technology roadmaps, build-versus-buy decisions, systems integration, and digital transformation advisory.",
-    content: `<h2>Technical direction for business decisions</h2><p>SobalTech supports leaders who need clear technical judgment before committing budget, choosing platforms, or launching major digital initiatives.</p><h3>Advisory areas</h3><ul><li>Technology roadmap planning</li><li>Build-versus-buy analysis</li><li>Systems integration strategy</li><li>Digital transformation planning</li><li>Technical budget and delivery planning</li><li>Stakeholder communication and documentation</li></ul><p>The goal is to reduce uncertainty, avoid costly wrong turns, and align technical execution with business outcomes.</p>`,
+    content: `<h2>Technical direction for business decisions</h2><p>Sobaltech supports leaders who need clear technical judgment before committing budget, choosing platforms, or launching major digital initiatives.</p><h3>Advisory areas</h3><ul><li>Technology roadmap planning</li><li>Build-versus-buy analysis</li><li>Systems integration strategy</li><li>Digital transformation planning</li><li>Technical budget and delivery planning</li><li>Stakeholder communication and documentation</li></ul><p>The goal is to reduce uncertainty, avoid costly wrong turns, and align technical execution with business outcomes.</p>`,
     icon: "BriefcaseBusiness",
     image: null,
     features: [
@@ -280,7 +280,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Technical budgeting",
       "Stakeholder reporting",
     ],
-    seoTitle: "IT Consulting Services | SobalTech",
+    seoTitle: "IT Consulting Services | Sobaltech",
     seoDesc: "IT consulting for technology roadmaps, systems integration, digital transformation, and build-versus-buy decisions.",
   },
   {
@@ -300,7 +300,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Operations playbooks",
       "Developer mentoring",
     ],
-    seoTitle: "IT Training Services | SobalTech",
+    seoTitle: "IT Training Services | Sobaltech",
     seoDesc: "IT training and capacity building for software engineering, cybersecurity, AI, networking, and technical operations.",
   },
   {
@@ -320,7 +320,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Third-party integrations",
       "Documentation and handoff",
     ],
-    seoTitle: "Custom Application Development | SobalTech",
+    seoTitle: "Custom Application Development | Sobaltech",
     seoDesc: "Bespoke software development for internal tools, business process automation, customer portals, and operations platforms.",
   },
   {
@@ -340,7 +340,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "Sales reporting",
       "Hardware integration",
     ],
-    seoTitle: "Custom POS System Development | SobalTech",
+    seoTitle: "Custom POS System Development | Sobaltech",
     seoDesc: "Custom point-of-sale software for retail, hospitality, and service businesses with inventory, payments, and reporting.",
   },
   {
@@ -360,7 +360,7 @@ const FALLBACK_SERVICES: ServicePageData[] = [
       "SEO and performance",
       "Third-party integrations",
     ],
-    seoTitle: "E-commerce Development | SobalTech",
+    seoTitle: "E-commerce Development | Sobaltech",
     seoDesc: "Custom e-commerce development with product management, payments, order workflows, and integrations that grow with your business.",
   },
 ];
@@ -404,12 +404,12 @@ export async function generateMetadata({
     const pageService = service ?? fallback;
     if (!pageService) return { title: "Service Not Found" };
 
-    const title = pageService.seoTitle || `${pageService.title} | SobalTech`;
+    const title = pageService.seoTitle || `${pageService.title} | Sobaltech`;
     const description = pageService.seoDesc || pageService.description;
     return buildMeta({ title, description, path: `/services/${slug}` });
   } catch {
     const fallback = FALLBACK_BY_SLUG.get(slug);
-    const title = fallback ? (fallback.seoTitle || `${fallback.title} | SobalTech`) : "Service";
+    const title = fallback ? (fallback.seoTitle || `${fallback.title} | Sobaltech`) : "Service";
     const description = fallback?.seoDesc || fallback?.description || "";
     return buildMeta({ title, description, path: `/services/${slug}` });
   }

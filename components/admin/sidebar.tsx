@@ -102,7 +102,7 @@ export function AdminSidebar({ user, unreadCount = 0 }: AdminSidebarProps) {
         </div>
         {!collapsed && (
           <div className="flex items-center gap-2 overflow-hidden">
-            <span className="truncate text-sm font-bold tracking-tight">SobalTech</span>
+            <span className="truncate text-sm font-bold tracking-tight">Sobaltech</span>
             <Badge
               variant="secondary"
               className="shrink-0 rounded-md bg-brand-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-brand-500"

@@ -1,4 +1,4 @@
-// SobalTech - Prisma Schema
+// Sobaltech - Prisma Schema
 
 generator client {
   provider = "prisma-client-js"
@@ -161,7 +161,7 @@ model BlogPost {
   content     String     @db.Text
   coverImage  String?
   tags        String[]   @default([])
-  author      String     @default("SobalTech Team")
+  author      String     @default("Sobaltech Team")
   authorImage String?
   status      PostStatus @default(DRAFT)
   isFeatured  Boolean    @default(false)

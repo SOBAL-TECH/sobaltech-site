@@ -13,7 +13,7 @@ async function main() {
     where: { email: "admin@sobaltech.com" },
     update: {},
     create: {
-      name: "SobalTech Admin",
+      name: "Sobaltech Admin",
       email: "admin@sobaltech.com",
       password: hashedPassword,
       role: "SUPER_ADMIN",
@@ -310,8 +310,8 @@ async function main() {
       ctaLabel: "Plan My SaaS",
       ctaHref: "/request-quote",
       order: 1,
-      seoTitle: "SobalLaunch SaaS Starter | SobalTech",
-      seoDesc: "Launch a custom SaaS product faster with SobalTech's production-ready SaaS foundation.",
+      seoTitle: "SobalLaunch SaaS Starter | Sobaltech",
+      seoDesc: "Launch a custom SaaS product faster with Sobaltech's production-ready SaaS foundation.",
     },
     {
       title: "SobalShop",
@@ -332,7 +332,7 @@ async function main() {
       ctaLabel: "Build My Store",
       ctaHref: "/request-quote",
       order: 2,
-      seoTitle: "SobalShop Commerce Platform | SobalTech",
+      seoTitle: "SobalShop Commerce Platform | Sobaltech",
       seoDesc: "A customizable commerce platform for modern brands, built for performance and conversion.",
     },
     {
@@ -354,7 +354,7 @@ async function main() {
       ctaLabel: "Design My Dashboard",
       ctaHref: "/request-quote",
       order: 3,
-      seoTitle: "SobalAnalytics Dashboard | SobalTech",
+      seoTitle: "SobalAnalytics Dashboard | Sobaltech",
       seoDesc: "Real-time business dashboards and reporting systems customized for your operations.",
     },
     {
@@ -376,7 +376,7 @@ async function main() {
       ctaLabel: "Scope My Admin",
       ctaHref: "/request-quote",
       order: 4,
-      seoTitle: "SobalAdmin Internal Tools | SobalTech",
+      seoTitle: "SobalAdmin Internal Tools | Sobaltech",
       seoDesc: "Custom admin panels and internal tools for teams that need operational control.",
     },
     {
@@ -398,7 +398,7 @@ async function main() {
       ctaLabel: "Start My App",
       ctaHref: "/request-quote",
       order: 5,
-      seoTitle: "SobalMobile App Starter | SobalTech",
+      seoTitle: "SobalMobile App Starter | Sobaltech",
       seoDesc: "A customizable React Native mobile app foundation for iOS and Android launches.",
     },
     {
@@ -420,7 +420,7 @@ async function main() {
       ctaLabel: "Explore AI Fit",
       ctaHref: "/request-quote",
       order: 6,
-      seoTitle: "SobalAI Integration Framework | SobalTech",
+      seoTitle: "SobalAI Integration Framework | Sobaltech",
       seoDesc: "Custom AI integrations for knowledge search, automation, assistants, and document workflows.",
     },
   ];
@@ -486,7 +486,7 @@ async function main() {
       name: "Sarah Chen",
       role: "CTO",
       company: "FinFlow Inc.",
-      content: "SobalTech transformed our banking platform. Their attention to performance and security is unmatched. We went from 2-second load times to under 300ms. Incredible team.",
+      content: "Sobaltech transformed our banking platform. Their attention to performance and security is unmatched. We went from 2-second load times to under 300ms. Incredible team.",
       rating: 5,
       isFeatured: true,
       order: 1,
@@ -495,7 +495,7 @@ async function main() {
       name: "Marcus Johnson",
       role: "Founder & CEO",
       company: "ShopSphere",
-      content: "Working with SobalTech was the best decision we made. They didn't just build what we asked for — they challenged us to think bigger. Our conversion rate increased by 34%.",
+      content: "Working with Sobaltech was the best decision we made. They didn't just build what we asked for — they challenged us to think bigger. Our conversion rate increased by 34%.",
       rating: 5,
       isFeatured: true,
       order: 2,
@@ -504,7 +504,7 @@ async function main() {
       name: "Dr. Aisha Patel",
       role: "Product Director",
       company: "MediTrack Health",
-      content: "Building a HIPAA-compliant system is complex. SobalTech navigated the compliance requirements expertly while delivering a beautiful, intuitive product. 10/10 would recommend.",
+      content: "Building a HIPAA-compliant system is complex. Sobaltech navigated the compliance requirements expertly while delivering a beautiful, intuitive product. 10/10 would recommend.",
       rating: 5,
       isFeatured: true,
       order: 3,
@@ -513,7 +513,7 @@ async function main() {
       name: "Tom Williams",
       role: "VP Engineering",
       company: "TechCorp",
-      content: "The API integration work SobalTech did for us was exceptional. Clean code, great documentation, and delivered on time. Our third-party integrations have never been more reliable.",
+      content: "The API integration work Sobaltech did for us was exceptional. Clean code, great documentation, and delivered on time. Our third-party integrations have never been more reliable.",
       rating: 5,
       isFeatured: false,
       order: 4,
@@ -522,7 +522,7 @@ async function main() {
       name: "Lisa Park",
       role: "Head of Design",
       company: "CreativeStudio",
-      content: "SobalTech's UI/UX team is world-class. They took our vague vision and turned it into a design system that our whole team loves using. The attention to detail is remarkable.",
+      content: "Sobaltech's UI/UX team is world-class. They took our vague vision and turned it into a design system that our whole team loves using. The attention to detail is remarkable.",
       rating: 5,
       isFeatured: false,
       order: 5,
@@ -531,7 +531,7 @@ async function main() {
       name: "David Okonkwo",
       role: "Co-founder",
       company: "StartupLab",
-      content: "As a startup, we needed a partner who understood speed-to-market without sacrificing quality. SobalTech delivered our MVP in 6 weeks. We raised our seed round 2 months later.",
+      content: "As a startup, we needed a partner who understood speed-to-market without sacrificing quality. Sobaltech delivered our MVP in 6 weeks. We raised our seed round 2 months later.",
       rating: 5,
       isFeatured: false,
       order: 6,
@@ -546,40 +546,53 @@ async function main() {
   // ─── Team Members ──────────────────────────────────────────────────────────
   const team = [
     {
-      name: "Alex Morgan",
-      role: "Founder & CEO",
-      bio: "15+ years of engineering experience at FAANG companies. Passionate about building products that make a difference.",
-      linkedIn: "https://linkedin.com",
-      twitter: "https://twitter.com",
+      name: "Samuel Osei Adu",
+      role: "Founder & CTO",
+      bio: "Leads product strategy, architecture, and technical delivery across Sobaltech engagements.",
       order: 1,
     },
     {
-      name: "Priya Sharma",
-      role: "Lead Designer",
-      bio: "Award-winning UX designer with a background in cognitive psychology. Formerly at Figma and Notion.",
-      linkedIn: "https://linkedin.com",
+      name: "Grace Gambari",
+      role: "Secretary",
+      bio: "Supports company administration, records, communication, and day-to-day coordination.",
       order: 2,
     },
     {
-      name: "James Lee",
-      role: "Head of Engineering",
-      bio: "Full-stack engineer specializing in distributed systems and developer experience. Open source contributor.",
-      github: "https://github.com",
-      linkedIn: "https://linkedin.com",
+      name: "Courage Jahmon",
+      role: "Project Manager",
+      bio: "Coordinates project delivery, timelines, communication, and client collaboration.",
       order: 3,
     },
     {
-      name: "Sofia Reyes",
-      role: "DevOps Lead",
-      bio: "Cloud architecture expert with deep expertise in AWS and Kubernetes. Built infrastructure serving 100M+ users.",
-      linkedIn: "https://linkedin.com",
+      name: "William Owusu",
+      role: "Software Engineer",
+      bio: "Builds and maintains reliable software across web, mobile, and API projects.",
       order: 4,
     },
   ];
 
   for (const member of team) {
-    await prisma.teamMember.create({ data: member }).catch(() => {});
+    const existing = await prisma.teamMember.findFirst({
+      where: { name: member.name },
+      select: { id: true },
+    });
+
+    if (existing) {
+      await prisma.teamMember.update({
+        where: { id: existing.id },
+        data: member,
+      });
+    } else {
+      await prisma.teamMember.create({ data: member });
+    }
   }
+  await prisma.teamMember.deleteMany({
+    where: {
+      name: {
+        in: ["Alex Morgan", "Priya Sharma", "James Lee", "Sofia Reyes"],
+      },
+    },
+  });
   console.log(`✅ ${team.length} team members seeded`);
 
   // ─── Blog Posts ────────────────────────────────────────────────────────────
@@ -590,7 +603,7 @@ async function main() {
       excerpt: "After building 50+ production applications, here's why Next.js remains our go-to framework for client projects — and when we choose something else.",
       content: `<h2>The Case for Next.js</h2><p>We've built applications in Vue, Nuxt, Remix, SvelteKit, and React — but Next.js remains our default choice for most client projects. Here's why.</p><h3>Performance by Default</h3><p>Next.js gives you RSC, streaming, automatic code splitting, and edge caching out of the box...</p>`,
       tags: ["Next.js", "React", "Performance", "Architecture"],
-      author: "James Lee",
+      author: "William Owusu",
       status: "PUBLISHED" as const,
       isFeatured: true,
       readTime: 8,
@@ -599,10 +612,10 @@ async function main() {
     {
       title: "Building a Design System from Scratch: Our Process",
       slug: "building-design-system-from-scratch",
-      excerpt: "A deep dive into how we built SobalTech's internal design system — the decisions we made, the mistakes we avoided, and what we'd do differently.",
+      excerpt: "A deep dive into how we built Sobaltech's internal design system — the decisions we made, the mistakes we avoided, and what we'd do differently.",
       content: `<h2>Why a Design System?</h2><p>After working on dozens of client projects, we noticed a pattern: the biggest slowdowns weren't technical — they were design-related. Teams spent hours debating button colors and spacing values...</p>`,
       tags: ["Design Systems", "UI/UX", "Figma", "Tailwind"],
-      author: "Priya Sharma",
+      author: "Grace Gambari",
       status: "PUBLISHED" as const,
       isFeatured: false,
       readTime: 12,
@@ -614,7 +627,7 @@ async function main() {
       excerpt: "Technical debt is often discussed in abstract terms. Here's a concrete breakdown of how it cost one of our clients $400k and 8 months of lost time.",
       content: `<h2>A Story About Shortcuts</h2><p>In 2021, a client came to us with an urgent request: they needed to move fast. "We'll clean it up later," they said...</p>`,
       tags: ["Engineering", "Best Practices", "Architecture", "Lessons"],
-      author: "Alex Morgan",
+      author: "Samuel Osei Adu",
       status: "PUBLISHED" as const,
       isFeatured: false,
       readTime: 10,
@@ -634,23 +647,23 @@ async function main() {
   // ─── Site Settings ─────────────────────────────────────────────────────────
   const settings = [
     // General
-    { key: "site_name", value: "SobalTech", type: "text", group: "general", label: "Site Name" },
+    { key: "site_name", value: "Sobaltech", type: "text", group: "general", label: "Site Name" },
     { key: "site_tagline", value: "Building the Future, One Line at a Time", type: "text", group: "general", label: "Tagline" },
-    { key: "site_description", value: "SobalTech is a full-service digital agency specializing in modern web development, mobile apps, and digital transformation.", type: "textarea", group: "general", label: "Site Description" },
+    { key: "site_description", value: "Sobaltech is a full-service digital agency specializing in modern web development, mobile apps, and digital transformation.", type: "textarea", group: "general", label: "Site Description" },
     // Hero
     { key: "hero_headline", value: "We Build Digital Products That Scale", type: "text", group: "hero", label: "Hero Headline" },
-    { key: "hero_subheadline", value: "From strategy to launch, SobalTech crafts high-performance web apps, mobile solutions, and cloud infrastructure for ambitious companies.", type: "textarea", group: "hero", label: "Hero Subheadline" },
+    { key: "hero_subheadline", value: "From strategy to launch, Sobaltech crafts high-performance web apps, mobile solutions, and cloud infrastructure for ambitious companies.", type: "textarea", group: "hero", label: "Hero Subheadline" },
     { key: "hero_cta_primary", value: "Start Your Project", type: "text", group: "hero", label: "Primary CTA Text" },
     { key: "hero_cta_secondary", value: "View Our Work", type: "text", group: "hero", label: "Secondary CTA Text" },
     // Contact
-    { key: "contact_email", value: "hello@sobaltech.com", type: "text", group: "contact", label: "Contact Email" },
+    { key: "contact_email", value: "sobal@sobaltech.com", type: "text", group: "contact", label: "Contact Email" },
     { key: "contact_phone", value: "Available after inquiry", type: "text", group: "contact", label: "Phone Number" },
     { key: "contact_address", value: "Spintex, Accra, Ghana", type: "text", group: "contact", label: "Address" },
     { key: "social_twitter", value: "https://twitter.com/sobaltech", type: "text", group: "contact", label: "Twitter/X URL" },
     { key: "social_linkedin", value: "https://linkedin.com/company/sobaltech", type: "text", group: "contact", label: "LinkedIn URL" },
     { key: "social_github", value: "https://github.com/sobaltech", type: "text", group: "contact", label: "GitHub URL" },
     // SEO
-    { key: "seo_title", value: "SobalTech — Building Digital Excellence", type: "text", group: "seo", label: "Default SEO Title" },
+    { key: "seo_title", value: "Sobaltech — Building Digital Excellence", type: "text", group: "seo", label: "Default SEO Title" },
     { key: "seo_description", value: "Full-service digital agency specializing in modern web development, mobile apps, and digital transformation.", type: "textarea", group: "seo", label: "Default SEO Description" },
   ];
 

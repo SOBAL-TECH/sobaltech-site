@@ -64,7 +64,7 @@ export function AboutStory() {
             </div>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                SobalTech is a Ghana-based technology company built around a
+                Sobaltech is a Ghana-based technology company built around a
                 practical belief: software, infrastructure, security, and design
                 should work together to solve real business problems.
               </p>
@@ -85,7 +85,7 @@ export function AboutStory() {
             <div className="grid grid-cols-2 gap-3 pt-2">
               {[
                 ["2018", "delivery experience"],
-                ["2025", "SobalTech formalized"],
+                ["2025", "Sobaltech formalized"],
                 ["Full-stack", "engineering depth"],
                 ["Ghana", "local roots, global standards"],
               ].map(([value, label]) => (

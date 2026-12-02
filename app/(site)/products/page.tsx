@@ -20,9 +20,9 @@ import { FALLBACK_PRODUCTS } from "@/lib/products-fallbacks";
 import type { Product } from "@/types";
 
 export const metadata: Metadata = buildMeta({
-  title: "Products | SobalTech",
+  title: "Products | Sobaltech",
   description:
-    "Productized platforms and accelerators from SobalTech: SaaS launch kits, commerce systems, analytics dashboards, admin portals, mobile starters, and AI frameworks.",
+    "Productized platforms and accelerators from Sobaltech: SaaS launch kits, commerce systems, analytics dashboards, admin portals, mobile starters, and AI frameworks.",
   path: "/products",
 });
 

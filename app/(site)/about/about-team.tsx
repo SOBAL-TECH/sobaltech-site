@@ -11,8 +11,8 @@ const FALLBACK_TEAM: TeamMember[] = [
   {
     id: "t1",
     name: "Samuel Osei Adu",
-    role: "Founder / CTO",
-    bio: "Leads product strategy, architecture, and client delivery across all SobalTech engagements.",
+    role: "Founder & CTO",
+    bio: "Leads product strategy, architecture, and client delivery across all Sobaltech engagements.",
     avatar: null,
     email: null,
     linkedIn: null,
@@ -26,7 +26,7 @@ const FALLBACK_TEAM: TeamMember[] = [
   {
     id: "t2",
     name: "Grace Gambari",
-    role: "Administrator",
+    role: "Secretary",
     bio: "Manages day-to-day operations, client coordination, and project scheduling across the team.",
     avatar: null,
     email: null,
@@ -40,9 +40,9 @@ const FALLBACK_TEAM: TeamMember[] = [
   },
   {
     id: "t3",
-    name: "Williams Owusu",
-    role: "Lead Engineer",
-    bio: "Oversees engineering standards and leads development across web, mobile, and API projects.",
+    name: "William Owusu",
+    role: "Software Engineer",
+    bio: "Builds and maintains reliable software across web, mobile, and API projects.",
     avatar: null,
     email: null,
     linkedIn: null,
@@ -56,8 +56,8 @@ const FALLBACK_TEAM: TeamMember[] = [
   {
     id: "t4",
     name: "Courage Jahmon",
-    role: "Chief Marketing Officer",
-    bio: "Drives brand strategy, growth, and partnerships. Connects SobalTech with clients across Ghana and Africa.",
+    role: "Project Manager",
+    bio: "Coordinates project delivery, timelines, communication, and client collaboration.",
     avatar: null,
     email: null,
     linkedIn: null,

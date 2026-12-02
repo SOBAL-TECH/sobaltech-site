@@ -71,7 +71,7 @@ export async function generateMetadata({
         },
       })) ?? getFallbackProject(slug);
     if (!project) return { title: "Project Not Found" };
-    const title = project.seoTitle || `${project.title} | SobalTech Portfolio`;
+    const title = project.seoTitle || `${project.title} | Sobaltech Portfolio`;
     const description = project.seoDesc || project.summary;
     return buildMeta({
       title,

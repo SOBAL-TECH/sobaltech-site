@@ -33,7 +33,7 @@ export async function generateMetadata({
   const job = await getPublishedJob(slug);
   if (!job) return { title: "Role Not Found" };
 
-  const title = job.seoTitle || `${job.title} | Careers at SobalTech`;
+  const title = job.seoTitle || `${job.title} | Careers at Sobaltech`;
   const description = job.seoDesc || job.summary;
   return buildMeta({ title, description, path: `/careers/${slug}` });
 }

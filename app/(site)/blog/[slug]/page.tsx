@@ -51,7 +51,7 @@ export async function generateMetadata({
     });
     if (!post) return { title: "Post Not Found" };
 
-    const title = post.seoTitle || `${post.title} | SobalTech Blog`;
+    const title = post.seoTitle || `${post.title} | Sobaltech Blog`;
     const description = post.seoDesc || post.excerpt;
     return buildMeta({
       title,

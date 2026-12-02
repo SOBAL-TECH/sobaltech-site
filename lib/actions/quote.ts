@@ -61,7 +61,7 @@ export async function submitQuoteRequest(
     return {
       success: false,
       message:
-        "Something went wrong. Please try again or email us directly at hello@sobaltech.com.",
+        "Something went wrong. Please try again or email us directly at sobal@sobaltech.com.",
     };
   }
 }

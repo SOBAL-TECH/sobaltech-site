@@ -19,7 +19,7 @@ const PLACEHOLDER_TESTIMONIALS: Omit<
     company: "Hubtel",
     avatar: null,
     content:
-      "SobalTech built our payment management dashboard in 8 weeks. Clean code, rock-solid uptime, and the engineering quality far exceeded what we expected. Genuinely impressive work.",
+      "Sobaltech built our payment management dashboard in 8 weeks. Clean code, rock-solid uptime, and the engineering quality far exceeded what we expected. Genuinely impressive work.",
     rating: 5,
     isFeatured: true,
   },
@@ -41,7 +41,7 @@ const PLACEHOLDER_TESTIMONIALS: Omit<
     company: "ExpressPay",
     avatar: null,
     content:
-      "Finding a Ghanaian tech team that delivers enterprise-grade software is rare. SobalTech did it. Their discovery process alone saved us months of rework and kept our launch on track.",
+      "Finding a Ghanaian tech team that delivers enterprise-grade software is rare. Sobaltech did it. Their discovery process alone saved us months of rework and kept our launch on track.",
     rating: 5,
     isFeatured: false,
   },
@@ -63,7 +63,7 @@ const PLACEHOLDER_TESTIMONIALS: Omit<
     company: "GCB Bank",
     avatar: null,
     content:
-      "SobalTech handled our entire DevOps migration and cut our release time in half. Zero incidents during cutover. For a bank, that kind of reliability is everything.",
+      "Sobaltech handled our entire DevOps migration and cut our release time in half. Zero incidents during cutover. For a bank, that kind of reliability is everything.",
     rating: 5,
     isFeatured: true,
   },
@@ -96,7 +96,7 @@ const PLACEHOLDER_TESTIMONIALS: Omit<
     company: "Melcom",
     avatar: null,
     content:
-      "We have been on retainer with SobalTech for over a year. They understand our systems as well as we do and they feel like a true extension of the Melcom team.",
+      "We have been on retainer with Sobaltech for over a year. They understand our systems as well as we do and they feel like a true extension of the Melcom team.",
     rating: 5,
     isFeatured: true,
   },

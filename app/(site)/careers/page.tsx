@@ -19,9 +19,9 @@ import { CTASection } from "@/components/site/cta-section";
 import { getPublishedJobPostings } from "@/lib/actions/careers";
 
 export const metadata: Metadata = buildMeta({
-  title: "Careers | SobalTech",
+  title: "Careers | Sobaltech",
   description:
-    "Join SobalTech and help build high-performance digital products for ambitious companies.",
+    "Join Sobaltech and help build high-performance digital products for ambitious companies.",
   path: "/careers",
 });
 
@@ -206,7 +206,7 @@ export default async function CareersPage() {
                 applications from exceptional candidates.
               </p>
               <a
-                href="mailto:hello@sobaltech.com?subject=Speculative%20Application"
+                href="mailto:sobal@sobaltech.com?subject=Speculative%20Application"
                 className="mt-5 inline-block"
               >
                 <Button variant="outline" className="gap-2">

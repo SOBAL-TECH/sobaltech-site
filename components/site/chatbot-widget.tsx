@@ -14,7 +14,7 @@ const STARTER_MESSAGES: Message[] = [
   {
     role: "assistant",
     content:
-      "Hi, I’m SobalTech’s assistant. I can help you choose a service, understand our process, or prepare a project brief.",
+      "Hi, I’m Sobaltech’s assistant. I can help you choose a service, understand our process, or prepare a project brief.",
   },
 ];
 
@@ -72,7 +72,7 @@ export function ChatbotWidget() {
         {
           role: "assistant",
           content:
-            "The chatbot could not connect. Please try again or email hello@sobaltech.com.",
+            "The chatbot could not connect. Please try again or email sobal@sobaltech.com.",
         },
       ]);
     } finally {
@@ -91,7 +91,7 @@ export function ChatbotWidget() {
                   <Bot className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold">SobalTech AI</p>
+                  <p className="text-sm font-semibold">Sobaltech AI</p>
                   <p className="text-xs text-white/75">Project guidance assistant</p>
                 </div>
               </div>

@@ -89,11 +89,11 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="mailto:hello@sobaltech.com"
+                  href="mailto:sobal@sobaltech.com"
                   className="flex items-center gap-2 text-xs text-slate-400 transition-colors hover:text-white"
                 >
                   <Mail className="h-3.5 w-3.5 shrink-0 text-indigo-300" />
-                  hello@sobaltech.com
+                  sobal@sobaltech.com
                 </a>
               </li>
               <li className="flex items-center gap-2 text-xs text-slate-400">
@@ -196,7 +196,7 @@ export function Footer() {
         {/* ── Bottom bar ── */}
         <div className="flex flex-col items-start justify-between gap-3 border-t border-white/[0.05] py-6 sm:flex-row sm:items-center">
           <p className="text-xs text-slate-500">
-            &copy; {year} SobalTech. All rights reserved.
+            &copy; {year} Sobaltech. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
             <Link

@@ -28,7 +28,7 @@ const CASE_STUDIES = [
       "Report turnaround reduced from hours to seconds",
     ],
     quote: {
-      text: "SobalTech transformed our MVP into a production-ready platform in 10 weeks. Their engineering quality is exceptional: clean architecture, great test coverage, and zero hand-holding required.",
+      text: "Sobaltech transformed our MVP into a production-ready platform in 10 weeks. Their engineering quality is exceptional: clean architecture, great test coverage, and zero hand-holding required.",
       author: "Sarah Chen",
       role: "CTO, Nexus AI",
     },
@@ -55,7 +55,7 @@ const CASE_STUDIES = [
       "Sub-100ms dashboard load time with Redis caching layer",
     ],
     quote: {
-      text: "SobalTech is the first agency that genuinely understood our business before writing a single line of code. The discovery phase alone saved us months.",
+      text: "Sobaltech is the first agency that genuinely understood our business before writing a single line of code. The discovery phase alone saved us months.",
       author: "Marcus Rivera",
       role: "Founder and CEO, GrowthStack",
     },
@@ -82,8 +82,8 @@ const CASE_STUDIES = [
       "14-week delivery from discovery to App Store approval",
     ],
     quote: {
-      text: "SobalTech built our React Native app from scratch in 14 weeks. 4.8 stars on both stores, 60k downloads in the first month. The attention to performance detail was remarkable.",
-      author: "Priya Sharma",
+      text: "Sobaltech built our React Native app from scratch in 14 weeks. 4.8 stars on both stores, 60k downloads in the first month. The attention to performance detail was remarkable.",
+      author: "Grace Gambari",
       role: "Director of Digital, RetailEdge",
     },
   },

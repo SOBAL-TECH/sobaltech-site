@@ -12,7 +12,7 @@ const TESTIMONIALS = [
     role: "CTO",
     company: "Hubtel",
     content:
-      "SobalTech built our payment management dashboard in 8 weeks. Clean code, rock-solid uptime, and the engineering quality far exceeded what we expected. Genuinely impressive work.",
+      "Sobaltech built our payment management dashboard in 8 weeks. Clean code, rock-solid uptime, and the engineering quality far exceeded what we expected. Genuinely impressive work.",
     rating: 5,
     isFeatured: true,
     service: "Web Development",
@@ -34,7 +34,7 @@ const TESTIMONIALS = [
     role: "Founder and CEO",
     company: "ExpressPay",
     content:
-      "Finding a Ghanaian tech team that delivers enterprise-grade software is rare. SobalTech did it. Their discovery process alone saved us months of rework and kept our launch on track.",
+      "Finding a Ghanaian tech team that delivers enterprise-grade software is rare. Sobaltech did it. Their discovery process alone saved us months of rework and kept our launch on track.",
     rating: 5,
     isFeatured: false,
     service: "AI Integration",
@@ -56,7 +56,7 @@ const TESTIMONIALS = [
     role: "VP Engineering",
     company: "GCB Bank",
     content:
-      "SobalTech handled our entire DevOps migration and cut our release time in half. Zero incidents during cutover. For a bank, that kind of reliability is everything.",
+      "Sobaltech handled our entire DevOps migration and cut our release time in half. Zero incidents during cutover. For a bank, that kind of reliability is everything.",
     rating: 5,
     isFeatured: true,
     service: "Cloud and DevOps",
@@ -89,7 +89,7 @@ const TESTIMONIALS = [
     role: "Head of Operations",
     company: "Melcom",
     content:
-      "We have been on retainer with SobalTech for over a year. They understand our systems as well as we do and they feel like a true extension of the Melcom team.",
+      "We have been on retainer with Sobaltech for over a year. They understand our systems as well as we do and they feel like a true extension of the Melcom team.",
     rating: 5,
     isFeatured: true,
     service: "Ongoing Retainer",
@@ -210,7 +210,7 @@ export default function TestimonialsPage() {
               What our clients say
             </h1>
             <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-              Real feedback from Ghanaian founders, CTOs, and product teams who trusted SobalTech to build and ship their products.
+              Real feedback from Ghanaian founders, CTOs, and product teams who trusted Sobaltech to build and ship their products.
             </p>
             <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[

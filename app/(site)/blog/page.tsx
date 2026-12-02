@@ -14,9 +14,9 @@ import type { BlogPost } from "@/types";
 // ─── SEO ──────────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = buildMeta({
-  title: "Blog | SobalTech",
+  title: "Blog | Sobaltech",
   description:
-    "Insights, tutorials, and engineering deep-dives from the SobalTech team.",
+    "Insights, tutorials, and engineering deep-dives from the Sobaltech team.",
   path: "/blog",
 });
 
@@ -31,7 +31,7 @@ const PLACEHOLDER_POSTS: Partial<BlogPost>[] = [
       "A deep dive into the architecture decisions and caching strategies that helped us hit 99th-percentile response times under 100ms for a high-traffic SaaS product.",
     coverImage: null,
     tags: ["Performance", "Next.js", "CDN"],
-    author: "SobalTech Team",
+    author: "Sobaltech Team",
     readTime: 8,
     isFeatured: true,
     status: "PUBLISHED",
@@ -45,7 +45,7 @@ const PLACEHOLDER_POSTS: Partial<BlogPost>[] = [
       "Row-level security in PostgreSQL combined with Prisma middleware makes multi-tenancy both safe and ergonomic. Here's the pattern we use.",
     coverImage: null,
     tags: ["Prisma", "PostgreSQL", "SaaS"],
-    author: "SobalTech Team",
+    author: "Sobaltech Team",
     readTime: 12,
     isFeatured: false,
     status: "PUBLISHED",
@@ -59,7 +59,7 @@ const PLACEHOLDER_POSTS: Partial<BlogPost>[] = [
       "Common pitfalls that tank React Native performance and the exact refactors we applied to a client app to hit consistent 60fps.",
     coverImage: null,
     tags: ["React Native", "Performance", "Mobile"],
-    author: "SobalTech Team",
+    author: "Sobaltech Team",
     readTime: 6,
     isFeatured: false,
     status: "PUBLISHED",
@@ -73,7 +73,7 @@ const PLACEHOLDER_POSTS: Partial<BlogPost>[] = [
       "How we structure and version Terraform modules across multiple client environments while keeping drift minimal and deployments auditable.",
     coverImage: null,
     tags: ["Terraform", "AWS", "DevOps"],
-    author: "SobalTech Team",
+    author: "Sobaltech Team",
     readTime: 10,
     isFeatured: false,
     status: "PUBLISHED",
@@ -258,7 +258,7 @@ export default async function BlogPage() {
     <>
       <PageHeader
         title="Blog"
-        description="Insights, tutorials, and engineering deep-dives from the SobalTech team."
+        description="Insights, tutorials, and engineering deep-dives from the Sobaltech team."
         breadcrumbs={[{ label: "Blog" }]}
       />
 

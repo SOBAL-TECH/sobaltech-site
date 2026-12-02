@@ -15,9 +15,9 @@ import { ContactForm } from "./contact-form";
 // ─── SEO ──────────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = buildMeta({
-  title: "Contact SobalTech: Get in Touch",
+  title: "Contact Sobaltech: Get in Touch",
   description:
-    "Have a project in mind? Get in touch with the SobalTech team. We respond within 24 hours and offer a free 30-minute discovery call.",
+    "Have a project in mind? Get in touch with the Sobaltech team. We respond within 24 hours and offer a free 30-minute discovery call.",
   path: "/contact",
 });
 
@@ -27,8 +27,8 @@ const contactDetails = [
   {
     Icon: Mail,
     label: "Email",
-    value: "hello@sobaltech.com",
-    href: "mailto:hello@sobaltech.com",
+    value: "sobal@sobaltech.com",
+    href: "mailto:sobal@sobaltech.com",
   },
   {
     Icon: Phone,

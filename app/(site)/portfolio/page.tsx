@@ -13,9 +13,9 @@ import type { Project } from "@/types";
 // ─── SEO ──────────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = buildMeta({
-  title: "Our Work | SobalTech",
+  title: "Our Work | Sobaltech",
   description:
-    "Explore SobalTech's portfolio of web, mobile, and cloud projects. Real results for real clients.",
+    "Explore Sobaltech's portfolio of web, mobile, and cloud projects. Real results for real clients.",
   path: "/portfolio",
 });
 

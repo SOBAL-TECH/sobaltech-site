@@ -81,7 +81,7 @@ export async function generateMetadata({
         select: { title: true, description: true, seoTitle: true, seoDesc: true },
       })) ?? getFallbackProduct(slug);
     if (!product) return { title: "Product Not Found" };
-    const title = product.seoTitle || `${product.title} | SobalTech`;
+    const title = product.seoTitle || `${product.title} | Sobaltech`;
     const description = product.seoDesc || product.description;
     return buildMeta({ title, description, path: `/products/${slug}` });
   } catch {

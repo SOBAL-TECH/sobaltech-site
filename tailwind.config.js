@@ -49,7 +49,7 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // SobalTech brand — indigo palette
+        // Sobaltech brand — indigo palette
         brand: {
           50:  "#eef2ff",
           100: "#e0e7ff",

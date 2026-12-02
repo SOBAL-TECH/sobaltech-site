@@ -1,4 +1,4 @@
-# SobalTech — Agency Website
+# Sobaltech — Agency Website
 
 A modern, full-stack agency website built with Next.js 15, TypeScript, Tailwind CSS, and Prisma.
 
@@ -38,15 +38,21 @@ Fill in your `.env`:
 ```env
 DATABASE_URL="postgresql://user:password@localhost:5432/sobaltech"
 AUTH_SECRET="generate-with: openssl rand -base64 32"
-RESEND_API_KEY="re_..."
+SMTP_HOST="smtp.zoho.com"
+SMTP_PORT="587"
+SMTP_SECURE="false"
+SMTP_USER="sobal@sobaltech.com"
+SMTP_PASS="your-zoho-app-password"
+EMAIL_FROM="Sobaltech <sobal@sobaltech.com>"
+EMAIL_NOTIFY="sobal@sobaltech.com"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 GEMINI_API_KEY="..."
-GEMINI_MODEL="gemini-2.0-flash"
+GEMINI_MODEL="gemini-2.5-flash"
 GOOGLE_MAPS_API_KEY="AIza..."
 
 # Optional chatbot fallback
 OPENAI_API_KEY="sk-..."
-OPENAI_MODEL="gpt-5.5"
+OPENAI_MODEL="gpt-5-mini"
 ```
 
 ### 3. Database setup
@@ -141,7 +147,7 @@ Make sure to set up a managed PostgreSQL database (Vercel Postgres, Neon, Supaba
 
 ## Licensing API
 
-SobalTech also provides the online licensing control plane for the Shopee
+Sobaltech also provides the online licensing control plane for the Shopee
 offline shop application.
 
 Admin endpoints:
@@ -165,7 +171,7 @@ stores a price snapshot, so changing a plan price affects only newly created
 licenses.
 
 Configure `LICENSE_PRIVATE_KEY` in Vercel as an Ed25519 private key. Keep this key
-only in SobalTech; never ship it with Shopee or commit it to source control.
+only in Sobaltech; never ship it with Shopee or commit it to source control.
 
 After adding the licensing schema, apply it to the production database with:
 
@@ -186,7 +192,7 @@ scripts/generate-license-keys.sh
 ```
 
 The generated files are stored under the ignored `secrets/licensing/` directory.
-Keep `license-private.pem` only in SobalTech/Vercel. Put the value from
+Keep `license-private.pem` only in Sobaltech/Vercel. Put the value from
 `license-public.base64` in Shopee's `LICENSE_PUBLIC_KEY` environment variable.
-Configure `LICENSE_PRIVATE_KEY` in SobalTech's local `.env.local` and in the
+Configure `LICENSE_PRIVATE_KEY` in Sobaltech's local `.env.local` and in the
 Vercel production environment; never commit either key.

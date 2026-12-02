@@ -1,22 +1,55 @@
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 import type { ContactSubmission, QuoteRequest } from "@prisma/client";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const FROM_ADDRESS =
-  process.env.EMAIL_FROM ?? "SobalTech <noreply@sobaltech.com>";
-const NOTIFY_ADDRESS =
-  process.env.EMAIL_NOTIFY ?? "hello@sobaltech.com";
+  process.env.EMAIL_FROM ?? "Sobaltech <sobal@sobaltech.com>";
+const NOTIFY_ADDRESS = process.env.EMAIL_NOTIFY ?? "sobal@sobaltech.com";
+
+const smtpTransport =
+  process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
+    ? nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT ?? 587),
+        secure:
+          process.env.SMTP_SECURE === "true" ||
+          Number(process.env.SMTP_PORT ?? 587) === 465,
+        auth: {
+          user: process.env.SMTP_USER,
+          pass: process.env.SMTP_PASS,
+        },
+      })
+    : null;
+
+type EmailMessage = {
+  to: string;
+  subject: string;
+  html: string;
+  replyTo?: string;
+};
+
+async function sendEmail(message: EmailMessage): Promise<void> {
+  if (smtpTransport) {
+    await smtpTransport.sendMail({
+      from: FROM_ADDRESS,
+      ...message,
+    });
+    return;
+  }
+
+  throw new Error(
+    "Zoho SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS.",
+  );
+}
 
 // ─── Contact notification to admin ────────────────────────────────────────────
 
 export async function sendContactNotification(
   data: ContactSubmission
 ): Promise<void> {
-  await resend.emails.send({
-    from: FROM_ADDRESS,
+  await sendEmail({
     to: NOTIFY_ADDRESS,
     subject: `New Contact: ${data.subject}`,
+    replyTo: data.email,
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
         <div style="background: #6366f1; padding: 24px; border-radius: 8px 8px 0 0;">
@@ -62,10 +95,10 @@ export async function sendContactNotification(
 export async function sendQuoteNotification(
   data: QuoteRequest
 ): Promise<void> {
-  await resend.emails.send({
-    from: FROM_ADDRESS,
+  await sendEmail({
     to: NOTIFY_ADDRESS,
     subject: `New Quote Request: ${data.projectType}`,
+    replyTo: data.email,
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
         <div style="background: #6366f1; padding: 24px; border-radius: 8px 8px 0 0;">
@@ -118,14 +151,13 @@ export async function sendContactConfirmation(
   email: string,
   name: string
 ): Promise<void> {
-  await resend.emails.send({
-    from: FROM_ADDRESS,
+  await sendEmail({
     to: email,
-    subject: "We received your message — SobalTech",
+    subject: "We received your message — Sobaltech",
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
         <div style="background: #6366f1; padding: 32px 24px; border-radius: 8px 8px 0 0; text-align: center;">
-          <h1 style="color: white; margin: 0; font-size: 24px;">SobalTech</h1>
+          <h1 style="color: white; margin: 0; font-size: 24px;">Sobaltech</h1>
           <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">Building digital excellence</p>
         </div>
         <div style="background: white; padding: 32px 24px; border-radius: 0 0 8px 8px; border: 1px solid #e2e8f0; border-top: none;">
@@ -139,7 +171,7 @@ export async function sendContactConfirmation(
           <div style="text-align: center; margin: 32px 0;">
             <a href="${process.env.NEXT_PUBLIC_APP_URL}"
                style="background: #6366f1; color: white; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px;">
-              Visit SobalTech
+              Visit Sobaltech
             </a>
           </div>
           <p style="color: #9ca3af; font-size: 13px; margin-top: 32px; padding-top: 16px; border-top: 1px solid #f3f4f6;">
@@ -159,14 +191,13 @@ export async function sendQuoteConfirmation(
   name: string,
   projectType: string
 ): Promise<void> {
-  await resend.emails.send({
-    from: FROM_ADDRESS,
+  await sendEmail({
     to: email,
-    subject: "Quote request received — SobalTech",
+    subject: "Quote request received — Sobaltech",
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
         <div style="background: #6366f1; padding: 32px 24px; border-radius: 8px 8px 0 0; text-align: center;">
-          <h1 style="color: white; margin: 0; font-size: 24px;">SobalTech</h1>
+          <h1 style="color: white; margin: 0; font-size: 24px;">Sobaltech</h1>
           <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">Building digital excellence</p>
         </div>
         <div style="background: white; padding: 32px 24px; border-radius: 0 0 8px 8px; border: 1px solid #e2e8f0; border-top: none;">

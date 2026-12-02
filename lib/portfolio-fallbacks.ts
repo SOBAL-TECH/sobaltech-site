@@ -41,9 +41,9 @@ export const FALLBACK_PROJECTS: Project[] = [
     order: 0,
     isPublished: true,
     completedAt: now,
-    seoTitle: "Nexus AI Platform | SobalTech Portfolio",
+    seoTitle: "Nexus AI Platform | Sobaltech Portfolio",
     seoDesc:
-      "AI analytics platform case study by SobalTech, covering dashboards, natural-language queries, anomaly detection, and enterprise data workflows.",
+      "AI analytics platform case study by Sobaltech, covering dashboards, natural-language queries, anomaly detection, and enterprise data workflows.",
     createdAt: now,
     updatedAt: now,
   },
@@ -85,7 +85,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     order: 1,
     isPublished: true,
     completedAt: now,
-    seoTitle: "GrowthStack SaaS Dashboard | SobalTech Portfolio",
+    seoTitle: "GrowthStack SaaS Dashboard | Sobaltech Portfolio",
     seoDesc:
       "SaaS analytics dashboard case study covering multi-tenant architecture, Stripe billing, reporting, and team collaboration.",
     createdAt: now,
@@ -129,7 +129,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     order: 2,
     isPublished: true,
     completedAt: now,
-    seoTitle: "RetailEdge Mobile App | SobalTech Portfolio",
+    seoTitle: "RetailEdge Mobile App | Sobaltech Portfolio",
     seoDesc:
       "Mobile commerce app case study covering React Native, recommendations, offline cart, notifications, and product discovery.",
     createdAt: now,
@@ -174,7 +174,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     order: 3,
     isPublished: true,
     completedAt: now,
-    seoTitle: "Finleap Cloud Migration | SobalTech Portfolio",
+    seoTitle: "Finleap Cloud Migration | Sobaltech Portfolio",
     seoDesc:
       "Cloud migration case study covering AWS, Kubernetes, Terraform, PostgreSQL, CI/CD, monitoring, and operational reliability.",
     createdAt: now,
@@ -219,7 +219,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     order: 4,
     isPublished: true,
     completedAt: now,
-    seoTitle: "HealthOS Patient Portal | SobalTech Portfolio",
+    seoTitle: "HealthOS Patient Portal | Sobaltech Portfolio",
     seoDesc:
       "HIPAA-compliant patient portal case study covering appointment booking, EHR integration, secure messaging, and healthcare compliance.",
     createdAt: now,
@@ -264,7 +264,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     order: 5,
     isPublished: true,
     completedAt: now,
-    seoTitle: "TradeFlow Logistics Platform | SobalTech Portfolio",
+    seoTitle: "TradeFlow Logistics Platform | Sobaltech Portfolio",
     seoDesc:
       "Logistics platform case study covering real-time fleet tracking, route optimisation, automated invoicing, and carrier analytics.",
     createdAt: now,

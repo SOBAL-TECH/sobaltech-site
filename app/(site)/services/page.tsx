@@ -30,7 +30,7 @@ import { ServiceVisual } from "@/components/site/service-visual";
 import type { Service } from "@/types";
 
 export const metadata: Metadata = buildMeta({
-  title: "Our Services | SobalTech",
+  title: "Our Services | Sobaltech",
   description:
     "End-to-end digital solutions: web development, mobile apps, cloud infrastructure, UI/UX design, API development, and AI integration.",
   path: "/services",

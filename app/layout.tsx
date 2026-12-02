@@ -26,13 +26,13 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://sobaltech.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SobalTech — Building Digital Excellence",
-    template: "SobalTech | %s",
+    default: "Sobaltech — Building Digital Excellence",
+    template: "Sobaltech | %s",
   },
   description:
-    "SobalTech is a full-service digital agency specializing in modern web development, mobile apps, and digital transformation. We build high-performance products that scale.",
+    "Sobaltech is a full-service digital agency specializing in modern web development, mobile apps, and digital transformation. We build high-performance products that scale.",
   keywords: [
-    "SobalTech",
+    "Sobaltech",
     "web development",
     "digital agency",
     "Next.js",
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     "UI/UX design",
     "digital transformation",
   ],
-  authors: [{ name: "SobalTech", url: siteUrl }],
-  creator: "SobalTech",
-  publisher: "SobalTech",
+  authors: [{ name: "Sobaltech", url: siteUrl }],
+  creator: "Sobaltech",
+  publisher: "Sobaltech",
   robots: {
     index: true,
     follow: true,
@@ -60,8 +60,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "SobalTech",
-    title: "SobalTech — Building Digital Excellence",
+    siteName: "Sobaltech",
+    title: "Sobaltech — Building Digital Excellence",
     description:
       "Full-service digital agency specializing in modern web development, mobile apps, and digital transformation.",
     images: [
@@ -69,13 +69,13 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "SobalTech — Building Digital Excellence",
+        alt: "Sobaltech — Building Digital Excellence",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SobalTech — Building Digital Excellence",
+    title: "Sobaltech — Building Digital Excellence",
     description:
       "Full-service digital agency specializing in modern web development, mobile apps, and digital transformation.",
     images: [`${siteUrl}/og-image.png`],

@@ -113,7 +113,7 @@ export default function SettingsPage() {
   const generalForm = useForm<GeneralSettingsValues>({
     resolver: zodResolver(GeneralSchema),
     defaultValues: {
-      site_name: "SobalTech",
+      site_name: "Sobaltech",
       site_tagline: "",
       site_description: "",
     },
@@ -161,7 +161,7 @@ export default function SettingsPage() {
   React.useEffect(() => {
     loadAllSettings().then((settings) => {
       generalForm.reset({
-        site_name: settings.site_name ?? "SobalTech",
+        site_name: settings.site_name ?? "Sobaltech",
         site_tagline: settings.site_tagline ?? "",
         site_description: settings.site_description ?? "",
       });
@@ -250,7 +250,7 @@ export default function SettingsPage() {
                   <FormItem>
                     <FormLabel>Site Name *</FormLabel>
                     <FormControl>
-                      <Input placeholder="SobalTech" {...field} />
+                      <Input placeholder="Sobaltech" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -372,7 +372,7 @@ export default function SettingsPage() {
                   <FormItem>
                     <FormLabel>Contact Email *</FormLabel>
                     <FormControl>
-                      <Input type="email" placeholder="hello@sobaltech.com" {...field} />
+                      <Input type="email" placeholder="sobal@sobaltech.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -458,7 +458,7 @@ export default function SettingsPage() {
                   <FormItem>
                     <FormLabel>Default Meta Title</FormLabel>
                     <FormControl>
-                      <Input placeholder="SobalTech — Building the Future" {...field} />
+                      <Input placeholder="Sobaltech — Building the Future" {...field} />
                     </FormControl>
                     <FormDescription className="text-xs">
                       {(field.value ?? "").length}/70

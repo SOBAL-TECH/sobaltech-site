@@ -160,7 +160,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              These terms govern your use of the SobalTech website and any services we provide.
+              These terms govern your use of the Sobaltech website and any services we provide.
               Please read them carefully before engaging us. They protect both you and us and ensure
               every engagement is transparent and clearly defined.
             </p>
@@ -269,7 +269,7 @@ export default function TermsPage() {
               </div>
 
               <p className="text-muted-foreground leading-relaxed">
-                SobalTech is a full-service digital technology company headquartered in Accra, Ghana.
+                Sobaltech is a full-service digital technology company headquartered in Accra, Ghana.
                 We provide end-to-end technology solutions to businesses across Africa and globally.
               </p>
 
@@ -328,7 +328,7 @@ export default function TermsPage() {
                     "Attempting to gain unauthorised access to any part of our website, servers, databases, or connected systems.",
                     "Introducing or distributing malware, ransomware, viruses, trojans, worms, or any other harmful code.",
                     "Scraping, crawling, or systematically copying content from this website for commercial use without written permission.",
-                    "Impersonating SobalTech, our staff, partners, or other users in any communication.",
+                    "Impersonating Sobaltech, our staff, partners, or other users in any communication.",
                     "Interfering with or disrupting the integrity or performance of the website or its underlying infrastructure.",
                   ]} />
                 </div>
@@ -342,7 +342,7 @@ export default function TermsPage() {
                   <BulletList items={[
                     "You are solely responsible for maintaining the confidentiality of your credentials.",
                     "You are responsible for all activity conducted under your account.",
-                    "You must notify us immediately at hello@sobaltech.com if you suspect any unauthorised access.",
+                    "You must notify us immediately at sobal@sobaltech.com if you suspect any unauthorised access.",
                     "You must not share credentials with any third party without prior written consent.",
                   ]} />
                 </div>
@@ -360,10 +360,10 @@ export default function TermsPage() {
 
               <div className="space-y-4">
                 <div className="rounded-xl border border-border bg-card p-5">
-                  <h3 className="text-sm font-semibold text-foreground mb-2">SobalTech Website Content</h3>
+                  <h3 className="text-sm font-semibold text-foreground mb-2">Sobaltech Website Content</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     All content on this website, including text, graphics, logos, illustrations,
-                    code, design systems, and software, is the property of SobalTech or its
+                    code, design systems, and software, is the property of Sobaltech or its
                     licensors and is protected by Ghanaian and international intellectual property
                     laws. No content may be reproduced, distributed, modified, or used commercially
                     without our prior written permission.
@@ -373,12 +373,12 @@ export default function TermsPage() {
                 <div className="rounded-xl border border-border bg-card p-5">
                   <h3 className="text-sm font-semibold text-foreground mb-2">Client Deliverables</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                    Upon receipt of full payment for a completed project, SobalTech assigns to the
+                    Upon receipt of full payment for a completed project, Sobaltech assigns to the
                     client all intellectual property rights in the custom-developed deliverables
                     specified in the SOW. The following are explicitly <strong className="text-foreground">excluded</strong> from this assignment:
                   </p>
                   <BulletList items={[
-                    "Pre-existing SobalTech tools, frameworks, internal libraries, and reusable components ('Background IP'): these are licensed, not transferred, for use within the delivered project only.",
+                    "Pre-existing Sobaltech tools, frameworks, internal libraries, and reusable components ('Background IP'): these are licensed, not transferred, for use within the delivered project only.",
                     "Open-source software components, which remain subject to their respective open-source licences.",
                     "Third-party assets, fonts, stock imagery, or licensed software incorporated into the deliverables.",
                   ]} />
@@ -387,7 +387,7 @@ export default function TermsPage() {
                 <div className="rounded-xl border border-border bg-card p-5">
                   <h3 className="text-sm font-semibold text-foreground mb-2">Portfolio Rights</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Unless the SOW explicitly restricts it, SobalTech reserves the right to reference,
+                    Unless the SOW explicitly restricts it, Sobaltech reserves the right to reference,
                     describe, and display completed work in its portfolio, case studies, website,
                     social media, and marketing materials. We will not disclose confidential business
                     information or client data when doing so.
@@ -416,7 +416,7 @@ export default function TermsPage() {
                   { icon: Banknote, title: "Currency", desc: "All fees are stated in Ghanaian Cedis (₵) unless the SOW explicitly specifies a different currency for international clients." },
                   { icon: Clock, title: "Payment Due", desc: "Invoices are due within 14 calendar days of the invoice date unless an alternative schedule is agreed in the SOW." },
                   { icon: AlertCircle, title: "Late Payment", desc: "Overdue invoices accrue interest at 2% per month from the due date until paid in full, compounded monthly." },
-                  { icon: Lock, title: "Withholding Rights", desc: "SobalTech may suspend work, withhold access to deliverables, or pause deployment until all outstanding amounts are settled." },
+                  { icon: Lock, title: "Withholding Rights", desc: "Sobaltech may suspend work, withhold access to deliverables, or pause deployment until all outstanding amounts are settled." },
                 ].map(({ icon: Icon, title, desc }) => (
                   <div key={title} className="rounded-xl border border-border bg-card p-4 flex items-start gap-3">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 dark:bg-violet-950/50">
@@ -479,7 +479,7 @@ export default function TermsPage() {
                     "Provide timely feedback, approvals, content, and access to third-party systems as required.",
                     "Assign a designated point of contact who has authority to make project decisions.",
                     "Review and respond to deliverables within the timescales agreed in the SOW.",
-                    "Inform SobalTech promptly of any changes to project requirements, budget, or deadlines.",
+                    "Inform Sobaltech promptly of any changes to project requirements, budget, or deadlines.",
                   ]} />
                   <div className="mt-3">
                     <Callout variant="warning">
@@ -494,7 +494,7 @@ export default function TermsPage() {
                   <h3 className="text-sm font-semibold text-foreground mb-2">Change Requests</h3>
                   <BulletList items={[
                     "All scope changes after project commencement must be agreed in writing before work begins.",
-                    "SobalTech will provide a written estimate of additional time and cost for any change request.",
+                    "Sobaltech will provide a written estimate of additional time and cost for any change request.",
                     "Minor clarifications within the spirit of the original brief do not require a formal change request.",
                   ]} />
                 </div>
@@ -502,8 +502,8 @@ export default function TermsPage() {
                 <div className="rounded-xl border border-border bg-card p-5">
                   <h3 className="text-sm font-semibold text-foreground mb-2">Bug Fix Warranty</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    SobalTech provides a <strong className="text-foreground">30-day post-delivery warranty</strong> on
-                    all custom development work. Defects that are directly attributable to SobalTech&rsquo;s
+                    Sobaltech provides a <strong className="text-foreground">30-day post-delivery warranty</strong> on
+                    all custom development work. Defects that are directly attributable to Sobaltech&rsquo;s
                     workmanship and are reported within this window will be rectified at no additional charge.
                     This warranty does not cover:
                   </p>
@@ -521,8 +521,8 @@ export default function TermsPage() {
                     "Either party may terminate a project agreement with 30 days' written notice.",
                     "Upon client-initiated cancellation, the client is liable for all work completed up to the termination date, calculated at the agreed daily or sprint rate.",
                     "Any non-cancellable third-party costs incurred on the client's behalf (e.g., licences, subscriptions, dedicated infrastructure) are also payable.",
-                    "SobalTech will deliver all completed and in-progress work to the client upon settlement of outstanding amounts.",
-                    "SobalTech may terminate immediately for material breach or non-payment exceeding 30 days past due, without prejudice to any other remedy.",
+                    "Sobaltech will deliver all completed and in-progress work to the client upon settlement of outstanding amounts.",
+                    "Sobaltech may terminate immediately for material breach or non-payment exceeding 30 days past due, without prejudice to any other remedy.",
                   ]} />
                 </div>
               </div>
@@ -538,7 +538,7 @@ export default function TermsPage() {
               </div>
 
               <p className="text-muted-foreground leading-relaxed">
-                Both SobalTech and the client agree to protect each other&rsquo;s confidential
+                Both Sobaltech and the client agree to protect each other&rsquo;s confidential
                 information with the same degree of care used to protect their own proprietary
                 information, and in no event less than reasonable care.
               </p>
@@ -623,9 +623,9 @@ export default function TermsPage() {
               <div className="rounded-xl border border-rose-200 bg-rose-50/50 dark:border-rose-800/40 dark:bg-rose-950/20 p-5 mb-5">
                 <h3 className="text-sm font-semibold text-foreground mb-2">Liability cap</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  To the maximum extent permitted by applicable law, SobalTech&rsquo;s total aggregate
+                  To the maximum extent permitted by applicable law, Sobaltech&rsquo;s total aggregate
                   liability for any claim arising out of or connected to these Terms or our Services
-                  shall not exceed the <strong className="text-foreground">total fees paid by you to SobalTech in the 3 months immediately
+                  shall not exceed the <strong className="text-foreground">total fees paid by you to Sobaltech in the 3 months immediately
                   preceding the event giving rise to the claim</strong>.
                 </p>
               </div>
@@ -633,7 +633,7 @@ export default function TermsPage() {
               <div className="rounded-xl border border-border bg-card p-5">
                 <h3 className="text-sm font-semibold text-foreground mb-3">Excluded losses</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                  In no event shall SobalTech be liable for any of the following, even if we have
+                  In no event shall Sobaltech be liable for any of the following, even if we have
                   been advised of the possibility of such damages:
                 </p>
                 <BulletList items={[
@@ -665,16 +665,16 @@ export default function TermsPage() {
               </div>
 
               <p className="text-muted-foreground leading-relaxed">
-                You agree to indemnify, defend, and hold harmless SobalTech and its officers,
+                You agree to indemnify, defend, and hold harmless Sobaltech and its officers,
                 directors, employees, contractors, and agents from and against any and all claims,
                 damages, losses, liabilities, costs, and expenses (including reasonable legal fees)
                 arising out of or relating to:
               </p>
               <BulletList items={[
                 "Your breach of any provision of these Terms.",
-                "Your misuse of the website or any SobalTech service.",
+                "Your misuse of the website or any Sobaltech service.",
                 "Your violation of any applicable law, regulation, or third-party right.",
-                "Content or materials you provide to SobalTech that infringe any intellectual property or privacy rights.",
+                "Content or materials you provide to Sobaltech that infringe any intellectual property or privacy rights.",
                 "Any claim by a third party arising from your use of deliverables in a manner inconsistent with the agreed scope.",
               ]} />
             </section>
@@ -694,10 +694,10 @@ export default function TermsPage() {
                 are governed by their own terms.
               </p>
               <BulletList items={[
-                "SobalTech is not responsible for the availability, content, privacy practices, or reliability of any third-party service.",
-                "Your use of third-party services integrated into a SobalTech-built product is subject to that provider's own terms and privacy policy.",
+                "Sobaltech is not responsible for the availability, content, privacy practices, or reliability of any third-party service.",
+                "Your use of third-party services integrated into a Sobaltech-built product is subject to that provider's own terms and privacy policy.",
                 "We will endeavour to notify clients of material third-party dependencies during the scoping phase.",
-                "Fees for third-party services (APIs, SaaS tools, cloud credits) are separate from SobalTech's fees unless explicitly included in the SOW.",
+                "Fees for third-party services (APIs, SaaS tools, cloud credits) are separate from Sobaltech's fees unless explicitly included in the SOW.",
               ]} />
             </section>
 
@@ -802,8 +802,8 @@ export default function TermsPage() {
                 {[
                   { title: "Entire Agreement", desc: "These Terms, together with any applicable SOW, project agreement, and our Privacy Policy, constitute the entire agreement between the parties regarding the subject matter and supersede all prior discussions, representations, and agreements." },
                   { title: "Severability", desc: "If any provision of these Terms is found to be unlawful, void, or unenforceable by a court of competent jurisdiction, that provision shall be severed. All remaining provisions shall continue in full force and effect." },
-                  { title: "Waiver", desc: "Failure by SobalTech to enforce any provision of these Terms shall not constitute a waiver of our right to enforce it at a later date. Waivers must be in writing and signed by an authorised SobalTech representative." },
-                  { title: "Assignment", desc: "You may not assign your rights or obligations under these Terms or any SOW without SobalTech's prior written consent. SobalTech may assign these Terms in connection with a merger, acquisition, or sale of assets with reasonable notice to you." },
+                  { title: "Waiver", desc: "Failure by Sobaltech to enforce any provision of these Terms shall not constitute a waiver of our right to enforce it at a later date. Waivers must be in writing and signed by an authorised Sobaltech representative." },
+                  { title: "Assignment", desc: "You may not assign your rights or obligations under these Terms or any SOW without Sobaltech's prior written consent. Sobaltech may assign these Terms in connection with a merger, acquisition, or sale of assets with reasonable notice to you." },
                   { title: "Force Majeure", desc: "Neither party shall be liable for delays or failure to perform obligations caused by events beyond their reasonable control, including but not limited to natural disasters, power outages, internet service disruptions, government actions, strikes, or acts of war. The affected party must notify the other promptly and resume performance as soon as reasonably practicable." },
                   { title: "Notices", desc: "All legal notices under these Terms must be in writing and delivered by email with confirmation of receipt, or by registered post to the addresses recorded in the applicable SOW." },
                 ].map(({ title, desc }) => (
@@ -832,7 +832,7 @@ export default function TermsPage() {
               <div className="mt-6 grid sm:grid-cols-2 gap-4">
                 {[
                   { icon: Mail, label: "Legal queries", value: "legal@sobaltech.com", href: "mailto:legal@sobaltech.com" },
-                  { icon: Briefcase, label: "General enquiries", value: "hello@sobaltech.com", href: "mailto:hello@sobaltech.com" },
+                  { icon: Briefcase, label: "General enquiries", value: "sobal@sobaltech.com", href: "mailto:sobal@sobaltech.com" },
                 ].map(({ icon: Icon, label, value, href }) => (
                   <a key={label} href={href} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 hover:border-violet-300 dark:hover:border-violet-700 hover:shadow-sm transition-all">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-100 dark:bg-violet-950/50">
@@ -851,7 +851,7 @@ export default function TermsPage() {
                   <Globe className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-semibold text-foreground">Registered Address</p>
-                    <p className="text-sm text-muted-foreground mt-0.5">SobalTech, Spintex Road, Accra, Ghana</p>
+                    <p className="text-sm text-muted-foreground mt-0.5">Sobaltech, Spintex Road, Accra, Ghana</p>
                   </div>
                 </div>
               </div>

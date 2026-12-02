@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://sobaltech.com";
 const defaultImage = `${siteUrl}/og-image.png`;
-const siteName = "SobalTech";
+const siteName = "Sobaltech";
 const twitterHandle = "@sobaltech";
 
 export { siteUrl };
@@ -71,7 +71,7 @@ export function organizationJsonLd() {
     ],
     contactPoint: {
       "@type": "ContactPoint",
-      email: "hello@sobaltech.com",
+      email: "sobal@sobaltech.com",
       contactType: "customer support",
     },
   };

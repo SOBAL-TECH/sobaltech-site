@@ -30,7 +30,7 @@ export const BlogPostFormSchema = z.object({
     .string()
     .min(2, "Author name must be at least 2 characters")
     .max(100, "Author name must be less than 100 characters")
-    .default("SobalTech Team"),
+    .default("Sobaltech Team"),
   authorImage: z
     .string()
     .url("Please enter a valid image URL")

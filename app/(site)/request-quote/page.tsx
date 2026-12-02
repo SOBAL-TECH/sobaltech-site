@@ -6,7 +6,7 @@ import { QuoteForm } from "./quote-form";
 // ─── SEO ──────────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = buildMeta({
-  title: "Request a Quote | SobalTech",
+  title: "Request a Quote | Sobaltech",
   description:
     "Tell us about your project and we'll send you a tailored proposal within 2 to 3 business days. No commitment required.",
   path: "/request-quote",

@@ -6,8 +6,8 @@ import type { Metadata } from "next";
 // publicly accessible.
 export const metadata: Metadata = {
   title: {
-    default: "Admin — SobalTech",
-    template: "Admin | %s — SobalTech",
+    default: "Admin — Sobaltech",
+    template: "Admin | %s — Sobaltech",
   },
   robots: { index: false, follow: false },
 };

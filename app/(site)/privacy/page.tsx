@@ -156,7 +156,7 @@ export default function PrivacyPage() {
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
               Your privacy is not an afterthought. It is built into how we operate. This policy
-              explains exactly what personal data SobalTech collects, why we collect it, how we
+              explains exactly what personal data Sobaltech collects, why we collect it, how we
               protect it, and the controls you have over it.
             </p>
 
@@ -433,7 +433,7 @@ export default function PrivacyPage() {
                   {
                     title: "Business Transfers",
                     items: [
-                      "In the event of a merger, acquisition, or sale of SobalTech's assets, your data may be transferred to the acquiring entity.",
+                      "In the event of a merger, acquisition, or sale of Sobaltech's assets, your data may be transferred to the acquiring entity.",
                       "You will be notified via email and a prominent site notice at least 30 days before any such transfer.",
                     ],
                   },
@@ -554,7 +554,7 @@ export default function PrivacyPage() {
               </div>
 
               <p className="text-muted-foreground leading-relaxed">
-                Security is core to what SobalTech does. We hold ourselves to the same standards
+                Security is core to what Sobaltech does. We hold ourselves to the same standards
                 we apply to client products. Our infrastructure and operational practices reflect
                 this commitment.
               </p>
@@ -640,7 +640,7 @@ export default function PrivacyPage() {
               </div>
 
               <p className="text-muted-foreground leading-relaxed">
-                SobalTech is headquartered in Accra, Ghana. Our hosting providers and processors
+                Sobaltech is headquartered in Accra, Ghana. Our hosting providers and processors
                 operate globally, meaning your data may be transferred to and processed in countries
                 outside Ghana, including the United States and European Union.
               </p>
@@ -669,7 +669,7 @@ export default function PrivacyPage() {
               </div>
 
               <p className="text-muted-foreground leading-relaxed">
-                SobalTech&rsquo;s website and services are intended for business and professional use.
+                Sobaltech&rsquo;s website and services are intended for business and professional use.
                 We do not knowingly collect or solicit personal data from individuals under the age
                 of <strong className="text-foreground">16</strong>.
               </p>
@@ -763,7 +763,7 @@ export default function PrivacyPage() {
                   <Globe className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-semibold text-foreground">Postal Address</p>
-                    <p className="text-sm text-muted-foreground mt-0.5">SobalTech, Spintex Road, Accra, Ghana</p>
+                    <p className="text-sm text-muted-foreground mt-0.5">Sobaltech, Spintex Road, Accra, Ghana</p>
                   </div>
                 </div>
               </div>
@@ -773,7 +773,7 @@ export default function PrivacyPage() {
                 <Link href="/terms" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
                   Terms of Service
                 </Link>{" "}
-                for the full framework governing your use of SobalTech.
+                for the full framework governing your use of Sobaltech.
               </p>
             </section>
 

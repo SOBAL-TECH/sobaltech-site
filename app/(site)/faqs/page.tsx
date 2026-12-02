@@ -21,12 +21,12 @@ const FAQS = [
   // General
   {
     category: "general",
-    q: "What does SobalTech do?",
-    a: "SobalTech is a full-service digital technology company based in Accra, Ghana. We design, build, and maintain web applications, mobile apps, cloud infrastructure, AI integrations, cybersecurity systems, and IT solutions for businesses across Africa and globally.",
+    q: "What does Sobaltech do?",
+    a: "Sobaltech is a full-service digital technology company based in Accra, Ghana. We design, build, and maintain web applications, mobile apps, cloud infrastructure, AI integrations, cybersecurity systems, and IT solutions for businesses across Africa and globally.",
   },
   {
     category: "general",
-    q: "Where is SobalTech based and do you work with international clients?",
+    q: "Where is Sobaltech based and do you work with international clients?",
     a: "We are headquartered in Spintex, Accra, Ghana. We work with clients across Africa, Europe, North America, and beyond. All project communication, delivery, and support are handled remotely with structured async workflows and regular video check-ins.",
   },
   {
@@ -36,8 +36,8 @@ const FAQS = [
   },
   {
     category: "general",
-    q: "How is SobalTech different from a freelancer or a large agency?",
-    a: "Freelancers offer speed but limited bandwidth and accountability. Large agencies offer resources but often slow things down with overhead. SobalTech gives you a focused, senior team with agency-level reliability and startup-level responsiveness. You get a dedicated point of contact, transparent progress tracking, and a team that treats your product as their own.",
+    q: "How is Sobaltech different from a freelancer or a large agency?",
+    a: "Freelancers offer speed but limited bandwidth and accountability. Large agencies offer resources but often slow things down with overhead. Sobaltech gives you a focused, senior team with agency-level reliability and startup-level responsiveness. You get a dedicated point of contact, transparent progress tracking, and a team that treats your product as their own.",
   },
   {
     category: "general",
@@ -53,7 +53,7 @@ const FAQS = [
   },
   {
     category: "process",
-    q: "How do I start a project with SobalTech?",
+    q: "How do I start a project with Sobaltech?",
     a: "Start by submitting a quote request or booking a free 30-minute discovery call. We will review your requirements, ask clarifying questions, and come back with a scoped proposal covering timeline, cost, and recommended approach. There is no obligation to proceed.",
   },
   {
@@ -219,7 +219,7 @@ export default function FAQsPage() {
               Frequently asked questions
             </h1>
             <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-              Everything you need to know about working with SobalTech. Can&apos;t find your answer? Reach out directly.
+              Everything you need to know about working with Sobaltech. Can&apos;t find your answer? Reach out directly.
             </p>
             <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
