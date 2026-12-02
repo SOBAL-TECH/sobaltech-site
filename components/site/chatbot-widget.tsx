@@ -11,6 +11,67 @@ type Message = {
   content: string;
 };
 
+function formatInline(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*|__[^_]+__|`[^`]+`)/g);
+  return parts.map((part, index) => {
+    if ((part.startsWith("**") && part.endsWith("**")) || (part.startsWith("__") && part.endsWith("__"))) {
+      return <strong key={index} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code key={index} className="rounded bg-black/10 px-1 py-0.5 text-[0.9em] dark:bg-white/10">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={index}>{part}</React.Fragment>;
+  });
+}
+
+function FormattedMessage({ content }: { content: string }) {
+  return (
+    <div className="space-y-1.5">
+      {content.split(/\r?\n/).map((line, index) => {
+        const trimmed = line.trim();
+        if (!trimmed) return <div key={index} className="h-1" />;
+
+        const heading = trimmed.match(/^#{1,3}\s+(.+)$/);
+        if (heading) {
+          return (
+            <p key={index} className="pt-1 text-[13px] font-bold tracking-tight">
+              {formatInline(heading[1])}
+            </p>
+          );
+        }
+
+        const bullet = trimmed.match(/^[-*]\s+(.+)$/);
+        if (bullet) {
+          return (
+            <div key={index} className="flex items-start gap-2">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+              <span>{formatInline(bullet[1])}</span>
+            </div>
+          );
+        }
+
+        const numbered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+        if (numbered) {
+          return (
+            <div key={index} className="flex items-start gap-2">
+              <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+                {trimmed.match(/^\d+/)?.[0]}.
+              </span>
+              <span>{formatInline(numbered[1])}</span>
+            </div>
+          );
+        }
+
+        return <p key={index}>{formatInline(line)}</p>;
+      })}
+    </div>
+  );
+}
+
 const STARTER_MESSAGES: Message[] = [
   {
     role: "assistant",
@@ -132,7 +193,11 @@ export function ChatbotWidget() {
                         : "border border-border bg-muted/60 text-foreground"
                     )}
                   >
-                    {message.content}
+                    {message.role === "assistant" ? (
+                      <FormattedMessage content={message.content} />
+                    ) : (
+                      message.content
+                    )}
                   </div>
                 </div>
               ))}
