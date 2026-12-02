@@ -36,7 +36,7 @@ export function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden border-b border-border bg-background pt-24">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-x-0 top-0 h-[660px] bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.16),transparent_36%),linear-gradient(to_bottom,rgba(248,250,252,1),rgba(255,255,255,0))] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.18),transparent_38%),linear-gradient(to_bottom,rgba(15,23,42,0.75),rgba(2,6,23,0))]" />
+        <div className="absolute inset-x-0 top-0 h-[660px] bg-[radial-gradient(circle_at_50%_0%,rgba(47,85,231,0.18),transparent_36%),linear-gradient(to_bottom,rgba(248,250,252,1),rgba(255,255,255,0))] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(47,85,231,0.2),transparent_38%),linear-gradient(to_bottom,rgba(15,23,42,0.75),rgba(2,6,23,0))]" />
         <div className="absolute left-[-12rem] top-36 h-[28rem] w-[28rem] rounded-full bg-indigo-300/18 blur-3xl dark:bg-indigo-500/10" />
         <div className="absolute right-[-10rem] top-20 h-[30rem] w-[30rem] rounded-full bg-violet-300/18 blur-3xl dark:bg-violet-500/10" />
         <div className="site-vertical-lines opacity-35" />
