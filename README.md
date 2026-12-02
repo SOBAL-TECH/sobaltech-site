@@ -47,7 +47,7 @@ EMAIL_FROM="Sobaltech <sobal@sobaltech.com>"
 EMAIL_NOTIFY="sobal@sobaltech.com"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 GEMINI_API_KEY="..."
-GEMINI_MODEL="gemini-2.5-flash"
+GEMINI_MODEL="gemini-3.8-flash"
 GOOGLE_MAPS_API_KEY="AIza..."
 
 # Optional chatbot fallback
