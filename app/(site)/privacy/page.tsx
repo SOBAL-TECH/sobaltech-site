@@ -410,7 +410,7 @@ export default function PrivacyPage() {
                   {
                     title: "Service Providers (Data Processors)",
                     items: [
-                      "Email delivery: Resend (transactional emails) and Mailchimp (newsletter).",
+                      "Email delivery: Zoho Mail SMTP for transactional messages and newsletter subscription notifications.",
                       "Cloud hosting: Vercel (website) and cloud infrastructure providers for project workloads.",
                       "Analytics: privacy-friendly, cookieless analytics platforms (aggregate only).",
                       "Payment processing: Stripe or local Ghanaian payment gateways for invoices.",

@@ -69,6 +69,11 @@ export function AboutStory() {
                 should work together to solve real business problems.
               </p>
               <p>
+                We are a registered Ghanaian company, working from Accra with
+                clients and teams that need dependable technology and clear
+                delivery.
+              </p>
+              <p>
                 Our work combines full-stack software engineering, mobile and
                 web application development, UI/UX design, AI solutions, cloud
                 computing, cybersecurity, networking, systems integration, and

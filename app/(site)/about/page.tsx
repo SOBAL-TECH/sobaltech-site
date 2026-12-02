@@ -14,7 +14,7 @@ import type { TeamMember } from "@/types";
 export const metadata: Metadata = buildMeta({
   title: "About Sobaltech: Our Story and Mission",
   description:
-    "Learn about Sobaltech, a Ghana-based technology company building software, AI, cloud, cybersecurity, networking, and digital transformation solutions.",
+    "Learn about Sobaltech, a Ghana-registered technology company building software, AI, cloud, cybersecurity, networking, and digital transformation solutions.",
   path: "/about",
 });
 
@@ -40,11 +40,11 @@ export default async function AboutPage() {
     <>
       <PageHeader
         title="About Sobaltech"
-        description="We're a Ghana-based technology company helping businesses design, build, secure, and scale practical digital systems."
+        description="We are a Ghana-registered technology company helping businesses design, build, secure, and scale practical digital systems."
         breadcrumbs={[{ label: "About", href: "/about" }]}
       >
         <div className="flex flex-wrap gap-2 pt-2">
-          {["Accra, Ghana", "Software + Cloud + Security", "Built for practical business outcomes"].map(
+          {["Registered in Ghana", "Accra, Ghana", "Software + Cloud + Security"].map(
             (item) => (
               <span
                 key={item}

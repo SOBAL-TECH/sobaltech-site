@@ -231,3 +231,20 @@ export async function sendQuoteConfirmation(
     `,
   });
 }
+
+export async function sendNewsletterSubscriptionNotification(
+  email: string,
+): Promise<void> {
+  await sendEmail({
+    to: NOTIFY_ADDRESS,
+    subject: "New Sobaltech newsletter subscriber",
+    replyTo: email,
+    html: `
+      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
+        <h1 style="color: #312e81;">New newsletter subscriber</h1>
+        <p style="color: #374151;">A visitor asked to receive Sobaltech updates.</p>
+        <p><a href="mailto:${email}" style="color: #4f46e5;">${email}</a></p>
+      </div>
+    `,
+  });
+}

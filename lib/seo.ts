@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://sobaltech.com";
 const defaultImage = `${siteUrl}/og-image.png`;
 const siteName = "Sobaltech";
-const twitterHandle = "@sobaltech";
+const twitterHandle = "@coder_sobal";
 
 export { siteUrl };
 
@@ -65,10 +65,16 @@ export function organizationJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,
     sameAs: [
-      "https://twitter.com/sobaltech",
-      "https://linkedin.com/company/sobaltech",
-      "https://github.com/sobaltech",
+      "https://x.com/coder_sobal",
+      "https://www.linkedin.com/in/samuel-osei-adu-8460aa168",
+      "https://github.com/samuel355",
     ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Accra",
+      addressCountry: "GH",
+    },
+    areaServed: ["Ghana", "Africa"],
     contactPoint: {
       "@type": "ContactPoint",
       email: "sobal@sobaltech.com",

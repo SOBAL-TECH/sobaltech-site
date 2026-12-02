@@ -29,9 +29,9 @@ const resourceLinks = [
 ];
 
 const socialLinks = [
-  { label: "Twitter / X", href: "https://twitter.com/sobaltech", Icon: Twitter },
-  { label: "LinkedIn", href: "https://linkedin.com/company/sobaltech", Icon: Linkedin },
-  { label: "GitHub", href: "https://github.com/sobaltech", Icon: Github },
+  { label: "X", href: "https://x.com/coder_sobal", Icon: Twitter },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/samuel-osei-adu-8460aa168", Icon: Linkedin },
+  { label: "GitHub", href: "https://github.com/samuel355", Icon: Github },
 ];
 
 // ─── Footer link column ───────────────────────────────────────────────────────

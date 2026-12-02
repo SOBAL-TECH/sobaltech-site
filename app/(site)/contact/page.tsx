@@ -51,13 +51,13 @@ const contactDetails = [
 ];
 
 const socialLinks = [
-  { Icon: Twitter, label: "Twitter", href: "https://twitter.com/sobaltech" },
+  { Icon: Twitter, label: "X", href: "https://x.com/coder_sobal" },
   {
     Icon: Linkedin,
     label: "LinkedIn",
-    href: "https://linkedin.com/company/sobaltech",
+    href: "https://www.linkedin.com/in/samuel-osei-adu-8460aa168",
   },
-  { Icon: Github, label: "GitHub", href: "https://github.com/sobaltech" },
+  { Icon: Github, label: "GitHub", href: "https://github.com/samuel355" },
 ];
 
 // ─── Page ─────────────────────────────────────────────────────────────────────

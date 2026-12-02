@@ -31,6 +31,9 @@ export const metadata: Metadata = {
   },
   description:
     "Sobaltech provides software development, IT services, cybersecurity, cloud, networking, data, and AI solutions for growing businesses.",
+  applicationName: "Sobaltech",
+  category: "technology",
+  classification: "Software development and IT services",
   keywords: [
     "Sobaltech",
     "web development",
@@ -79,7 +82,7 @@ export const metadata: Metadata = {
     description:
       "Full-service digital agency specializing in modern web development, mobile apps, and digital transformation.",
     images: [`${siteUrl}/og-image.png`],
-    creator: "@sobaltech",
+    creator: "@coder_sobal",
   },
   icons: {
     icon: [
@@ -115,6 +118,41 @@ export default function RootLayout({
       className={`${sora.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen bg-background font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: "Sobaltech",
+                legalName: "Sobaltech",
+                url: "https://www.sobaltech.com",
+                email: "sobal@sobaltech.com",
+                logo: "https://www.sobaltech.com/logo.png",
+                description:
+                  "A Ghana-registered technology company delivering software, IT, cloud, cybersecurity, and AI solutions.",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Accra",
+                  addressCountry: "GH",
+                },
+                sameAs: [
+                  "https://github.com/samuel355",
+                  "https://www.linkedin.com/in/samuel-osei-adu-8460aa168",
+                  "https://x.com/coder_sobal",
+                ],
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "Sobaltech",
+                url: "https://www.sobaltech.com",
+                inLanguage: "en-GH",
+              },
+            ]),
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

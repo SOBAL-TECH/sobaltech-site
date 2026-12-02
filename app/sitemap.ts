@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
 import { siteUrl } from "@/lib/seo";
+import { FALLBACK_PROJECTS } from "@/lib/portfolio-fallbacks";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
@@ -16,6 +17,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/careers`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/request-quote`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteUrl}/testimonials`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/faqs`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${siteUrl}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   // ─── Dynamic routes ─────────────────────────────────────────────────────────
@@ -57,9 +62,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-    const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
-      url: `${siteUrl}/portfolio/${p.slug}`,
-      lastModified: p.updatedAt,
+    const projectSlugs = new Map(
+      FALLBACK_PROJECTS.map((project) => [project.slug, project.updatedAt]),
+    );
+    projects.forEach((project) => projectSlugs.set(project.slug, project.updatedAt));
+    const projectRoutes: MetadataRoute.Sitemap = Array.from(projectSlugs).map(([slug, updatedAt]) => ({
+      url: `${siteUrl}/portfolio/${slug}`,
+      lastModified: updatedAt,
       changeFrequency: "monthly",
       priority: 0.6,
     }));
