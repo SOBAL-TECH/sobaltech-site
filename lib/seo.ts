@@ -71,7 +71,8 @@ export function organizationJsonLd() {
     ],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Accra",
+      addressRegion: "Greater Accra",
+      addressLocality: "Baatsonaa, Spintex, Accra",
       addressCountry: "GH",
     },
     areaServed: ["Ghana", "Africa"],

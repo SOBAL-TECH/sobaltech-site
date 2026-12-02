@@ -658,7 +658,7 @@ async function main() {
     // Contact
     { key: "contact_email", value: "sobal@sobaltech.com", type: "text", group: "contact", label: "Contact Email" },
     { key: "contact_phone", value: "Available after inquiry", type: "text", group: "contact", label: "Phone Number" },
-    { key: "contact_address", value: "Spintex, Accra, Ghana", type: "text", group: "contact", label: "Address" },
+    { key: "contact_address", value: "Baatsonaa, Spintex, Accra, Ghana", type: "text", group: "contact", label: "Address" },
     { key: "social_twitter", value: "https://x.com/coder_sobal", type: "text", group: "contact", label: "X URL" },
     { key: "social_linkedin", value: "https://www.linkedin.com/in/samuel-osei-adu-8460aa168", type: "text", group: "contact", label: "LinkedIn URL" },
     { key: "social_github", value: "https://github.com/samuel355", type: "text", group: "contact", label: "GitHub URL" },

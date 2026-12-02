@@ -134,7 +134,8 @@ export default function RootLayout({
                   "A Ghana-registered technology company delivering software, IT, cloud, cybersecurity, and AI solutions.",
                 address: {
                   "@type": "PostalAddress",
-                  addressLocality: "Accra",
+                  addressRegion: "Greater Accra",
+                  addressLocality: "Baatsonaa, Spintex, Accra",
                   addressCountry: "GH",
                 },
                 sameAs: [

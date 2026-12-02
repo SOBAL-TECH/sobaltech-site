@@ -851,7 +851,7 @@ export default function TermsPage() {
                   <Globe className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-semibold text-foreground">Registered Address</p>
-                    <p className="text-sm text-muted-foreground mt-0.5">Sobaltech, Spintex Road, Accra, Ghana</p>
+                    <p className="text-sm text-muted-foreground mt-0.5">Sobaltech, Baatsonaa, Spintex, Accra, Ghana</p>
                   </div>
                 </div>
               </div>

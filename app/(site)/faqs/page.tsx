@@ -27,7 +27,7 @@ const FAQS = [
   {
     category: "general",
     q: "Where is Sobaltech based and do you work with international clients?",
-    a: "We are headquartered in Spintex, Accra, Ghana. We work with clients across Africa, Europe, North America, and beyond. All project communication, delivery, and support are handled remotely with structured async workflows and regular video check-ins.",
+    a: "We are based around Baatsonaa, Spintex, Accra, Ghana. We work with clients across Africa, Europe, North America, and beyond. All project communication, delivery, and support are handled remotely with structured async workflows and regular video check-ins.",
   },
   {
     category: "general",

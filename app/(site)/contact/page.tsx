@@ -39,7 +39,7 @@ const contactDetails = [
   {
     Icon: MapPin,
     label: "Location",
-    value: "Spintex, Accra, Ghana",
+    value: "Baatsonaa, Spintex, Accra, Ghana",
     href: null,
   },
   {
@@ -148,16 +148,11 @@ export default function ContactPage() {
                   <div className="text-center space-y-1 p-4">
                     <MapPin className="h-8 w-8 text-muted-foreground/40 mx-auto" />
                     <p className="text-xs text-muted-foreground">
-                      Spintex, Accra, Ghana
+                      Baatsonaa, Spintex, Accra, Ghana
                     </p>
-                    <a
-                      href="https://maps.google.com/?q=Spintex,+Accra,+Ghana"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-primary hover:underline"
-                    >
-                      View on Google Maps →
-                    </a>
+                    <p className="text-[11px] text-muted-foreground/80">
+                      Area-level location shared for privacy.
+                    </p>
                   </div>
                 </div>
               </div>

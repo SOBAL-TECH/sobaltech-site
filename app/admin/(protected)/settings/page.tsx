@@ -399,7 +399,7 @@ export default function SettingsPage() {
                     <FormItem>
                       <FormLabel>Address</FormLabel>
                       <FormControl>
-                        <Input placeholder="Spintex, Accra, Ghana" {...field} />
+                        <Input placeholder="Baatsonaa, Spintex, Accra, Ghana" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
