@@ -166,7 +166,7 @@ export function ChatbotWidget() {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder="Ask about your project…"
-              className="h-10 min-w-0 flex-1 rounded-full border border-border bg-background px-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-indigo-400"
+              className="h-10 min-w-0 flex-1 rounded-full border border-border bg-background px-4 text-base outline-none transition-colors placeholder:text-muted-foreground focus:border-indigo-400 sm:text-sm"
             />
             <Button
               type="submit"

@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Container } from "@/components/shared/container";
 
 import { CTASection } from "@/components/site/cta-section";
-import { FALLBACK_PROJECTS } from "@/lib/portfolio-fallbacks";
+import { ensureProjectVisuals, FALLBACK_PROJECTS } from "@/lib/portfolio-fallbacks";
 import { PortfolioFilters } from "./filters";
 import type { Project } from "@/types";
 
@@ -34,7 +34,9 @@ async function getProjects(): Promise<Project[]> {
     if (projects.length === 0) return FALLBACK_PROJECTS;
     const realProjectSlugs = new Set(FALLBACK_PROJECTS.slice(0, 4).map((project) => project.slug));
     const realProjects = FALLBACK_PROJECTS.filter((project) => realProjectSlugs.has(project.slug));
-    const databaseProjects = projects.filter((project) => !realProjectSlugs.has(project.slug));
+    const databaseProjects = projects
+      .filter((project) => !realProjectSlugs.has(project.slug))
+      .map((project, index) => ensureProjectVisuals(project, index));
     return [...realProjects, ...databaseProjects];
   } catch {
     return FALLBACK_PROJECTS;

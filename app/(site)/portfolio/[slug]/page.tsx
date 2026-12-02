@@ -15,7 +15,11 @@ import {
 import { prisma } from "@/lib/db";
 import { buildMeta, breadcrumbJsonLd } from "@/lib/seo";
 import { CTASection } from "@/components/site/cta-section";
-import { FALLBACK_PROJECTS, getFallbackProject } from "@/lib/portfolio-fallbacks";
+import {
+  ensureProjectVisuals,
+  FALLBACK_PROJECTS,
+  getFallbackProject,
+} from "@/lib/portfolio-fallbacks";
 import { formatDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
@@ -95,11 +99,14 @@ async function getProjectData(slug: string) {
       take: 3,
     }),
   ]);
-  const fallbackProject = project ?? getFallbackProject(slug);
+  const fallbackProject = project ? ensureProjectVisuals(project) : getFallbackProject(slug);
   const fallbackRelated = FALLBACK_PROJECTS.filter((p) => p.slug !== slug).slice(0, 3);
   return {
     project: fallbackProject,
-    related: related.length > 0 ? related : fallbackRelated,
+    related:
+      related.length > 0
+        ? related.map((item, index) => ensureProjectVisuals(item, index))
+        : fallbackRelated,
   };
 }
 

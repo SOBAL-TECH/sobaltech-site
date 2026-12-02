@@ -17,6 +17,25 @@ import swiftWebsite3 from "@/app/images/projects/swift-website/swift-website-3.p
 
 const now = new Date("2026-01-01T00:00:00.000Z");
 
+export const GENERIC_PROJECT_IMAGES = [
+  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&h=900&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&h=900&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1400&h=900&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1400&h=900&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1400&h=900&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1400&h=900&auto=format&fit=crop&q=80",
+] as const;
+
+export function ensureProjectVisuals(project: Project, index = 0): Project {
+  if (project.coverImage) return project;
+  const image = GENERIC_PROJECT_IMAGES[index % GENERIC_PROJECT_IMAGES.length];
+  return {
+    ...project,
+    coverImage: image,
+    images: project.images.length > 0 ? project.images : [image],
+  };
+}
+
 export const FALLBACK_PROJECTS: Project[] = [
   {
     id: "fallback-getoneplot-website",
@@ -193,7 +212,11 @@ export const FALLBACK_PROJECTS: Project[] = [
     `,
     coverImage:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&auto=format&fit=crop&q=80",
-    images: [],
+    images: [
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1400&h=900&auto=format&fit=crop&q=80",
+    ],
     tags: ["Next.js", "Python", "OpenAI", "PostgreSQL", "AWS"],
     client: "Nexus AI",
     liveUrl: null,
@@ -237,7 +260,11 @@ export const FALLBACK_PROJECTS: Project[] = [
     `,
     coverImage:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=600&auto=format&fit=crop&q=80",
-    images: [],
+    images: [
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1400&h=900&auto=format&fit=crop&q=80",
+    ],
     tags: ["React", "Node.js", "Stripe", "Redis", "Docker"],
     client: "GrowthStack",
     liveUrl: null,
@@ -281,7 +308,11 @@ export const FALLBACK_PROJECTS: Project[] = [
     `,
     coverImage:
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&h=600&auto=format&fit=crop&q=80",
-    images: [],
+    images: [
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1400&h=900&auto=format&fit=crop&q=80",
+    ],
     tags: ["React Native", "Expo", "TypeScript", "GraphQL", "Firebase"],
     client: "RetailEdge",
     liveUrl: null,
@@ -326,7 +357,11 @@ export const FALLBACK_PROJECTS: Project[] = [
     `,
     coverImage:
       "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&h=600&auto=format&fit=crop&q=80",
-    images: [],
+    images: [
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=1400&h=900&auto=format&fit=crop&q=80",
+    ],
     tags: ["AWS", "Kubernetes", "Terraform", "PostgreSQL", "CI/CD"],
     client: "Finleap",
     liveUrl: null,
@@ -371,7 +406,11 @@ export const FALLBACK_PROJECTS: Project[] = [
     `,
     coverImage:
       "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=600&auto=format&fit=crop&q=80",
-    images: [],
+    images: [
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1400&h=900&auto=format&fit=crop&q=80",
+    ],
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "AWS"],
     client: "HealthOS",
     liveUrl: null,
@@ -416,7 +455,11 @@ export const FALLBACK_PROJECTS: Project[] = [
     `,
     coverImage:
       "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&h=600&auto=format&fit=crop&q=80",
-    images: [],
+    images: [
+      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=1400&h=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=1400&h=900&auto=format&fit=crop&q=80",
+    ],
     tags: ["React", "Node.js", "Socket.io", "MongoDB", "Google Cloud"],
     client: "TradeFlow",
     liveUrl: null,
