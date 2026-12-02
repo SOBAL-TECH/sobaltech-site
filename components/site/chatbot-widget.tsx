@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Bot, Loader2, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -25,6 +26,7 @@ const SUGGESTIONS = [
 ];
 
 export function ChatbotWidget() {
+  const reduceMotion = useReducedMotion();
   const [open, setOpen] = React.useState(false);
   const [messages, setMessages] = React.useState<Message[]>(STARTER_MESSAGES);
   const [input, setInput] = React.useState("");
@@ -81,9 +83,16 @@ export function ChatbotWidget() {
   };
 
   return (
-    <div className="fixed bottom-20 right-5 z-50 flex flex-col items-end gap-3">
-      {open && (
-        <div className="w-[calc(100vw-2.5rem)] max-w-[380px] overflow-hidden rounded-xl border border-slate-200/80 bg-white/88 shadow-[0_24px_80px_rgba(15,23,42,0.18)] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/88 dark:shadow-[0_24px_80px_rgba(0,0,0,0.55)]">
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-6">
+      <AnimatePresence mode="wait">
+        {open && (
+          <motion.div
+            initial={reduceMotion ? undefined : { opacity: 0, y: 18, scale: 0.96 }}
+            animate={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="w-[calc(100vw-2.5rem)] max-w-[380px] origin-bottom-right overflow-hidden rounded-xl border border-slate-200/80 bg-white/88 shadow-[0_24px_80px_rgba(15,23,42,0.18)] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/88 dark:shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
+          >
           <div className="border-b border-border bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 p-4 text-white">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -182,13 +191,16 @@ export function ChatbotWidget() {
               )}
             </Button>
           </form>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      <button
+      <motion.button
         onClick={() => setOpen((value) => !value)}
         className="group flex h-14 items-center gap-3 rounded-full bg-slate-950 px-4 text-white shadow-[0_18px_50px_rgba(15,23,42,0.28)] transition-transform hover:-translate-y-0.5 dark:bg-white dark:text-slate-950"
         aria-label={open ? "Close chatbot" : "Open chatbot"}
+        whileHover={reduceMotion ? undefined : { y: -3, scale: 1.02 }}
+        whileTap={reduceMotion ? undefined : { scale: 0.97 }}
       >
         <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-white">
           {open ? <X className="h-4 w-4" /> : <MessageCircle className="h-4 w-4" />}
@@ -203,7 +215,7 @@ export function ChatbotWidget() {
           Ask AI
         </span>
         <Sparkles className="hidden h-3.5 w-3.5 opacity-60 sm:block" />
-      </button>
+      </motion.button>
     </div>
   );
 }

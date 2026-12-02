@@ -115,8 +115,10 @@ export function HeroSection() {
                   detail: "Staff workflows · Finance · CRM · Automation",
                 },
               ].map(({ Icon, title, detail }) => (
-                <div
+                <motion.div
                   key={title}
+                  whileHover={{ y: -4, scale: 1.01 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
                   className="flex flex-col gap-2 rounded-lg border border-slate-200/70 bg-white/64 px-4 py-3.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.045]"
                 >
                   <div className="flex items-center gap-2">
@@ -124,7 +126,7 @@ export function HeroSection() {
                     <p className="text-sm font-semibold text-foreground">{title}</p>
                   </div>
                   <p className="text-xs leading-relaxed text-muted-foreground">{detail}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>
