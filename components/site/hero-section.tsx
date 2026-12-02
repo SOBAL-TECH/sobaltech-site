@@ -92,22 +92,27 @@ export function HeroSection() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground/70">
               What we build
             </p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {[
                 {
                   Icon: Globe,
                   title: "Websites & Web Apps",
-                  detail: "Landing pages · SaaS platforms · Dashboards",
+                  detail: "Business websites · SaaS platforms · Customer portals",
+                },
+                {
+                  Icon: BarChart3,
+                  title: "Stock & Inventory",
+                  detail: "Products · Suppliers · Sales · Reports",
                 },
                 {
                   Icon: MonitorSmartphone,
-                  title: "Mobile Apps",
-                  detail: "iOS & Android · React Native · Cross-platform",
+                  title: "Mobile & POS Apps",
+                  detail: "Android · iOS · POS · Receipts · Booking",
                 },
                 {
                   Icon: Settings2,
-                  title: "Custom Software",
-                  detail: "Management systems · POS · Receipt systems · Booking platforms",
+                  title: "Operations Software",
+                  detail: "Staff workflows · Finance · CRM · Automation",
                 },
               ].map(({ Icon, title, detail }) => (
                 <div

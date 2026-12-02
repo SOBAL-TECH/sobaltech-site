@@ -18,32 +18,32 @@ import { Badge } from "@/components/ui/badge";
 const activity = [
   {
     icon: CreditCard,
-    label: "Payment workflow deployed",
-    meta: "Checkout, invoices, and receipts",
+    label: "POS and payment workflow deployed",
+    meta: "Sales, invoices, receipts, and checkout",
     value: "+18%",
   },
   {
     icon: Database,
-    label: "Customer data synced",
-    meta: "CRM, app database, analytics",
+    label: "Inventory records synced",
+    meta: "Stock levels, products, suppliers, and sales",
     value: "42ms",
   },
   {
     icon: ShieldCheck,
-    label: "Security checks passed",
-    meta: "Roles, audit logs, rate limits",
+    label: "Access and security checks passed",
+    meta: "Roles, audit logs, permissions, and rate limits",
     value: "100%",
   },
   {
     icon: Globe2,
-    label: "Production release live",
-    meta: "Web, API, mobile build",
+    label: "Business system release live",
+    meta: "Web app, API, mobile build, and admin tools",
     value: "v2.4",
   },
   {
     icon: Zap,
-    label: "Automation triggered",
-    meta: "Lead routing and follow-ups",
+    label: "Operations automation triggered",
+    meta: "Approvals, alerts, lead routing, and follow-ups",
     value: "8 tasks",
   },
 ];
@@ -68,7 +68,7 @@ export function LiveDashboardSection() {
   });
 
   const dashboardY = useTransform(smoothProgress, [0, 1], [42, -34]);
-  const feedY = useTransform(smoothProgress, [0, 1], [26, -118]);
+  const feedY = useTransform(smoothProgress, [0, 1], [26, -360]);
   const glowOpacity = useTransform(smoothProgress, [0, 0.45, 1], [0.25, 0.8, 0.35]);
   const progressScale = useTransform(smoothProgress, [0.1, 0.9], [0.08, 1]);
 
@@ -85,19 +85,20 @@ export function LiveDashboardSection() {
             Live delivery system
           </Badge>
           <h2 className="max-w-xl text-3xl font-bold tracking-[-0.035em] text-foreground sm:text-5xl">
-            Watch product work move from idea to production.
+            From business idea to software that works.
           </h2>
           <p className="mt-5 max-w-lg text-base leading-8 text-muted-foreground">
-            We connect strategy, design, engineering, cloud, and automation into
-            one visible delivery flow. As work moves, the dashboard tells the
-            truth: what shipped, what changed, and what needs attention.
+            We turn real business needs into useful software: plan the workflow,
+            build the system, connect the data, and launch with confidence. From
+            inventory and stock control to customer apps, dashboards, cloud
+            systems, and AI tools, every stage stays visible.
           </p>
 
           <div className="mt-8 grid max-w-lg grid-cols-1 gap-3 sm:grid-cols-3">
             {[
-              { icon: Clock3, label: "Weekly rhythm" },
-              { icon: Activity, label: "Live visibility" },
-              { icon: CheckCircle2, label: "Clean handoff" },
+              { icon: Clock3, label: "Clear delivery plan" },
+              { icon: Activity, label: "Visible progress" },
+              { icon: CheckCircle2, label: "Reliable handoff" },
             ].map((item) => (
               <div
                 key={item.label}
@@ -155,7 +156,7 @@ export function LiveDashboardSection() {
                         Delivery activity
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        Scroll-linked project operations preview
+                        Recent work across software, data, cloud, and security
                       </p>
                     </div>
                     <div className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-300">
@@ -178,7 +179,7 @@ export function LiveDashboardSection() {
 
                   <div className="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-white/10 dark:bg-white/[0.035]">
                     <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-white/10">
-                      <p className="text-xs font-semibold text-foreground">Activity stream</p>
+                      <p className="text-xs font-semibold text-foreground">Live delivery activity</p>
                       <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
                     </div>
                     <div className="relative h-[290px] overflow-hidden p-3">
