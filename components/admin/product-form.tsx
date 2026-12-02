@@ -349,7 +349,7 @@ export function ProductForm({ product }: ProductFormProps) {
                     <FormItem>
                       <FormLabel>Price Label</FormLabel>
                       <FormControl>
-                        <Input placeholder="As low as GHS 1,000 / project" {...field} />
+                        <Input placeholder="As low as ₵1,000 / project" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

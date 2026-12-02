@@ -70,12 +70,12 @@ const SERVICES = [
 ] as const;
 
 const BUDGET_RANGES = [
-  "GHS 1,000 to GHS 5,000",
-  "GHS 5,000 to GHS 10,000",
-  "GHS 10,000 to GHS 25,000",
-  "GHS 25,000 to GHS 50,000",
-  "GHS 50,000 to GHS 100,000",
-  "GHS 100,000+",
+  "₵1,000 to ₵5,000",
+  "₵5,000 to ₵10,000",
+  "₵10,000 to ₵25,000",
+  "₵25,000 to ₵50,000",
+  "₵50,000 to ₵100,000",
+  "₵100,000+",
   "Not sure yet",
 ] as const;
 
@@ -381,7 +381,7 @@ export function QuoteForm() {
                   <FormItem>
                     <FormLabel>Budget Range</FormLabel>
                     <FormDescription>
-                      Projects can start as low as GHS 1,000, depending on scope.
+                      Projects can start as low as ₵1,000, depending on scope.
                     </FormDescription>
                     <Select
                       value={field.value ?? ""}
