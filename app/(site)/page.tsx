@@ -27,11 +27,11 @@ async function getFeaturedProjects() {
       where: { isPublished: true },
       orderBy: [{ isFeatured: "desc" }, { order: "asc" }],
     });
-    if (dbProjects.length >= 6) return dbProjects.slice(0, 6);
-    // Pad with fallbacks so we always have 6 cards
-    const dbSlugs = new Set(dbProjects.map((p) => p.slug));
-    const extras = FALLBACK_PROJECTS.filter((p) => !dbSlugs.has(p.slug));
-    return [...dbProjects, ...extras].slice(0, 6);
+    if (dbProjects.length === 0) return FALLBACK_PROJECTS.slice(0, 6);
+    const realProjects = FALLBACK_PROJECTS.slice(0, 4);
+    const realSlugs = new Set(realProjects.map((p) => p.slug));
+    const remaining = dbProjects.filter((p) => !realSlugs.has(p.slug));
+    return [...realProjects, ...remaining].slice(0, 6);
   } catch {
     return FALLBACK_PROJECTS;
   }

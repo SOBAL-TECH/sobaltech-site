@@ -1,8 +1,170 @@
 import type { Project } from "@/types";
+import getoneplotMobile1 from "@/app/images/projects/getoneplot/getoneplot-mobile-1.png";
+import getoneplotMobile2 from "@/app/images/projects/getoneplot/getoneplot-mobile-2.png";
+import getoneplotMobile3 from "@/app/images/projects/getoneplot/getoneplot-mobile-3.png";
+import getoneplotWeb1 from "@/app/images/projects/getoneplot-web/getoneplot-web-1.png";
+import getoneplotWeb2 from "@/app/images/projects/getoneplot-web/getoneplot-web-2.png";
+import getoneplotWeb3 from "@/app/images/projects/getoneplot-web/getoneplot-web-3.png";
+import tablerezzMobile1 from "@/app/images/projects/tablerezz/tablerezz-mobile-1.png";
+import tablerezzMobile2 from "@/app/images/projects/tablerezz/tablerezz-mobile-2.png";
+import tablerezzMobile3 from "@/app/images/projects/tablerezz/tablerezz-mobile-3.png";
+import tablerezzMobile4 from "@/app/images/projects/tablerezz/tablerezz-mobile-4.png";
+import tablerezzMobile5 from "@/app/images/projects/tablerezz/tablerezz-mobile-5.png";
+import tablerezzMobile6 from "@/app/images/projects/tablerezz/tablerezz-mobile-6.png";
+import swiftWebsite1 from "@/app/images/projects/swift-website/swift-website-1.png";
+import swiftWebsite2 from "@/app/images/projects/swift-website/swift-website-2.png";
+import swiftWebsite3 from "@/app/images/projects/swift-website/swift-website-3.png";
 
 const now = new Date("2026-01-01T00:00:00.000Z");
 
 export const FALLBACK_PROJECTS: Project[] = [
+  {
+    id: "fallback-getoneplot-website",
+    title: "GetOnePlot Website",
+    slug: "getoneplot-website",
+    summary:
+      "A clear, conversion-focused property platform that makes it easier for people to discover plots, understand opportunities, and take the next step.",
+    description: `
+      <h2>What We Built</h2>
+      <p>We designed and built the GetOnePlot website as a polished digital front door for the property platform. The experience brings important property information into a focused, easy-to-navigate interface that works across desktop and mobile screens.</p>
+      <ul>
+        <li>Responsive property-focused website experience</li>
+        <li>Clear presentation of plots, opportunities, and key information</li>
+        <li>Conversion-focused calls to action for prospective buyers</li>
+        <li>Fast, accessible pages prepared for future platform growth</li>
+      </ul>
+      <h2>The Result</h2>
+      <p>GetOnePlot has a professional web presence that makes the service easier to understand, easier to explore, and easier for interested customers to engage with.</p>
+    `,
+    coverImage: getoneplotWeb1.src,
+    images: [getoneplotWeb1.src, getoneplotWeb2.src, getoneplotWeb3.src],
+    tags: ["Web Development", "Property Technology", "Responsive Design"],
+    client: "GetOnePlot",
+    liveUrl: "https://getoneplot.com",
+    githubUrl: null,
+    status: "COMPLETED",
+    isFeatured: true,
+    order: 0,
+    isPublished: true,
+    completedAt: now,
+    seoTitle: "GetOnePlot Website | Sobaltech Portfolio",
+    seoDesc:
+      "A responsive property platform website built by Sobaltech for GetOnePlot.",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "fallback-tablerezz-mobile-app",
+    title: "TabRezz Mobile App",
+    slug: "tablerezz-mobile-app",
+    summary:
+      "A mobile experience for discovering restaurants, exploring menus, and making dining reservations with less friction.",
+    description: `
+      <h2>What We Built</h2>
+      <p>TabRezz is a mobile-first dining experience designed to help people find restaurants and move from discovery to reservation in a few simple steps.</p>
+      <ul>
+        <li>Restaurant discovery and browsing experience</li>
+        <li>Visual menus and venue details</li>
+        <li>Reservation-focused user flows</li>
+        <li>Mobile interface designed for quick decisions on the go</li>
+      </ul>
+      <h2>The Result</h2>
+      <p>The TabRezz app gives diners a focused way to discover places to eat and organize their next reservation from their phone.</p>
+    `,
+    coverImage: tablerezzMobile1.src,
+    images: [
+      tablerezzMobile1.src,
+      tablerezzMobile2.src,
+      tablerezzMobile3.src,
+      tablerezzMobile4.src,
+      tablerezzMobile5.src,
+      tablerezzMobile6.src,
+    ],
+    tags: ["Mobile App", "Restaurant Technology", "UX Design"],
+    client: "TabRezz",
+    liveUrl: null,
+    githubUrl: null,
+    status: "COMPLETED",
+    isFeatured: true,
+    order: 1,
+    isPublished: true,
+    completedAt: now,
+    seoTitle: "TabRezz Mobile App | Sobaltech Portfolio",
+    seoDesc:
+      "A restaurant discovery and reservation mobile app built by Sobaltech for TabRezz.",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "fallback-getoneplot-mobile-app",
+    title: "GetOnePlot Mobile App",
+    slug: "getoneplot-mobile-app",
+    summary:
+      "A mobile property experience that helps users explore plots and stay connected to the GetOnePlot service from anywhere.",
+    description: `
+      <h2>What We Built</h2>
+      <p>We extended the GetOnePlot experience into a mobile product so users can browse property opportunities and access the service wherever they are.</p>
+      <ul>
+        <li>Mobile-first property discovery flows</li>
+        <li>Focused screens for browsing and reviewing opportunities</li>
+        <li>Consistent product experience across web and mobile</li>
+        <li>Simple navigation designed for repeat use</li>
+      </ul>
+      <h2>The Result</h2>
+      <p>The GetOnePlot mobile app makes the property experience more convenient and gives the platform a stronger connection with mobile users.</p>
+    `,
+    coverImage: getoneplotMobile1.src,
+    images: [getoneplotMobile1.src, getoneplotMobile2.src, getoneplotMobile3.src],
+    tags: ["Mobile App", "Property Technology", "Product Design"],
+    client: "GetOnePlot",
+    liveUrl: "https://getoneplot.com",
+    githubUrl: null,
+    status: "COMPLETED",
+    isFeatured: true,
+    order: 2,
+    isPublished: true,
+    completedAt: now,
+    seoTitle: "GetOnePlot Mobile App | Sobaltech Portfolio",
+    seoDesc:
+      "A mobile property discovery experience built by Sobaltech for GetOnePlot.",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "fallback-swift-logistics-website",
+    title: "Swift Logistics Website",
+    slug: "swift-logistics-website",
+    summary:
+      "A modern logistics website that explains Swift's delivery service clearly and guides customers toward the mobile app.",
+    description: `
+      <h2>What We Built</h2>
+      <p>We created the Swift website as a clear, modern introduction to the logistics service, with a strong focus on explaining the product and helping visitors download the app.</p>
+      <ul>
+        <li>Responsive logistics-focused marketing website</li>
+        <li>Clear service messaging and product presentation</li>
+        <li>Prominent mobile app download journey</li>
+        <li>Structured sections for customers, delivery, and trust</li>
+      </ul>
+      <h2>The Result</h2>
+      <p>Swift has a professional web experience that supports customer understanding and connects website visitors directly to the app.</p>
+    `,
+    coverImage: swiftWebsite1.src,
+    images: [swiftWebsite1.src, swiftWebsite2.src, swiftWebsite3.src],
+    tags: ["Web Development", "Logistics", "App Launch"],
+    client: "Swift",
+    liveUrl: "https://swift.seatonlogistics.com/#download",
+    githubUrl: null,
+    status: "COMPLETED",
+    isFeatured: true,
+    order: 3,
+    isPublished: true,
+    completedAt: now,
+    seoTitle: "Swift Logistics Website | Sobaltech Portfolio",
+    seoDesc:
+      "A logistics marketing and app-download website built by Sobaltech for Swift.",
+    createdAt: now,
+    updatedAt: now,
+  },
   {
     id: "fallback-nexus-ai-platform",
     title: "Nexus AI Platform",
@@ -38,7 +200,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     githubUrl: null,
     status: "COMPLETED",
     isFeatured: true,
-    order: 0,
+    order: 4,
     isPublished: true,
     completedAt: now,
     seoTitle: "Nexus AI Platform | Sobaltech Portfolio",
@@ -82,7 +244,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     githubUrl: null,
     status: "COMPLETED",
     isFeatured: false,
-    order: 1,
+    order: 5,
     isPublished: true,
     completedAt: now,
     seoTitle: "GrowthStack SaaS Dashboard | Sobaltech Portfolio",
@@ -126,7 +288,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     githubUrl: null,
     status: "COMPLETED",
     isFeatured: false,
-    order: 2,
+    order: 6,
     isPublished: true,
     completedAt: now,
     seoTitle: "RetailEdge Mobile App | Sobaltech Portfolio",
@@ -171,7 +333,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     githubUrl: null,
     status: "COMPLETED",
     isFeatured: false,
-    order: 3,
+    order: 7,
     isPublished: true,
     completedAt: now,
     seoTitle: "Finleap Cloud Migration | Sobaltech Portfolio",
@@ -216,7 +378,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     githubUrl: null,
     status: "COMPLETED",
     isFeatured: true,
-    order: 4,
+    order: 8,
     isPublished: true,
     completedAt: now,
     seoTitle: "HealthOS Patient Portal | Sobaltech Portfolio",
@@ -261,7 +423,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     githubUrl: null,
     status: "COMPLETED",
     isFeatured: false,
-    order: 5,
+    order: 9,
     isPublished: true,
     completedAt: now,
     seoTitle: "TradeFlow Logistics Platform | Sobaltech Portfolio",

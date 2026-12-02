@@ -31,7 +31,11 @@ async function getProjects(): Promise<Project[]> {
         { createdAt: "desc" },
       ],
     });
-    return projects.length > 0 ? projects : FALLBACK_PROJECTS;
+    if (projects.length === 0) return FALLBACK_PROJECTS;
+    const realProjectSlugs = new Set(FALLBACK_PROJECTS.slice(0, 4).map((project) => project.slug));
+    const realProjects = FALLBACK_PROJECTS.filter((project) => realProjectSlugs.has(project.slug));
+    const databaseProjects = projects.filter((project) => !realProjectSlugs.has(project.slug));
+    return [...realProjects, ...databaseProjects];
   } catch {
     return FALLBACK_PROJECTS;
   }
