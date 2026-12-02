@@ -13,9 +13,9 @@ import { CTASection } from "@/components/site/cta-section";
 // ─── SEO ──────────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = buildMeta({
-  title: "Sobaltech | Building the Future, One Line at a Time",
+  title: "Sobaltech | Software, IT and AI Solutions",
   description:
-    "Sobaltech is a full-service digital agency building high-performance web apps, mobile solutions, and cloud infrastructure for ambitious companies. Start your project today.",
+    "Sobaltech provides software development, IT services, cybersecurity, cloud, networking, data, and AI solutions for growing businesses.",
   path: "/",
 });
 

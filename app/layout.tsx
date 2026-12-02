@@ -26,11 +26,11 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://sobaltech.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sobaltech — Building Digital Excellence",
+    default: "Sobaltech — Software, IT and AI Solutions",
     template: "Sobaltech | %s",
   },
   description:
-    "Sobaltech is a full-service digital agency specializing in modern web development, mobile apps, and digital transformation. We build high-performance products that scale.",
+    "Sobaltech provides software development, IT services, cybersecurity, cloud, networking, data, and AI solutions for growing businesses.",
   keywords: [
     "Sobaltech",
     "web development",

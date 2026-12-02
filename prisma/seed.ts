@@ -651,8 +651,8 @@ async function main() {
     { key: "site_tagline", value: "Building the Future, One Line at a Time", type: "text", group: "general", label: "Tagline" },
     { key: "site_description", value: "Sobaltech is a full-service digital agency specializing in modern web development, mobile apps, and digital transformation.", type: "textarea", group: "general", label: "Site Description" },
     // Hero
-    { key: "hero_headline", value: "We Build Digital Products That Scale", type: "text", group: "hero", label: "Hero Headline" },
-    { key: "hero_subheadline", value: "From strategy to launch, Sobaltech crafts high-performance web apps, mobile solutions, and cloud infrastructure for ambitious companies.", type: "textarea", group: "hero", label: "Hero Subheadline" },
+    { key: "hero_headline", value: "Software, IT and AI solutions for growing businesses.", type: "text", group: "hero", label: "Hero Headline" },
+    { key: "hero_subheadline", value: "We design, build, secure and support web apps, mobile apps, custom software, cloud systems, networks and AI-powered tools.", type: "textarea", group: "hero", label: "Hero Subheadline" },
     { key: "hero_cta_primary", value: "Start Your Project", type: "text", group: "hero", label: "Primary CTA Text" },
     { key: "hero_cta_secondary", value: "View Our Work", type: "text", group: "hero", label: "Secondary CTA Text" },
     // Contact

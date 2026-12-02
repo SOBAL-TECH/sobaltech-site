@@ -52,7 +52,7 @@ export function HeroSection() {
           <motion.div variants={fadeUp}>
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/70 bg-white/72 px-4 py-1.5 text-sm font-semibold text-indigo-700 shadow-sm backdrop-blur-xl dark:border-indigo-400/20 dark:bg-white/[0.06] dark:text-indigo-300">
               <Sparkles className="h-3.5 w-3.5" />
-              Strategy, design, engineering and secure delivery
+              Software development · IT services · AI integration
             </div>
           </motion.div>
 
@@ -60,16 +60,15 @@ export function HeroSection() {
             variants={fadeUp}
             className="mt-7 max-w-4xl text-5xl font-bold leading-[1.02] tracking-[-0.06em] text-foreground text-balance sm:text-6xl lg:text-7xl"
           >
-            We Build Clean Digital Products That Are Ready For Real Users.
+            Software, IT and AI solutions for growing businesses.
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
             className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg"
           >
-            Sobaltech helps ambitious teams design, build and launch web apps,
-            mobile products, dashboards, APIs, cloud systems and AI-powered
-            workflows.
+            We design, build, secure and support web apps, mobile apps, custom
+            software, cloud systems, networks and AI-powered tools.
           </motion.p>
 
           <motion.div

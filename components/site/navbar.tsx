@@ -7,6 +7,7 @@ import {
   useCallback,
 } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -50,6 +51,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import logoLight from "@/app/logos/logo-full-l-b.png";
+import logoDark from "@/app/logos/logo-full-l-w.png";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -699,14 +702,20 @@ export function Navbar() {
             {/* ── Logo ────────────────────────────────────────────────────── */}
             <Link
               href="/"
-              className="flex shrink-0 items-center gap-2 font-bold text-slate-950 transition-opacity hover:opacity-80 dark:text-white"
+              className="flex shrink-0 items-center transition-opacity hover:opacity-80"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-[11px] font-black text-white shadow-md">
-                ST
-              </span>
-              <span className="hidden text-[15px] tracking-tight sm:block">
-                Sobaltech
-              </span>
+              <Image
+                src={logoLight}
+                alt="Sobaltech"
+                priority
+                className="h-9 w-auto dark:hidden"
+              />
+              <Image
+                src={logoDark}
+                alt="Sobaltech"
+                priority
+                className="hidden h-9 w-auto dark:block"
+              />
             </Link>
 
             {/* ── Desktop nav (grows to fill space) ───────────────────────── */}

@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Twitter, Linkedin, Github, Mail, Phone, MapPin } from "lucide-react";
 import { NewsletterSignup } from "@/components/site/newsletter-signup";
+import logoDark from "@/app/logos/logo-full-l-w.png";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -77,10 +79,7 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-2 flex flex-col items-start gap-5 sm:col-span-1">
             <Link href="/" className="inline-flex w-fit items-center">
-              <span className="text-xl font-bold text-white">Sobal</span>
-              <span className="text-xl font-bold bg-brand-gradient bg-clip-text text-transparent">
-                Tech
-              </span>
+              <Image src={logoDark} alt="Sobaltech" className="h-10 w-auto" />
             </Link>
             <p className="max-w-[240px] text-sm leading-relaxed text-slate-400">
               Building the Future, One Line at a Time.
