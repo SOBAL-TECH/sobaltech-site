@@ -8,10 +8,17 @@ import {
 } from "@/lib/validations/careers";
 import type { ActionState, ApplicationStatus } from "@/types";
 
+const LEGACY_JOB_SLUGS = [
+  "senior-full-stack-engineer",
+  "product-designer",
+  "ai-integration-engineer",
+];
+
 // ─── Job Postings ─────────────────────────────────────────────────────────────
 
 export async function getAllJobPostingsAdmin() {
   return prisma.jobPosting.findMany({
+    where: { slug: { notIn: LEGACY_JOB_SLUGS } },
     orderBy: [{ order: "asc" }, { createdAt: "desc" }],
     include: { _count: { select: { applications: true } } },
   });

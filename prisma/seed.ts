@@ -676,93 +676,15 @@ async function main() {
   }
   console.log(`✅ ${settings.length} site settings seeded`);
 
-  // ─── Job Postings ─────────────────────────────────────────────────────────
-  const jobPostings = [
-    {
-      title: "Senior Full-Stack Engineer",
-      slug: "senior-full-stack-engineer",
-      department: "Engineering",
-      type: "Full-time",
-      location: "Remote",
-      summary:
-        "Build production-grade web apps, SaaS platforms, APIs, and admin systems using Next.js, TypeScript, Prisma, and modern cloud tools.",
-      description: `<p>We are looking for a senior engineer who can take ownership of complex features from design through delivery. You will work across the full stack — Next.js, TypeScript, Prisma, and PostgreSQL on the web side, with exposure to cloud infrastructure, API design, and performance work.</p><p>You will work directly with the founding team on client products and internal tooling, and have meaningful influence over architecture and technical direction.</p>`,
-      requirements: [
-        "Strong TypeScript and React experience (3+ years production)",
-        "Comfortable owning backend and frontend work end to end",
-        "Practical judgment around architecture, security, and delivery tradeoffs",
-        "Experience deploying to production and operating what you build",
-      ],
-      responsibilities: [
-        "Design and build full-stack features for client products and internal tools",
-        "Own the backend: schema design, API routes, auth, and data access patterns",
-        "Collaborate with design on implementation and interaction details",
-        "Participate in code review, architecture discussions, and technical planning",
-        "Help maintain and improve deployment, monitoring, and operational workflows",
-      ],
-      isPublished: true,
-      order: 1,
+  // Job postings are intentionally managed from the admin dashboard.
+  await prisma.jobPosting.deleteMany({
+    where: {
+      slug: {
+        in: ["senior-full-stack-engineer", "product-designer", "ai-integration-engineer"],
+      },
     },
-    {
-      title: "Product Designer",
-      slug: "product-designer",
-      department: "Design",
-      type: "Contract / Full-time",
-      location: "Remote",
-      summary:
-        "Design clean, useful interfaces for web apps, mobile products, dashboards, and design systems.",
-      description: `<p>We are looking for a product designer who thinks deeply about how interfaces actually work, not just how they look. You will design across web and mobile products for our clients — from initial wireframes through to polished, handoff-ready UI.</p><p>This role suits someone who is comfortable with ambiguity, can shape a product direction visually, and works well alongside engineers during implementation.</p>`,
-      requirements: [
-        "Strong UX thinking and visual design fundamentals",
-        "Experience designing responsive product interfaces (web and mobile)",
-        "Ability to turn ambiguous requirements into clear flows and prototypes",
-        "Proficiency with Figma",
-      ],
-      responsibilities: [
-        "Create wireframes, user flows, prototypes, and high-fidelity UI for client products",
-        "Develop and maintain design systems and component libraries",
-        "Collaborate with engineers to ensure accurate, high-quality implementation",
-        "Run UX reviews and suggest improvements on existing products",
-        "Communicate design decisions clearly to both technical and non-technical stakeholders",
-      ],
-      isPublished: true,
-      order: 2,
-    },
-    {
-      title: "AI Integration Engineer",
-      slug: "ai-integration-engineer",
-      department: "Engineering",
-      type: "Project-based",
-      location: "Remote",
-      summary:
-        "Help clients integrate AI into real workflows: knowledge search, document automation, assistants, and internal tools.",
-      description: `<p>We are looking for an engineer who can build practical AI systems that solve real business problems. This is not research — it is applied work: LLM integrations, RAG pipelines, document processing, and AI-assisted workflows for clients across different industries.</p><p>You will work on project engagements, helping clients identify where AI delivers genuine value and then building systems that are reliable and maintainable.</p>`,
-      requirements: [
-        "Experience with LLM APIs (OpenAI, Anthropic, or similar)",
-        "Good understanding of retrieval, evaluation, and reliability risks in AI systems",
-        "Comfortable building data pipelines, embeddings, and vector search",
-        "Strong product sense around where AI is actually useful versus overhyped",
-      ],
-      responsibilities: [
-        "Design and build AI-powered features for client applications",
-        "Implement RAG pipelines, document processing workflows, and LLM integrations",
-        "Evaluate and monitor AI outputs for quality, reliability, and cost",
-        "Work with clients to identify high-value AI use cases and scope the work clearly",
-        "Document systems thoroughly for client handoff and ongoing maintenance",
-      ],
-      isPublished: true,
-      order: 3,
-    },
-  ];
-
-  for (const posting of jobPostings) {
-    await prisma.jobPosting.upsert({
-      where: { slug: posting.slug },
-      update: posting,
-      create: posting,
-    });
-  }
-  console.log(`✅ ${jobPostings.length} job postings seeded`);
+  });
+  console.log("✅ Legacy job postings removed; openings are dashboard-managed");
 
   console.log("\n🎉 Seeding complete!");
   console.log("\n📋 Admin credentials:");

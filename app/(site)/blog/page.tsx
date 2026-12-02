@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { CTASection } from "@/components/site/cta-section";
 import { formatDate } from "@/lib/utils";
 import type { BlogPost } from "@/types";
+import { ensureBlogCover } from "@/lib/blog-images";
 
 // ─── SEO ──────────────────────────────────────────────────────────────────────
 
@@ -89,9 +90,11 @@ async function getBlogPosts(): Promise<Partial<BlogPost>[]> {
       where: { status: "PUBLISHED" },
       orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
     });
-    return posts.length > 0 ? posts : PLACEHOLDER_POSTS;
+    return (posts.length > 0 ? posts : PLACEHOLDER_POSTS).map((post, index) =>
+      ensureBlogCover(post, index),
+    );
   } catch {
-    return PLACEHOLDER_POSTS;
+    return PLACEHOLDER_POSTS.map((post, index) => ensureBlogCover(post, index));
   }
 }
 

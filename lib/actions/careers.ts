@@ -7,10 +7,16 @@ import {
 } from "@/lib/validations/careers";
 import type { ActionState } from "@/types";
 
+const LEGACY_JOB_SLUGS = [
+  "senior-full-stack-engineer",
+  "product-designer",
+  "ai-integration-engineer",
+];
+
 export async function getPublishedJobPostings() {
   try {
     return await prisma.jobPosting.findMany({
-      where: { isPublished: true },
+      where: { isPublished: true, slug: { notIn: LEGACY_JOB_SLUGS } },
       orderBy: [{ order: "asc" }, { createdAt: "desc" }],
       select: {
         id: true,
@@ -33,7 +39,7 @@ export async function getPublishedJobPostings() {
 export async function getPublishedJob(slug: string) {
   try {
     return await prisma.jobPosting.findUnique({
-      where: { slug, isPublished: true },
+      where: { slug, isPublished: true, NOT: { slug: { in: LEGACY_JOB_SLUGS } } },
     });
   } catch {
     return null;
@@ -43,7 +49,7 @@ export async function getPublishedJob(slug: string) {
 export async function getAllPublishedJobSlugs() {
   try {
     const jobs = await prisma.jobPosting.findMany({
-      where: { isPublished: true },
+      where: { isPublished: true, slug: { notIn: LEGACY_JOB_SLUGS } },
       select: { slug: true },
     });
     return jobs.map((j) => j.slug);

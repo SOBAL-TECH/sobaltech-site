@@ -43,7 +43,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         select: { slug: true, updatedAt: true },
       }),
       prisma.jobPosting.findMany({
-        where: { isPublished: true },
+        where: {
+          isPublished: true,
+          slug: {
+            notIn: ["senior-full-stack-engineer", "product-designer", "ai-integration-engineer"],
+          },
+        },
         select: { slug: true, updatedAt: true },
       }),
     ]);

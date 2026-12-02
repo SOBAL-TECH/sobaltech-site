@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { formatDate } from "@/lib/utils";
 import type { BlogPost } from "@/types";
+import { getBlogCover } from "@/lib/blog-images";
 
 // ─── Static params ────────────────────────────────────────────────────────────
 
@@ -57,7 +58,7 @@ export async function generateMetadata({
       title,
       description,
       path: `/blog/${slug}`,
-      image: post.coverImage,
+      image: post.coverImage ?? getBlogCover(slug),
       type: "article",
       publishedTime: post.publishedAt?.toISOString(),
       authors: [post.author],
@@ -133,7 +134,7 @@ export default async function BlogPostPage({
               title: post.title,
               description: post.excerpt,
               url: `/blog/${slug}`,
-              image: post.coverImage,
+              image: post.coverImage ?? getBlogCover(slug),
               publishedAt: post.publishedAt,
               updatedAt: post.updatedAt,
               author: post.author,
@@ -154,11 +155,11 @@ export default async function BlogPostPage({
         }}
       />
       {/* Cover image */}
-      {post.coverImage && (
+      {(post.coverImage ?? getBlogCover(slug)) && (
         <div className="w-full border-b border-border bg-muted">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={post.coverImage}
+            src={post.coverImage ?? getBlogCover(slug)}
             alt={post.title}
             className="mx-auto max-h-[480px] w-full max-w-7xl object-cover"
           />
