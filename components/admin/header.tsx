@@ -164,7 +164,7 @@ export function AdminHeader({ user, notificationCount = 0 }: AdminHeaderProps) {
             <DropdownMenuSeparator />
             <DropdownMenuItem
               className="cursor-pointer text-destructive focus:text-destructive"
-              onClick={() => signOut({ callbackUrl: "/admin/login" })}
+              onClick={() => signOut({ callbackUrl: "https://www.sobaltech.com/admin/login" })}
             >
               <LogOut className="mr-2 h-4 w-4" />
               Sign out

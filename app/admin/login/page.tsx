@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -23,7 +22,6 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
@@ -55,8 +53,7 @@ export default function AdminLoginPage() {
       }
 
       if (result?.ok) {
-        router.push("/admin/dashboard");
-        router.refresh();
+        window.location.assign("https://www.sobaltech.com/admin/dashboard");
       }
     } catch {
       setAuthError("An unexpected error occurred. Please try again.");
@@ -224,7 +221,7 @@ export default function AdminLoginPage() {
                 variant="outline"
                 size="sm"
                 disabled={isSubmitting}
-                onClick={() => signIn("github", { callbackUrl: "/admin/dashboard" })}
+                onClick={() => signIn("github", { callbackUrl: "https://www.sobaltech.com/admin/dashboard" })}
                 className="gap-2"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
@@ -237,7 +234,7 @@ export default function AdminLoginPage() {
                 variant="outline"
                 size="sm"
                 disabled={isSubmitting}
-                onClick={() => signIn("google", { callbackUrl: "/admin/dashboard" })}
+                onClick={() => signIn("google", { callbackUrl: "https://www.sobaltech.com/admin/dashboard" })}
                 className="gap-2"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4">

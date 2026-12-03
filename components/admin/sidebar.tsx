@@ -216,7 +216,7 @@ export function AdminSidebar({ user, unreadCount = 0 }: AdminSidebarProps) {
                 variant="ghost"
                 size="icon"
                 className="h-7 w-7 shrink-0 text-muted-foreground hover:text-destructive"
-                onClick={() => signOut({ callbackUrl: "/admin/login" })}
+                onClick={() => signOut({ callbackUrl: "https://www.sobaltech.com/admin/login" })}
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="sr-only">Sign out</span>

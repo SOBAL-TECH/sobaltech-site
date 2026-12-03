@@ -12,6 +12,12 @@ import type { NextRequest } from "next/server";
  */
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const hostname = request.nextUrl.hostname;
+
+  if (hostname.endsWith(".vercel.app")) {
+    const canonicalUrl = new URL(pathname + request.nextUrl.search, "https://www.sobaltech.com");
+    return NextResponse.redirect(canonicalUrl);
+  }
 
   // 1. Only care about /admin routes
   if (!pathname.startsWith("/admin")) {

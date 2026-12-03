@@ -62,7 +62,7 @@ export function generateReadTime(content: string): number {
 
 export function absoluteUrl(path: string): string {
   const baseUrl =
-    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    process.env.NEXT_PUBLIC_APP_URL ?? "https://www.sobaltech.com";
   return `${baseUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 

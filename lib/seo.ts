@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://sobaltech.com";
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.sobaltech.com";
 const defaultImage = `${siteUrl}/og-image.png`;
 const siteName = "Sobaltech";
 const twitterHandle = "@coder_sobal";

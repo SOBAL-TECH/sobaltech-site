@@ -14,6 +14,15 @@ export const authConfig = {
     strategy: "jwt" as const,
   },
   callbacks: {
+    redirect({ url }) {
+      const canonicalOrigin = "https://www.sobaltech.com";
+      try {
+        const target = new URL(url, canonicalOrigin);
+        return `${canonicalOrigin}${target.pathname}${target.search}${target.hash}`;
+      } catch {
+        return `${canonicalOrigin}/admin/dashboard`;
+      }
+    },
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
       const isOnLogin = nextUrl.pathname === "/admin/login";
