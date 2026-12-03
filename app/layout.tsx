@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 const googleTagManagerId =
-  process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-TQ2K9V27";
+  process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-5HX3G3HM";
 
 // ─── Metadata ──────────────────────────────────────────────────────────────
 
