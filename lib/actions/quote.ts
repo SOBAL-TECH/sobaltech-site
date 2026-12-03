@@ -31,7 +31,10 @@ export async function submitQuoteRequest(
         email: parsed.data.email,
         phone: parsed.data.phone || null,
         company: parsed.data.company || null,
-        projectType: parsed.data.projectType,
+        projectType:
+          parsed.data.projectType === "Other"
+            ? `Other: ${parsed.data.projectTypeOther!.trim()}`
+            : parsed.data.projectType,
         budget: parsed.data.budget || null,
         timeline: parsed.data.timeline || null,
         description: parsed.data.description,

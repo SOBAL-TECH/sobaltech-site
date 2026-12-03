@@ -141,6 +141,7 @@ export function QuoteForm() {
   const [submittedName, setSubmittedName] = useState("");
   const [serverError, setServerError] = useState<string | null>(null);
   const [otherService, setOtherService] = useState("");
+  const [otherProjectType, setOtherProjectType] = useState("");
 
   const form = useForm<QuoteFormValues>({
     resolver: zodResolver(QuoteFormSchema),
@@ -150,10 +151,12 @@ export function QuoteForm() {
       phone: "",
       company: "",
       projectType: "",
+      projectTypeOther: "",
       budget: "",
       timeline: "",
       description: "",
       services: [],
+      otherService: "",
     },
   });
 
@@ -163,12 +166,19 @@ export function QuoteForm() {
 
   const onSubmit = async (data: QuoteFormValues) => {
     setServerError(null);
+    form.setValue("projectTypeOther", otherProjectType, { shouldValidate: true });
+    form.setValue("otherService", otherService, { shouldValidate: true });
     const services = data.services.map((s) =>
       s === "Other" && otherService.trim()
         ? `Other: ${otherService.trim()}`
         : s,
     );
-    const result = await submitQuoteRequest({ ...data, services });
+    const result = await submitQuoteRequest({
+      ...data,
+      projectTypeOther: otherProjectType,
+      otherService,
+      services,
+    });
     if (result.success) {
       setSubmittedName(data.name);
       setSubmitted(true);
@@ -228,6 +238,29 @@ export function QuoteForm() {
                   </FormItem>
                 )}
               />
+              {form.watch("projectType") === "Other" && (
+                <FormField
+                  control={form.control}
+                  name="projectTypeOther"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Tell us what you are building *</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="e.g. Internal business management system"
+                          {...field}
+                          value={otherProjectType}
+                          onChange={(event) => {
+                            setOtherProjectType(event.target.value);
+                            field.onChange(event.target.value);
+                          }}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
               <FormField
                 control={form.control}
                 name="email"
@@ -294,7 +327,16 @@ export function QuoteForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Project Type *</FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
+                  <Select
+                    value={field.value}
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      if (value !== "Other") {
+                        setOtherProjectType("");
+                        form.setValue("projectTypeOther", "");
+                      }
+                    }}
+                  >
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="What are you building?" />
@@ -346,7 +388,10 @@ export function QuoteForm() {
                                         (v) => v !== service,
                                       ) ?? [],
                                     );
-                                    if (service === "Other") setOtherService("");
+                                    if (service === "Other") {
+                                      setOtherService("");
+                                      form.setValue("otherService", "");
+                                    }
                                   }
                                 }}
                               />
@@ -364,9 +409,20 @@ export function QuoteForm() {
                       className="mt-2"
                       placeholder="Please describe the service you need…"
                       value={otherService}
-                      onChange={(e) => setOtherService(e.target.value)}
+                      onChange={(e) => {
+                        setOtherService(e.target.value);
+                        form.setValue("otherService", e.target.value, {
+                          shouldValidate: true,
+                        });
+                      }}
                     />
                   )}
+                  {form.watch("services")?.includes("Other") &&
+                    form.formState.errors.otherService && (
+                      <p className="text-sm font-medium text-destructive">
+                        {form.formState.errors.otherService.message}
+                      </p>
+                    )}
                   <FormMessage />
                 </FormItem>
               )}

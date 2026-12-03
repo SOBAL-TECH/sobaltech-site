@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { updateSettings, getSettings } from "@/lib/settings";
 import { syncZohoInbox } from "@/lib/email/inbox";
+import { sendAdminReply } from "@/lib/email";
+import { auth } from "@/lib/auth";
 import type { ActionState } from "@/types";
 
 // ─── Validation schemas ───────────────────────────────────────────────────────
@@ -225,5 +227,162 @@ export async function updateQuoteStatus(
   } catch (error) {
     console.error("[updateQuoteStatus]", error);
     return { success: false, message: "Failed to update status." };
+  }
+}
+
+export async function updateContactNotes(
+  id: string,
+  notes: string,
+): Promise<ActionState> {
+  try {
+    const { prisma } = await import("@/lib/db");
+    await prisma.contactSubmission.update({ where: { id }, data: { notes } });
+    revalidatePath("/admin/inbox");
+    return { success: true, message: "Contact notes saved." };
+  } catch (error) {
+    console.error("[updateContactNotes]", error);
+    return { success: false, message: "Failed to save contact notes." };
+  }
+}
+
+export async function updateQuoteNotes(
+  id: string,
+  notes: string,
+): Promise<ActionState> {
+  try {
+    const { prisma } = await import("@/lib/db");
+    await prisma.quoteRequest.update({ where: { id }, data: { notes } });
+    revalidatePath("/admin/inbox");
+    return { success: true, message: "Quote notes saved." };
+  } catch (error) {
+    console.error("[updateQuoteNotes]", error);
+    return { success: false, message: "Failed to save quote notes." };
+  }
+}
+
+export async function deleteContactSubmission(id: string): Promise<ActionState> {
+  try {
+    const { prisma } = await import("@/lib/db");
+    await prisma.contactSubmission.delete({ where: { id } });
+    revalidatePath("/admin/inbox");
+    revalidatePath("/admin/dashboard");
+    return { success: true, message: "Contact submission deleted." };
+  } catch (error) {
+    console.error("[deleteContactSubmission]", error);
+    return { success: false, message: "Failed to delete contact submission." };
+  }
+}
+
+export async function deleteQuoteRequest(id: string): Promise<ActionState> {
+  try {
+    const { prisma } = await import("@/lib/db");
+    await prisma.quoteRequest.delete({ where: { id } });
+    revalidatePath("/admin/inbox");
+    revalidatePath("/admin/dashboard");
+    return { success: true, message: "Quote request deleted." };
+  } catch (error) {
+    console.error("[deleteQuoteRequest]", error);
+    return { success: false, message: "Failed to delete quote request." };
+  }
+}
+
+export async function deleteReceivedEmail(id: string): Promise<ActionState> {
+  try {
+    const { prisma } = await import("@/lib/db");
+    await prisma.receivedEmail.delete({ where: { id } });
+    revalidatePath("/admin/inbox");
+    revalidatePath("/admin/dashboard");
+    return { success: true, message: "Email deleted." };
+  } catch (error) {
+    console.error("[deleteReceivedEmail]", error);
+    return { success: false, message: "Failed to delete email." };
+  }
+}
+
+const ReplySchema = z.object({
+  id: z.string().min(1),
+  type: z.enum(["contact", "quote", "email"]),
+  body: z.string().trim().min(1, "Reply message is required").max(10000),
+});
+
+export async function replyToNotification(
+  input: z.infer<typeof ReplySchema>,
+): Promise<ActionState> {
+  const session = await auth();
+  if (!session?.user) {
+    return { success: false, message: "You must be signed in to send replies." };
+  }
+
+  const parsed = ReplySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      success: false,
+      message: parsed.error.flatten().fieldErrors.body?.[0] ?? "Invalid reply.",
+    };
+  }
+
+  try {
+    const { prisma: db } = await import("@/lib/db");
+    let recipient: string;
+    let subject: string;
+
+    if (parsed.data.type === "contact") {
+      const item = await db.contactSubmission.findUnique({ where: { id: parsed.data.id } });
+      if (!item) return { success: false, message: "Contact submission was not found." };
+      recipient = item.email;
+      subject = `Re: ${item.subject}`;
+      await sendAdminReply(
+        recipient,
+        subject,
+        parsed.data.body,
+        session.user.name ?? "Sobaltech Team",
+      );
+      await db.contactSubmission.update({
+        where: { id: item.id },
+        data: { status: "RESPONDED" },
+      });
+    } else if (parsed.data.type === "quote") {
+      const item = await db.quoteRequest.findUnique({ where: { id: parsed.data.id } });
+      if (!item) return { success: false, message: "Quote request was not found." };
+      recipient = item.email;
+      subject = `Re: Quote request for ${item.projectType}`;
+      await sendAdminReply(
+        recipient,
+        subject,
+        parsed.data.body,
+        session.user.name ?? "Sobaltech Team",
+      );
+      await db.quoteRequest.update({
+        where: { id: item.id },
+        data: { status: "RESPONDED" },
+      });
+    } else {
+      const item = await db.receivedEmail.findUnique({ where: { id: parsed.data.id } });
+      if (!item) return { success: false, message: "Received email was not found." };
+      recipient = item.fromEmail;
+      subject = item.subject.toLowerCase().startsWith("re:")
+        ? item.subject
+        : `Re: ${item.subject}`;
+      await sendAdminReply(
+        recipient,
+        subject,
+        parsed.data.body,
+        session.user.name ?? "Sobaltech Team",
+      );
+      await db.receivedEmail.update({
+        where: { id: item.id },
+        data: { isRead: true },
+      });
+    }
+
+    revalidatePath("/admin/inbox");
+    revalidatePath("/admin/dashboard");
+    return { success: true, message: `Reply sent to ${recipient}.` };
+  } catch (error) {
+    console.error("[replyToNotification]", error);
+    return {
+      success: false,
+      message: "Reply could not be sent. Check the Zoho SMTP configuration.",
+    };
   }
 }

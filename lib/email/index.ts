@@ -4,6 +4,10 @@ import type { ContactSubmission, QuoteRequest } from "@prisma/client";
 const FROM_ADDRESS =
   process.env.EMAIL_FROM ?? "Sobaltech <sobal@sobaltech.com>";
 const NOTIFY_ADDRESS = process.env.EMAIL_NOTIFY ?? "sobal@sobaltech.com";
+const RESEND_API_KEY = process.env.RESEND_API_KEY;
+const RESEND_FROM =
+  process.env.RESEND_FROM_EMAIL ?? "Sobaltech <sobal@sobaltech.com>";
+const LOGO_URL = "https://www.sobaltech.com/sobaltech-logo.png";
 
 const smtpTransport =
   process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
@@ -25,13 +29,65 @@ type EmailMessage = {
   subject: string;
   html: string;
   replyTo?: string;
+  signature?: string;
 };
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function emailSignature(name = "Sobaltech Team"): string {
+  return `
+    <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-family: 'Sora', Arial, sans-serif; color: #475569; font-size: 13px; line-height: 1.65;">
+      <img src="${LOGO_URL}" alt="Sobaltech" width="170" style="display: block; margin-bottom: 14px; height: auto;" />
+      <strong style="color: #0f172a; font-size: 14px;">${escapeHtml(name)}</strong><br />
+      Sobaltech<br />
+      Software, IT &amp; AI Solutions<br />
+      Baatsonaa, Spintex, Accra, Ghana<br />
+      <a href="https://www.sobaltech.com" style="color: #4f46e5; text-decoration: none;">www.sobaltech.com</a>
+      <span style="color: #94a3b8;"> | </span>
+      <a href="mailto:sobal@sobaltech.com" style="color: #4f46e5; text-decoration: none;">sobal@sobaltech.com</a>
+    </div>
+  `;
+}
+
 async function sendEmail(message: EmailMessage): Promise<void> {
+  const html = `${message.html}${emailSignature(message.signature)}`;
+
+  if (RESEND_API_KEY) {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: RESEND_FROM,
+        to: [message.to],
+        subject: message.subject,
+        html,
+        ...(message.replyTo ? { reply_to: message.replyTo } : {}),
+      }),
+    });
+
+    if (!response.ok) {
+      const details = await response.text();
+      throw new Error(`Resend rejected the email (${response.status}): ${details}`);
+    }
+    return;
+  }
+
   if (smtpTransport) {
+    const { signature: _signature, ...mail } = message;
     await smtpTransport.sendMail({
       from: FROM_ADDRESS,
-      ...message,
+      ...mail,
+      html,
     });
     return;
   }
@@ -39,6 +95,30 @@ async function sendEmail(message: EmailMessage): Promise<void> {
   throw new Error(
     "Zoho SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS.",
   );
+}
+
+export async function sendAdminReply(
+  to: string,
+  subject: string,
+  body: string,
+  senderName = "Sobaltech Team",
+): Promise<void> {
+  await sendEmail({
+    to,
+    subject,
+    replyTo: NOTIFY_ADDRESS,
+    html: `
+      <div style="font-family: 'Sora', Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px;">
+        <div style="background: #ffffff; padding: 14px 0 18px; border-bottom: 4px solid #2f55e7;">
+          <img src="${LOGO_URL}" alt="Sobaltech" width="190" style="display: block; height: auto;" />
+        </div>
+        <div style="background: #ffffff; padding: 24px; border: 1px solid #e2e8f0; border-top: 0; white-space: pre-wrap; line-height: 1.6;">
+          ${body.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+        </div>
+      </div>
+    `,
+    signature: senderName,
+  });
 }
 
 // ─── Contact notification to admin ────────────────────────────────────────────
@@ -52,8 +132,9 @@ export async function sendContactNotification(
     replyTo: data.email,
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
-        <div style="background: #6366f1; padding: 24px; border-radius: 8px 8px 0 0;">
-          <h1 style="color: white; margin: 0; font-size: 20px;">New Contact Submission</h1>
+        <div style="background: #ffffff; padding: 14px 0 18px; border-bottom: 4px solid #2f55e7;">
+          <img src="${LOGO_URL}" alt="Sobaltech" width="190" style="display: block; height: auto;" />
+          <h1 style="color: #0f172a; margin: 14px 0 0; font-size: 20px;">New Contact Submission</h1>
         </div>
         <div style="background: #f8fafc; padding: 24px; border-radius: 0 0 8px 8px; border: 1px solid #e2e8f0; border-top: none;">
           <table style="width: 100%; border-collapse: collapse;">
@@ -79,9 +160,9 @@ export async function sendContactNotification(
             <div style="background: white; padding: 16px; border-radius: 6px; border: 1px solid #e2e8f0; color: #1f2937; white-space: pre-wrap;">${data.message}</div>
           </div>
           <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
-            <a href="${process.env.NEXT_PUBLIC_APP_URL}/admin/contacts/${data.id}"
+            <a href="${process.env.NEXT_PUBLIC_APP_URL}/admin/inbox?tab=contacts"
                style="background: #6366f1; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600;">
-              View in Admin
+              Open Contact Inbox
             </a>
           </div>
         </div>
@@ -101,8 +182,9 @@ export async function sendQuoteNotification(
     replyTo: data.email,
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
-        <div style="background: #6366f1; padding: 24px; border-radius: 8px 8px 0 0;">
-          <h1 style="color: white; margin: 0; font-size: 20px;">New Quote Request</h1>
+        <div style="background: #ffffff; padding: 14px 0 18px; border-bottom: 4px solid #2f55e7;">
+          <img src="${LOGO_URL}" alt="Sobaltech" width="190" style="display: block; height: auto;" />
+          <h1 style="color: #0f172a; margin: 14px 0 0; font-size: 20px;">New Quote Request</h1>
         </div>
         <div style="background: #f8fafc; padding: 24px; border-radius: 0 0 8px 8px; border: 1px solid #e2e8f0; border-top: none;">
           <table style="width: 100%; border-collapse: collapse;">
@@ -134,9 +216,9 @@ export async function sendQuoteNotification(
             <div style="background: white; padding: 16px; border-radius: 6px; border: 1px solid #e2e8f0; color: #1f2937; white-space: pre-wrap;">${data.description}</div>
           </div>
           <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
-            <a href="${process.env.NEXT_PUBLIC_APP_URL}/admin/quotes/${data.id}"
+            <a href="${process.env.NEXT_PUBLIC_APP_URL}/admin/inbox?tab=quotes"
                style="background: #6366f1; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600;">
-              View in Admin
+              Open Quote Inbox
             </a>
           </div>
         </div>
@@ -156,9 +238,9 @@ export async function sendContactConfirmation(
     subject: "We received your message — Sobaltech",
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
-        <div style="background: #6366f1; padding: 32px 24px; border-radius: 8px 8px 0 0; text-align: center;">
-          <h1 style="color: white; margin: 0; font-size: 24px;">Sobaltech</h1>
-          <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">Building digital excellence</p>
+        <div style="background: #ffffff; padding: 20px 24px; border-bottom: 4px solid #2f55e7;">
+          <img src="${LOGO_URL}" alt="Sobaltech" width="190" style="display: block; height: auto;" />
+          <p style="color: #475569; margin: 10px 0 0; font-size: 14px;">Building digital excellence</p>
         </div>
         <div style="background: white; padding: 32px 24px; border-radius: 0 0 8px 8px; border: 1px solid #e2e8f0; border-top: none;">
           <h2 style="color: #1f2937; margin: 0 0 16px;">Thanks for reaching out, ${name}!</h2>
@@ -196,9 +278,9 @@ export async function sendQuoteConfirmation(
     subject: "Quote request received — Sobaltech",
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
-        <div style="background: #6366f1; padding: 32px 24px; border-radius: 8px 8px 0 0; text-align: center;">
-          <h1 style="color: white; margin: 0; font-size: 24px;">Sobaltech</h1>
-          <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">Building digital excellence</p>
+        <div style="background: #ffffff; padding: 20px 24px; border-bottom: 4px solid #2f55e7;">
+          <img src="${LOGO_URL}" alt="Sobaltech" width="190" style="display: block; height: auto;" />
+          <p style="color: #475569; margin: 10px 0 0; font-size: 14px;">Building digital excellence</p>
         </div>
         <div style="background: white; padding: 32px 24px; border-radius: 0 0 8px 8px; border: 1px solid #e2e8f0; border-top: none;">
           <h2 style="color: #1f2937; margin: 0 0 16px;">Thanks for your interest, ${name}!</h2>

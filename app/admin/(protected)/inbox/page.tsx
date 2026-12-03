@@ -1,10 +1,23 @@
 "use client";
 
 import * as React from "react";
-import { Mail, FileText, Eye, X, Inbox as InboxIcon } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import {
+  Mail,
+  FileText,
+  Eye,
+  X,
+  Inbox as InboxIcon,
+  LayoutGrid,
+  List,
+  RefreshCw,
+  Trash2,
+  Reply,
+} from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { DataTable, type DataTableColumn } from "@/components/admin/data-table";
 import {
   Sheet,
@@ -21,12 +34,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import {
   getContactSubmissions,
   getQuoteRequests,
   updateContactStatus,
   updateQuoteStatus,
+  updateContactNotes,
+  updateQuoteNotes,
+  deleteContactSubmission,
+  deleteQuoteRequest,
+  deleteReceivedEmail,
+  replyToNotification,
   getReceivedEmails,
   updateReceivedEmailRead,
 } from "@/lib/actions/admin-settings";
@@ -62,20 +83,79 @@ function StatusBadge({ status }: { status: SubmissionStatus }) {
   );
 }
 
+function ReplyComposer({
+  id,
+  type,
+  recipient,
+  subject,
+  onSent,
+}: {
+  id: string;
+  type: "contact" | "quote" | "email";
+  recipient: string;
+  subject: string;
+  onSent?: () => void;
+}) {
+  const { toast } = useToast();
+  const [body, setBody] = React.useState("");
+  const [sending, setSending] = React.useState(false);
+
+  const sendReply = async () => {
+    if (!body.trim()) {
+      toast({ title: "Write a reply first.", variant: "destructive" });
+      return;
+    }
+    setSending(true);
+    const result = await replyToNotification({ id, type, body });
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    if (result.success) {
+      setBody("");
+      onSent?.();
+    }
+    setSending(false);
+  };
+
+  return (
+    <div className="space-y-3 rounded-lg border bg-muted/20 p-4">
+      <div className="flex items-center gap-2">
+        <Reply className="h-4 w-4 text-primary" />
+        <p className="text-sm font-semibold">Reply to {recipient}</p>
+      </div>
+      <Input value={subject} readOnly className="bg-background text-xs" aria-label="Reply subject" />
+      <Textarea
+        value={body}
+        onChange={(event) => setBody(event.target.value)}
+        placeholder="Write your response..."
+        rows={5}
+      />
+      <Button onClick={sendReply} disabled={sending || !body.trim()} size="sm">
+        <Reply className="mr-2 h-4 w-4" />
+        {sending ? "Sending..." : "Send Reply"}
+      </Button>
+    </div>
+  );
+}
+
 // ─── Detail sheet ─────────────────────────────────────────────────────────────
 
 function ContactDetail({
   item,
   onClose: _onClose,
   onStatusChange,
+  onDeleted,
 }: {
   item: ContactSubmission;
   onClose: () => void;
   onStatusChange: (id: string, status: SubmissionStatus) => void;
+  onDeleted: (id: string) => void;
 }) {
   const { toast } = useToast();
   const [status, setStatus] = React.useState<SubmissionStatus>(item.status);
   const [saving, setSaving] = React.useState(false);
+  const [notes, setNotes] = React.useState(item.notes ?? "");
 
   const handleStatusChange = async (newStatus: string) => {
     setSaving(true);
@@ -91,6 +171,28 @@ function ContactDetail({
       setStatus(newStatus as SubmissionStatus);
       onStatusChange(item.id, newStatus as SubmissionStatus);
     }
+    setSaving(false);
+  };
+
+  const saveNotes = async () => {
+    setSaving(true);
+    const result = await updateContactNotes(item.id, notes);
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    setSaving(false);
+  };
+
+  const removeSubmission = async () => {
+    if (!window.confirm("Delete this contact submission permanently?")) return;
+    setSaving(true);
+    const result = await deleteContactSubmission(item.id);
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    if (result.success) onDeleted(item.id);
     setSaving(false);
   };
 
@@ -113,6 +215,16 @@ function ContactDetail({
             <SelectItem value="CLOSED">Closed</SelectItem>
           </SelectContent>
         </Select>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="ml-auto text-destructive hover:text-destructive"
+          onClick={removeSubmission}
+          disabled={saving}
+          title="Delete contact"
+        >
+          <Trash2 className="h-4 w-4" />
+        </Button>
       </div>
 
       <Separator />
@@ -145,6 +257,32 @@ function ContactDetail({
           {item.message}
         </p>
       </div>
+
+      <div className="space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Internal Notes
+        </p>
+        <Textarea
+          value={notes}
+          onChange={(event) => setNotes(event.target.value)}
+          placeholder="Add follow-up notes for the team..."
+          rows={4}
+        />
+        <Button size="sm" onClick={saveNotes} disabled={saving}>
+          Save Notes
+        </Button>
+      </div>
+
+      <ReplyComposer
+        id={item.id}
+        type="contact"
+        recipient={item.email}
+        subject={`Re: ${item.subject}`}
+        onSent={() => {
+          setStatus("RESPONDED");
+          onStatusChange(item.id, "RESPONDED");
+        }}
+      />
     </div>
   );
 }
@@ -153,14 +291,17 @@ function QuoteDetail({
   item,
   onClose: _onClose,
   onStatusChange,
+  onDeleted,
 }: {
   item: QuoteRequest;
   onClose: () => void;
   onStatusChange: (id: string, status: SubmissionStatus) => void;
+  onDeleted: (id: string) => void;
 }) {
   const { toast } = useToast();
   const [status, setStatus] = React.useState<SubmissionStatus>(item.status);
   const [saving, setSaving] = React.useState(false);
+  const [notes, setNotes] = React.useState(item.notes ?? "");
 
   const handleStatusChange = async (newStatus: string) => {
     setSaving(true);
@@ -177,6 +318,28 @@ function QuoteDetail({
       onStatusChange(item.id, newStatus as SubmissionStatus);
     }
 
+    setSaving(false);
+  };
+
+  const saveNotes = async () => {
+    setSaving(true);
+    const result = await updateQuoteNotes(item.id, notes);
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    setSaving(false);
+  };
+
+  const removeRequest = async () => {
+    if (!window.confirm("Delete this quote request permanently?")) return;
+    setSaving(true);
+    const result = await deleteQuoteRequest(item.id);
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    if (result.success) onDeleted(item.id);
     setSaving(false);
   };
 
@@ -199,6 +362,16 @@ function QuoteDetail({
             <SelectItem value="CLOSED">Closed</SelectItem>
           </SelectContent>
         </Select>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="ml-auto text-destructive hover:text-destructive"
+          onClick={removeRequest}
+          disabled={saving}
+          title="Delete quote"
+        >
+          <Trash2 className="h-4 w-4" />
+        </Button>
       </div>
 
       <Separator />
@@ -239,8 +412,24 @@ function QuoteDetail({
               </Badge>
             ))}
           </div>
+
         </div>
       )}
+
+      <div className="space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Internal Notes
+        </p>
+        <Textarea
+          value={notes}
+          onChange={(event) => setNotes(event.target.value)}
+          placeholder="Add follow-up notes for the team..."
+          rows={4}
+        />
+        <Button size="sm" onClick={saveNotes} disabled={saving}>
+          Save Notes
+        </Button>
+      </div>
 
       <Separator />
 
@@ -252,6 +441,17 @@ function QuoteDetail({
           {item.description}
         </p>
       </div>
+
+      <ReplyComposer
+        id={item.id}
+        type="quote"
+        recipient={item.email}
+        subject={`Re: Quote request for ${item.projectType}`}
+        onSent={() => {
+          setStatus("RESPONDED");
+          onStatusChange(item.id, "RESPONDED");
+        }}
+      />
     </div>
   );
 }
@@ -259,9 +459,11 @@ function QuoteDetail({
 function ReceivedEmailDetail({
   item,
   onReadChange,
+  onDeleted,
 }: {
   item: ReceivedEmail;
   onReadChange: (id: string, isRead: boolean) => void;
+  onDeleted: (id: string) => void;
 }) {
   const { toast } = useToast();
   const [saving, setSaving] = React.useState(false);
@@ -278,10 +480,32 @@ function ReceivedEmailDetail({
     setSaving(false);
   };
 
+  const removeEmail = async () => {
+    if (!window.confirm("Delete this received email permanently?")) return;
+    setSaving(true);
+    const result = await deleteReceivedEmail(item.id);
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    if (result.success) onDeleted(item.id);
+    setSaving(false);
+  };
+
   return (
     <div className="space-y-4">
       <Button variant="outline" size="sm" onClick={toggleRead} disabled={saving}>
         {item.isRead ? "Mark as unread" : "Mark as read"}
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        className="ml-2 text-destructive hover:text-destructive"
+        onClick={removeEmail}
+        disabled={saving}
+      >
+        <Trash2 className="mr-2 h-4 w-4" />
+        Delete
       </Button>
       <Separator />
       <dl className="space-y-3 text-sm">
@@ -301,6 +525,13 @@ function ReceivedEmailDetail({
       <p className="whitespace-pre-wrap rounded-lg bg-muted/50 p-4 text-sm leading-relaxed">
         {item.text || "This email has no plain-text body."}
       </p>
+      <ReplyComposer
+        id={item.id}
+        type="email"
+        recipient={item.fromEmail}
+        subject={item.subject.toLowerCase().startsWith("re:") ? item.subject : `Re: ${item.subject}`}
+        onSent={() => onReadChange(item.id, true)}
+      />
     </div>
   );
 }
@@ -308,6 +539,14 @@ function ReceivedEmailDetail({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function InboxPage() {
+  const { toast } = useToast();
+  const searchParams = useSearchParams();
+  const requestedTab = searchParams.get("tab");
+  const [activeTab, setActiveTab] = React.useState(
+    requestedTab === "quotes" || requestedTab === "emails"
+      ? requestedTab
+      : "contacts",
+  );
   const [contacts, setContacts] = React.useState<ContactSubmission[]>([]);
   const [quotes, setQuotes] = React.useState<QuoteRequest[]>([]);
   const [emails, setEmails] = React.useState<ReceivedEmail[]>([]);
@@ -318,23 +557,57 @@ export default function InboxPage() {
     null,
   );
   const [selectedEmail, setSelectedEmail] = React.useState<ReceivedEmail | null>(null);
+  const [viewMode, setViewMode] = React.useState<"list" | "cards">("list");
+
+  const removeContact = async (item: ContactSubmission) => {
+    if (!window.confirm("Delete this contact submission permanently?")) return;
+    const result = await deleteContactSubmission(item.id);
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    if (result.success) setContacts((prev) => prev.filter((c) => c.id !== item.id));
+  };
+
+  const removeQuote = async (item: QuoteRequest) => {
+    if (!window.confirm("Delete this quote request permanently?")) return;
+    const result = await deleteQuoteRequest(item.id);
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    if (result.success) setQuotes((prev) => prev.filter((q) => q.id !== item.id));
+  };
+
+  const removeEmail = async (item: ReceivedEmail) => {
+    if (!window.confirm("Delete this received email permanently?")) return;
+    const result = await deleteReceivedEmail(item.id);
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    if (result.success) setEmails((prev) => prev.filter((email) => email.id !== item.id));
+  };
+
+  const refreshInbox = async () => {
+    setLoading(true);
+    try {
+      const [c, q, e] = await Promise.all([
+        getContactSubmissions(),
+        getQuoteRequests(),
+        getReceivedEmails(),
+      ]);
+      setContacts(c);
+      setQuotes(q);
+      setEmails(e);
+      toast({ title: "Inbox refreshed." });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   React.useEffect(() => {
-    const load = async () => {
-      try {
-        const [c, q, e] = await Promise.all([
-          getContactSubmissions(),
-          getQuoteRequests(),
-          getReceivedEmails(),
-        ]);
-        setContacts(c);
-        setQuotes(q);
-        setEmails(e);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
+    refreshInbox();
   }, []);
 
   const contactColumns: DataTableColumn<ContactSubmission>[] = [
@@ -435,13 +708,43 @@ export default function InboxPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Inbox</h1>
-        <p className="text-sm text-muted-foreground">
-          Website enquiries and messages received by sobal@sobaltech.com.
-        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Inbox</h1>
+            <p className="text-sm text-muted-foreground">
+              Manage website enquiries and messages received by sobal@sobaltech.com.
+            </p>
+          </div>
+          <div className="flex items-center gap-1">
+            <Button variant="outline" size="sm" onClick={refreshInbox} disabled={loading}>
+              <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              Refresh
+            </Button>
+            <div className="flex rounded-md border p-0.5">
+              <Button
+                variant={viewMode === "list" ? "secondary" : "ghost"}
+                size="icon"
+                className="h-8 w-8"
+                onClick={() => setViewMode("list")}
+                title="List view"
+              >
+                <List className="h-4 w-4" />
+              </Button>
+              <Button
+                variant={viewMode === "cards" ? "secondary" : "ghost"}
+                size="icon"
+                className="h-8 w-8"
+                onClick={() => setViewMode("cards")}
+                title="Card view"
+              >
+                <LayoutGrid className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <Tabs defaultValue="contacts">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="contacts" className="gap-1.5">
             <Mail className="h-3.5 w-3.5" />
@@ -473,57 +776,177 @@ export default function InboxPage() {
         </TabsList>
 
         <TabsContent value="contacts" className="mt-4">
-          <DataTable
-            columns={contactColumns}
-            data={contacts}
-            isLoading={loading}
-            emptyMessage="No contact submissions yet."
-            actions={{
-              extraActions: [
-                {
-                  label: "View Details",
-                  icon: Eye,
-                  onClick: (row) => setSelectedContact(row),
-                },
-              ],
-            }}
-          />
+          {viewMode === "list" ? (
+            <DataTable
+              columns={contactColumns}
+              data={contacts}
+              isLoading={loading}
+              emptyMessage="No contact submissions yet."
+              actions={{
+                onDelete: removeContact,
+                extraActions: [
+                  {
+                    label: "View Details",
+                    icon: Eye,
+                    onClick: (row) => setSelectedContact(row),
+                  },
+                ],
+              }}
+            />
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {contacts.map((item) => (
+                <Card key={item.id}>
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <CardTitle className="truncate text-base">{item.subject}</CardTitle>
+                        <p className="mt-1 truncate text-sm text-muted-foreground">
+                          {item.name} · {item.email}
+                        </p>
+                      </div>
+                      <StatusBadge status={item.status} />
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="line-clamp-3 text-sm text-muted-foreground">{item.message}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-muted-foreground">
+                        {formatRelativeDate(item.createdAt)}
+                      </span>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" onClick={() => setSelectedContact(item)}>
+                          <Eye className="mr-2 h-4 w-4" /> View
+                        </Button>
+                        <Button size="icon" variant="ghost" className="text-destructive" onClick={() => removeContact(item)} title="Delete contact">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="emails" className="mt-4">
-          <DataTable
-            columns={emailColumns}
-            data={emails}
-            isLoading={loading}
-            emptyMessage="No received emails found."
-            actions={{
-              extraActions: [
-                {
-                  label: "View Email",
-                  icon: Eye,
-                  onClick: (row) => setSelectedEmail(row),
-                },
-              ],
-            }}
-          />
+          {viewMode === "list" ? (
+            <DataTable
+              columns={emailColumns}
+              data={emails}
+              isLoading={loading}
+              emptyMessage="No received emails found."
+              actions={{
+                onDelete: removeEmail,
+                extraActions: [
+                  {
+                    label: "View Email",
+                    icon: Eye,
+                    onClick: (row) => setSelectedEmail(row),
+                  },
+                ],
+              }}
+            />
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {emails.map((item) => (
+                <Card key={item.id}>
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <CardTitle className="truncate text-base">{item.subject}</CardTitle>
+                        <p className="mt-1 truncate text-sm text-muted-foreground">
+                          {item.fromName ?? item.fromEmail}
+                        </p>
+                      </div>
+                      <Badge variant={item.isRead ? "secondary" : "default"}>
+                        {item.isRead ? "Read" : "New"}
+                      </Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="line-clamp-3 text-sm text-muted-foreground">
+                      {item.text || "This email has no plain-text body."}
+                    </p>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-muted-foreground">
+                        {formatRelativeDate(item.receivedAt)}
+                      </span>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" onClick={() => setSelectedEmail(item)}>
+                          <Eye className="mr-2 h-4 w-4" /> View
+                        </Button>
+                        <Button size="icon" variant="ghost" className="text-destructive" onClick={() => removeEmail(item)} title="Delete email">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="quotes" className="mt-4">
-          <DataTable
-            columns={quoteColumns}
-            data={quotes}
-            isLoading={loading}
-            emptyMessage="No quote requests yet."
-            actions={{
-              extraActions: [
-                {
-                  label: "View Details",
-                  icon: Eye,
-                  onClick: (row) => setSelectedQuote(row),
-                },
-              ],
-            }}
-          />
+          {viewMode === "list" ? (
+            <DataTable
+              columns={quoteColumns}
+              data={quotes}
+              isLoading={loading}
+              emptyMessage="No quote requests yet."
+              actions={{
+                onDelete: removeQuote,
+                extraActions: [
+                  {
+                    label: "View Details",
+                    icon: Eye,
+                    onClick: (row) => setSelectedQuote(row),
+                  },
+                ],
+              }}
+            />
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {quotes.map((item) => (
+                <Card key={item.id}>
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <CardTitle className="truncate text-base">{item.projectType}</CardTitle>
+                        <p className="mt-1 truncate text-sm text-muted-foreground">
+                          {item.name} · {item.email}
+                        </p>
+                      </div>
+                      <StatusBadge status={item.status} />
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.services.slice(0, 3).map((service) => (
+                        <Badge key={service} variant="secondary" className="rounded-full text-xs">{service}</Badge>
+                      ))}
+                    </div>
+                    <p className="line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-muted-foreground">
+                        {item.budget ?? "Budget not specified"} · {formatRelativeDate(item.createdAt)}
+                      </span>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" onClick={() => setSelectedQuote(item)}>
+                          <Eye className="mr-2 h-4 w-4" /> View
+                        </Button>
+                        <Button size="icon" variant="ghost" className="text-destructive" onClick={() => removeQuote(item)} title="Delete quote">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </TabsContent>
       </Tabs>
 
@@ -546,6 +969,10 @@ export default function InboxPage() {
               <ContactDetail
                 item={selectedContact}
                 onClose={() => setSelectedContact(null)}
+                onDeleted={(id) => {
+                  setContacts((prev) => prev.filter((contact) => contact.id !== id));
+                  setSelectedContact(null);
+                }}
                 onStatusChange={(id, status) => {
                   setContacts((prev) =>
                     prev.map((c) => (c.id === id ? { ...c, status } : c)),
@@ -579,6 +1006,10 @@ export default function InboxPage() {
             {selectedEmail && (
               <ReceivedEmailDetail
                 item={selectedEmail}
+                onDeleted={(id) => {
+                  setEmails((prev) => prev.filter((email) => email.id !== id));
+                  setSelectedEmail(null);
+                }}
                 onReadChange={(id, isRead) => {
                   setEmails((prev) =>
                     prev.map((email) => (email.id === id ? { ...email, isRead } : email)),
@@ -610,6 +1041,10 @@ export default function InboxPage() {
               <QuoteDetail
                 item={selectedQuote}
                 onClose={() => setSelectedQuote(null)}
+                onDeleted={(id) => {
+                  setQuotes((prev) => prev.filter((quote) => quote.id !== id));
+                  setSelectedQuote(null);
+                }}
                 onStatusChange={(id, status) => {
                   setQuotes((prev) =>
                     prev.map((q) => (q.id === id ? { ...q, status } : q)),

@@ -1,25 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Sora, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/toaster";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
-
-// ─── Fonts ─────────────────────────────────────────────────────────────────
-
-const sora = Sora({
-  subsets: ["latin"],
-  variable: "--font-sora",
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
 
 const googleTagManagerId =
   process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-5HX3G3HM";
@@ -119,7 +103,6 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sora.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen bg-background font-sans antialiased">
         <noscript>
