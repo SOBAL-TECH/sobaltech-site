@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sora, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/toaster";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 // ─── Fonts ─────────────────────────────────────────────────────────────────
@@ -21,13 +22,11 @@ const geistMono = Geist_Mono({
 
 // ─── Metadata ──────────────────────────────────────────────────────────────
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.sobaltech.com";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Sobaltech — Software, IT and AI Solutions",
-    template: "Sobaltech | %s",
+    template: "%s",
   },
   description:
     "Sobaltech provides software development, IT services, cybersecurity, cloud, networking, data, and AI solutions for growing businesses.",

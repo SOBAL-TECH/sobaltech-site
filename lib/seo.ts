@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.sobaltech.com";
+const canonicalSiteUrl = "https://www.sobaltech.com";
+const configuredSiteUrl = process.env.NEXT_PUBLIC_APP_URL;
+const siteUrl =
+  configuredSiteUrl && !configuredSiteUrl.includes(".vercel.app")
+    ? configuredSiteUrl.replace(/\/$/, "")
+    : canonicalSiteUrl;
 const defaultImage = `${siteUrl}/og-image.png`;
 const siteName = "Sobaltech";
 const twitterHandle = "@coder_sobal";
