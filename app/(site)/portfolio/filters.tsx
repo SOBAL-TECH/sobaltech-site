@@ -83,19 +83,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <CoverPlaceholder title={project.title} index={index} />
         )}
 
-        {/* Status */}
-        <div className="absolute left-3 top-3">
-          <span className="rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-md border border-white/10">
-            {project.status === "COMPLETED" ? "✓ Delivered" : "In Progress"}
-          </span>
-        </div>
-        {project.isFeatured && (
-          <div className="absolute right-3 top-3">
-            <span className="rounded-full bg-brand-500/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-              Featured
-            </span>
-          </div>
-        )}
       </Link>
 
       {/* Content */}
@@ -106,9 +93,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </p>
         )}
 
-        <h2 className="text-base font-bold tracking-tight group-hover:text-brand-500 transition-colors">
-          {project.title}
-        </h2>
+        <Link
+          href={`/portfolio/${project.slug}`}
+          className="text-base font-bold tracking-tight transition-colors hover:text-brand-500"
+        >
+          <h2>{project.title}</h2>
+        </Link>
 
         <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
           {project.summary}
