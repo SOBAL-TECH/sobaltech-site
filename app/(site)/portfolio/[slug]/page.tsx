@@ -92,16 +92,21 @@ export async function generateMetadata({
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 async function getProjectData(slug: string) {
-  const [project, related] = await Promise.all([
-    prisma.project.findFirst({ where: { slug, isPublished: true } }),
-    prisma.project.findMany({
-      where: { isPublished: true, NOT: { slug } },
-      orderBy: [{ isFeatured: "desc" }, { order: "asc" }],
-      take: 3,
-    }),
-  ]);
+  const projects = await prisma.project.findMany({
+    where: { isPublished: true },
+    orderBy: [
+      { isFeatured: "desc" },
+      { order: "asc" },
+      { createdAt: "desc" },
+    ],
+  });
+  const project = projects.find((item) => item.slug === slug) ?? null;
+  const related = projects.filter((item) => item.slug !== slug).slice(0, 3);
   const fallbackProject = project ? ensureProjectVisuals(project) : getFallbackProject(slug);
-  const fallbackRelated = FALLBACK_PROJECTS.filter((p) => p.slug !== slug).slice(0, 3);
+  const databaseSlugs = new Set(projects.map((item) => item.slug));
+  const fallbackRelated = FALLBACK_PROJECTS
+    .filter((item) => item.slug !== slug && !databaseSlugs.has(item.slug))
+    .slice(0, Math.max(0, 3 - related.length));
   return {
     project: fallbackProject,
     related:

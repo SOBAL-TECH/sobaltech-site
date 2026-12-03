@@ -32,12 +32,14 @@ async function getProjects(): Promise<Project[]> {
       ],
     });
     if (projects.length === 0) return FALLBACK_PROJECTS;
-    const realProjectSlugs = new Set(FALLBACK_PROJECTS.slice(0, 4).map((project) => project.slug));
-    const realProjects = FALLBACK_PROJECTS.filter((project) => realProjectSlugs.has(project.slug));
-    const databaseProjects = projects
-      .filter((project) => !realProjectSlugs.has(project.slug))
-      .map((project, index) => ensureProjectVisuals(project, index));
-    return [...realProjects, ...databaseProjects];
+    const databaseSlugs = new Set(projects.map((project) => project.slug));
+    const orderedDatabaseProjects = projects.map((project, index) =>
+      ensureProjectVisuals(project, index)
+    );
+    const missingFallbackProjects = FALLBACK_PROJECTS.filter(
+      (project) => !databaseSlugs.has(project.slug)
+    );
+    return [...orderedDatabaseProjects, ...missingFallbackProjects];
   } catch {
     return FALLBACK_PROJECTS;
   }
