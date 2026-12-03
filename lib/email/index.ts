@@ -43,7 +43,7 @@ function escapeHtml(value: string): string {
 
 function emailSignature(name = "Sobaltech Team"): string {
   return `
-    <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-family: 'Sora', Arial, sans-serif; color: #475569; font-size: 13px; line-height: 1.65;">
+    <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-family: 'Sora', 'Outfit', 'Montserrat', Arial, sans-serif; color: #475569; font-size: 13px; line-height: 1.65;">
       <img src="${LOGO_URL}" alt="Sobaltech" width="170" style="display: block; margin-bottom: 14px; height: auto;" />
       <strong style="color: #0f172a; font-size: 14px;">${escapeHtml(name)}</strong><br />
       Sobaltech<br />
@@ -108,7 +108,7 @@ export async function sendAdminReply(
     subject,
     replyTo: NOTIFY_ADDRESS,
     html: `
-      <div style="font-family: 'Sora', Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px;">
+      <div style="font-family: 'Sora', 'Outfit', 'Montserrat', Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px;">
         <div style="background: #ffffff; padding: 14px 0 18px; border-bottom: 4px solid #2f55e7;">
           <img src="${LOGO_URL}" alt="Sobaltech" width="190" style="display: block; height: auto;" />
         </div>
