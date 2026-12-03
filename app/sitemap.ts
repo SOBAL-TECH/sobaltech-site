@@ -101,6 +101,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...jobRoutes,
     ];
   } catch {
-    return staticRoutes;
+    const fallbackProjectRoutes: MetadataRoute.Sitemap = FALLBACK_PROJECTS.map(
+      (project) => ({
+        url: `${siteUrl}/portfolio/${project.slug}`,
+        lastModified: project.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      })
+    );
+    return [...staticRoutes, ...fallbackProjectRoutes];
   }
 }

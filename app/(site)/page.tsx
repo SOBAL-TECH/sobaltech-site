@@ -28,12 +28,14 @@ async function getFeaturedProjects() {
       orderBy: [{ isFeatured: "desc" }, { order: "asc" }],
     });
     if (dbProjects.length === 0) return FALLBACK_PROJECTS.slice(0, 6);
-    const realProjects = FALLBACK_PROJECTS.slice(0, 4);
-    const realSlugs = new Set(realProjects.map((p) => p.slug));
-    const remaining = dbProjects
-      .filter((p) => !realSlugs.has(p.slug))
-      .map((p, index) => ensureProjectVisuals(p, index));
-    return [...realProjects, ...remaining].slice(0, 6);
+    const databaseSlugs = new Set(dbProjects.map((project) => project.slug));
+    const orderedProjects = dbProjects.map((project, index) =>
+      ensureProjectVisuals(project, index)
+    );
+    const missingFallbackProjects = FALLBACK_PROJECTS.filter(
+      (project) => !databaseSlugs.has(project.slug)
+    );
+    return [...orderedProjects, ...missingFallbackProjects].slice(0, 6);
   } catch {
     return FALLBACK_PROJECTS;
   }

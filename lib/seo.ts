@@ -4,6 +4,16 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.sobaltech.com";
 const defaultImage = `${siteUrl}/og-image.png`;
 const siteName = "Sobaltech";
 const twitterHandle = "@coder_sobal";
+const defaultKeywords = [
+  "Sobaltech",
+  "software development Ghana",
+  "web development Accra",
+  "mobile app development Ghana",
+  "IT services Ghana",
+  "AI solutions Ghana",
+  "cloud and DevOps Ghana",
+  "cybersecurity Ghana",
+];
 
 export { siteUrl };
 
@@ -25,12 +35,18 @@ export function buildMeta({
   authors?: string[];
 }): Metadata {
   const url = `${siteUrl}${path}`;
-  const ogImage = image ?? defaultImage;
+  const ogImage = image
+    ? new URL(image, siteUrl).toString()
+    : defaultImage;
 
   return {
     title,
     description,
-    alternates: { canonical: url },
+    keywords: defaultKeywords,
+    alternates: {
+      canonical: url,
+      languages: { "en-GH": url },
+    },
     openGraph: {
       title,
       description,
@@ -76,6 +92,15 @@ export function organizationJsonLd() {
       addressCountry: "GH",
     },
     areaServed: ["Ghana", "Africa"],
+    knowsAbout: [
+      "Software development",
+      "Web development",
+      "Mobile app development",
+      "Artificial intelligence",
+      "Cloud computing",
+      "Cybersecurity",
+      "IT consulting",
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       email: "sobal@sobaltech.com",
