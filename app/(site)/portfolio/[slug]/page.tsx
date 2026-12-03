@@ -15,6 +15,7 @@ import {
 import { prisma } from "@/lib/db";
 import { buildMeta, breadcrumbJsonLd } from "@/lib/seo";
 import { CTASection } from "@/components/site/cta-section";
+import { ProjectGalleryCarousel } from "@/components/site/project-gallery-carousel";
 import {
   ensureProjectVisuals,
   FALLBACK_PROJECTS,
@@ -333,18 +334,10 @@ export default async function PortfolioDetailPage({
             {project.images.length > 0 && (
               <section className="mt-14">
                 <h2 className="text-lg font-bold text-foreground mb-6">Gallery</h2>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {project.images.map((url, i) => (
-                    <div key={i} className="overflow-hidden rounded-xl border border-border shadow-sm">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={url}
-                        alt={`${project.title} screenshot ${i + 1}`}
-                        className="w-full object-cover aspect-video"
-                      />
-                    </div>
-                  ))}
-                </div>
+                <ProjectGalleryCarousel
+                  title={project.title}
+                  images={project.images}
+                />
               </section>
             )}
           </main>
