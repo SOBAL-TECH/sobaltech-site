@@ -6,7 +6,7 @@ import { CTASection } from "@/components/site/cta-section";
 import { StatsSection } from "@/components/site/stats-section";
 import { AboutStory } from "./about-story";
 import { AboutValues } from "./about-values";
-import { AboutTeam } from "./about-team";
+import { AboutTeam, FALLBACK_TEAM } from "./about-team";
 import type { TeamMember } from "@/types";
 
 // ─── SEO ──────────────────────────────────────────────────────────────────────
@@ -22,12 +22,30 @@ export const metadata: Metadata = buildMeta({
 
 async function getTeam(): Promise<TeamMember[]> {
   try {
-    return await prisma.teamMember.findMany({
-      where: { isPublished: true },
-      orderBy: { order: "asc" },
+    const storedMembers = await prisma.teamMember.findMany({
+      where: {
+        isPublished: true,
+        name: { in: FALLBACK_TEAM.map((member) => member.name) },
+      },
+    });
+    const storedByName = new Map(
+      storedMembers.map((member) => [member.name, member]),
+    );
+
+    return FALLBACK_TEAM.map((defaultMember) => {
+      const storedMember = storedByName.get(defaultMember.name);
+      return storedMember
+        ? {
+            ...defaultMember,
+            ...storedMember,
+            name: defaultMember.name,
+            role: defaultMember.role,
+            order: defaultMember.order,
+          }
+        : defaultMember;
     });
   } catch {
-    return [];
+    return FALLBACK_TEAM;
   }
 }
 

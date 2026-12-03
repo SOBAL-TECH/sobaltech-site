@@ -7,7 +7,7 @@ import { FaXTwitter } from "react-icons/fa6";
 
 import type { TeamMember } from "@/types";
 
-const FALLBACK_TEAM: TeamMember[] = [
+export const FALLBACK_TEAM: TeamMember[] = [
   {
     id: "t1",
     name: "Samuel Osei Adu",
