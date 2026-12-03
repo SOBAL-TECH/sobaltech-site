@@ -11,13 +11,15 @@ const siteName = "Sobaltech";
 const twitterHandle = "@coder_sobal";
 const defaultKeywords = [
   "Sobaltech",
+  "global software development company",
+  "web development agency",
+  "mobile app development",
+  "IT consulting services",
+  "AI integration services",
+  "cloud and DevOps services",
+  "cybersecurity consulting",
+  "software development Africa",
   "software development Ghana",
-  "web development Accra",
-  "mobile app development Ghana",
-  "IT services Ghana",
-  "AI solutions Ghana",
-  "cloud and DevOps Ghana",
-  "cybersecurity Ghana",
 ];
 
 export { siteUrl };
@@ -96,7 +98,7 @@ export function organizationJsonLd() {
       addressLocality: "Baatsonaa, Spintex, Accra",
       addressCountry: "GH",
     },
-    areaServed: ["Ghana", "Africa"],
+    areaServed: ["Worldwide", "Africa", "Ghana"],
     knowsAbout: [
       "Software development",
       "Web development",

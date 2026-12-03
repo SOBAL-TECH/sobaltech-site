@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Sobaltech provides software development, IT services, cybersecurity, cloud, networking, data, and AI solutions for growing businesses.",
+    "Sobaltech is a global software and technology partner providing web, mobile, IT, cybersecurity, cloud, networking, data, and AI solutions for businesses worldwide.",
   applicationName: "Sobaltech",
   category: "technology",
   classification: "Software development and IT services",
@@ -43,6 +43,10 @@ export const metadata: Metadata = {
     "software development",
     "UI/UX design",
     "digital transformation",
+    "global software company",
+    "technology partner worldwide",
+    "software development Africa",
+    "software development Ghana",
   ],
   authors: [{ name: "Sobaltech", url: siteUrl }],
   creator: "Sobaltech",
@@ -130,7 +134,7 @@ export default function RootLayout({
                 email: "sobal@sobaltech.com",
                 logo: "https://www.sobaltech.com/logo.png",
                 description:
-                  "A Ghana-registered technology company delivering software, IT, cloud, cybersecurity, and AI solutions.",
+                  "A Ghana-registered global technology company delivering software, IT, cloud, cybersecurity, and AI solutions to businesses worldwide.",
                 address: {
                   "@type": "PostalAddress",
                   addressRegion: "Greater Accra",
@@ -141,6 +145,16 @@ export default function RootLayout({
                   "https://github.com/samuel355",
                   "https://www.linkedin.com/in/samuel-osei-adu-8460aa168",
                   "https://x.com/coder_sobal",
+                ],
+                areaServed: ["Worldwide", "Africa", "Ghana"],
+                knowsAbout: [
+                  "Software development",
+                  "Web development",
+                  "Mobile app development",
+                  "Artificial intelligence",
+                  "Cloud computing",
+                  "Cybersecurity",
+                  "IT consulting",
                 ],
               },
               {
