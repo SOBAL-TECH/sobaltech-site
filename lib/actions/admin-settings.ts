@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { updateSettings, getSettings } from "@/lib/settings";
+import { syncZohoInbox } from "@/lib/email/inbox";
 import type { ActionState } from "@/types";
 
 // ─── Validation schemas ───────────────────────────────────────────────────────
@@ -152,6 +153,47 @@ export async function getContactSubmissions() {
 export async function getQuoteRequests() {
   const { prisma: db } = await import("@/lib/db");
   return db.quoteRequest.findMany({ orderBy: { createdAt: "desc" } });
+}
+
+export async function getReceivedEmails() {
+  try {
+    await syncZohoInbox();
+  } catch (error) {
+    console.error("[getReceivedEmails] Zoho sync failed", error);
+  }
+  const { prisma: db } = await import("@/lib/db");
+  return db.receivedEmail.findMany({ orderBy: { receivedAt: "desc" } });
+}
+
+export async function updateReceivedEmailRead(
+  id: string,
+  isRead: boolean,
+): Promise<ActionState> {
+  try {
+    const { prisma: db } = await import("@/lib/db");
+    await db.receivedEmail.update({ where: { id }, data: { isRead } });
+    revalidatePath("/admin/inbox");
+    revalidatePath("/admin/dashboard");
+    return { success: true, message: isRead ? "Email marked as read." : "Email marked as unread." };
+  } catch (error) {
+    console.error("[updateReceivedEmailRead]", error);
+    return { success: false, message: "Failed to update email status." };
+  }
+}
+
+export async function getAdminUnreadCount() {
+  try {
+    await syncZohoInbox();
+  } catch (error) {
+    console.error("[getAdminUnreadCount] Zoho sync failed", error);
+  }
+  const { prisma: db } = await import("@/lib/db");
+  const [emails, contacts, quotes] = await Promise.all([
+    db.receivedEmail.count({ where: { isRead: false } }),
+    db.contactSubmission.count({ where: { status: "NEW" } }),
+    db.quoteRequest.count({ where: { status: "NEW" } }),
+  ]);
+  return emails + contacts + quotes;
 }
 
 // ─── Update inbox submission status ──────────────────────────────────────────

@@ -10,8 +10,10 @@ import {
   ArrowRight,
   MessageSquare,
   FileText,
+  Inbox as InboxIcon,
 } from "lucide-react";
 import { prisma } from "@/lib/db";
+import { syncZohoInbox } from "@/lib/email/inbox";
 import { StatCard } from "@/components/admin/stat-card";
 import { Button } from "@/components/ui/button";
 
@@ -24,6 +26,11 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 async function getDashboardData() {
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+  try {
+    await syncZohoInbox();
+  } catch (error) {
+    console.error("[dashboard] Zoho sync failed", error);
+  }
 
   const [
     totalServices,
@@ -34,6 +41,8 @@ async function getDashboardData() {
     newQuotes,
     recentContacts,
     recentQuotes,
+    recentEmails,
+    unreadEmails,
   ] = await Promise.all([
     prisma.service.count(),
     prisma.product.count(),
@@ -53,6 +62,11 @@ async function getDashboardData() {
       orderBy: { createdAt: "desc" },
       take: 5,
     }),
+    prisma.receivedEmail.findMany({
+      orderBy: { receivedAt: "desc" },
+      take: 5,
+    }),
+    prisma.receivedEmail.count({ where: { isRead: false } }),
   ]);
 
   return {
@@ -64,6 +78,8 @@ async function getDashboardData() {
     newQuotes,
     recentContacts,
     recentQuotes,
+    recentEmails,
+    unreadEmails,
   };
 }
 
@@ -158,7 +174,7 @@ export default async function DashboardPage() {
         <StatCard
           icon={Mail}
           label="New Inquiries"
-          value={data.newContacts + data.newQuotes}
+          value={data.newContacts + data.newQuotes + data.unreadEmails}
           trendLabel="last 7 days"
           iconClassName="bg-amber-500/10 text-amber-500"
         />
@@ -244,6 +260,53 @@ export default async function DashboardPage() {
                       </p>
                       <p className="mt-0.5 text-[11px] text-muted-foreground/70">
                         {formatRelativeDate(q.createdAt)}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-3">
+            <CardTitle className="flex items-center gap-2 text-base">
+              <InboxIcon className="h-4 w-4 text-muted-foreground" />
+              Received Email
+              {data.unreadEmails > 0 && (
+                <span className="rounded-full bg-brand-500 px-1.5 py-0.5 text-[10px] text-white">
+                  {data.unreadEmails} new
+                </span>
+              )}
+            </CardTitle>
+            <Link href="/admin/inbox">
+              <Button variant="ghost" size="sm" className="gap-1 text-xs">
+                Open inbox <ArrowRight className="h-3 w-3" />
+              </Button>
+            </Link>
+          </CardHeader>
+          <CardContent>
+            {data.recentEmails.length === 0 ? (
+              <p className="py-4 text-center text-sm text-muted-foreground">
+                No received emails yet.
+              </p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {data.recentEmails.map((email) => (
+                  <li key={email.id} className="flex items-start gap-3 py-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="truncate text-sm font-medium">
+                          {email.fromName ?? email.fromEmail}
+                        </span>
+                        {!email.isRead && <StatusBadge status="NEW" />}
+                      </div>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {email.subject}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-muted-foreground/70">
+                        {formatRelativeDate(email.receivedAt)}
                       </p>
                     </div>
                   </li>

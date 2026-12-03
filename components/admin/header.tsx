@@ -111,22 +111,15 @@ export function AdminHeader({ user, notificationCount = 0 }: AdminHeaderProps) {
       {/* Right side */}
       <div className="flex items-center gap-2">
         {/* Notification bell */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative h-8 w-8 text-muted-foreground hover:text-foreground"
-          aria-label="Notifications"
-        >
-          <Bell className="h-4 w-4" />
-          {notificationCount > 0 && (
-            <span
-              className={cn(
-                "absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand-500 text-[9px] font-bold text-white",
-              )}
-            >
-              {notificationCount > 9 ? "9+" : notificationCount}
-            </span>
-          )}
+        <Button asChild variant="ghost" size="icon" className="relative h-8 w-8 text-muted-foreground hover:text-foreground">
+          <Link href="/admin/inbox" aria-label="Notifications">
+            <Bell className="h-4 w-4" />
+            {notificationCount > 0 && (
+              <span className={cn("absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand-500 text-[9px] font-bold text-white")}>
+                {notificationCount > 9 ? "9+" : notificationCount}
+              </span>
+            )}
+          </Link>
         </Button>
 
         <Separator orientation="vertical" className="h-5" />

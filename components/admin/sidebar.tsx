@@ -235,7 +235,7 @@ export function AdminSidebar({ user, unreadCount = 0 }: AdminSidebarProps) {
       <Button
         variant="ghost"
         size="icon"
-        className="fixed left-4 top-4 z-50 lg:hidden"
+        className="fixed left-4 top-2.5 z-50 h-9 w-9 border border-border bg-background shadow-sm lg:hidden"
         onClick={() => setMobileOpen(true)}
       >
         <Menu className="h-5 w-5" />

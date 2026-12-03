@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Mail, FileText, Eye, X } from "lucide-react";
+import { Mail, FileText, Eye, X, Inbox as InboxIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,11 +27,14 @@ import {
   getQuoteRequests,
   updateContactStatus,
   updateQuoteStatus,
+  getReceivedEmails,
+  updateReceivedEmailRead,
 } from "@/lib/actions/admin-settings";
 import { formatDate, formatRelativeDate } from "@/lib/utils";
 import type {
   ContactSubmission,
   QuoteRequest,
+  ReceivedEmail,
   SubmissionStatus,
 } from "@/types";
 
@@ -173,6 +176,7 @@ function QuoteDetail({
       setStatus(newStatus as SubmissionStatus);
       onStatusChange(item.id, newStatus as SubmissionStatus);
     }
+
     setSaving(false);
   };
 
@@ -252,27 +256,80 @@ function QuoteDetail({
   );
 }
 
+function ReceivedEmailDetail({
+  item,
+  onReadChange,
+}: {
+  item: ReceivedEmail;
+  onReadChange: (id: string, isRead: boolean) => void;
+}) {
+  const { toast } = useToast();
+  const [saving, setSaving] = React.useState(false);
+
+  const toggleRead = async () => {
+    setSaving(true);
+    const next = !item.isRead;
+    const result = await updateReceivedEmailRead(item.id, next);
+    toast({
+      title: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    if (result.success) onReadChange(item.id, next);
+    setSaving(false);
+  };
+
+  return (
+    <div className="space-y-4">
+      <Button variant="outline" size="sm" onClick={toggleRead} disabled={saving}>
+        {item.isRead ? "Mark as unread" : "Mark as read"}
+      </Button>
+      <Separator />
+      <dl className="space-y-3 text-sm">
+        {[
+          { label: "From", value: item.fromName ? `${item.fromName} <${item.fromEmail}>` : item.fromEmail },
+          { label: "To", value: item.to.join(", ") },
+          { label: "Subject", value: item.subject },
+          { label: "Received", value: formatDate(item.receivedAt) },
+        ].map(({ label, value }) => (
+          <div key={label} className="grid grid-cols-3 gap-2">
+            <dt className="font-medium text-muted-foreground">{label}</dt>
+            <dd className="col-span-2 break-words">{value || "—"}</dd>
+          </div>
+        ))}
+      </dl>
+      <Separator />
+      <p className="whitespace-pre-wrap rounded-lg bg-muted/50 p-4 text-sm leading-relaxed">
+        {item.text || "This email has no plain-text body."}
+      </p>
+    </div>
+  );
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function InboxPage() {
   const [contacts, setContacts] = React.useState<ContactSubmission[]>([]);
   const [quotes, setQuotes] = React.useState<QuoteRequest[]>([]);
+  const [emails, setEmails] = React.useState<ReceivedEmail[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [selectedContact, setSelectedContact] =
     React.useState<ContactSubmission | null>(null);
   const [selectedQuote, setSelectedQuote] = React.useState<QuoteRequest | null>(
     null,
   );
+  const [selectedEmail, setSelectedEmail] = React.useState<ReceivedEmail | null>(null);
 
   React.useEffect(() => {
     const load = async () => {
       try {
-        const [c, q] = await Promise.all([
+        const [c, q, e] = await Promise.all([
           getContactSubmissions(),
           getQuoteRequests(),
+          getReceivedEmails(),
         ]);
         setContacts(c);
         setQuotes(q);
+        setEmails(e);
       } finally {
         setLoading(false);
       }
@@ -343,12 +400,44 @@ export default function InboxPage() {
     },
   ];
 
+  const emailColumns: DataTableColumn<ReceivedEmail>[] = [
+    {
+      key: "fromEmail",
+      label: "From",
+      render: (row) => (
+        <div>
+          <p className="font-medium">{row.fromName ?? row.fromEmail}</p>
+          <p className="text-xs text-muted-foreground">{row.fromEmail}</p>
+        </div>
+      ),
+    },
+    { key: "subject", label: "Subject" },
+    {
+      key: "isRead",
+      label: "Status",
+      render: (row) => (
+        <Badge variant={row.isRead ? "secondary" : "default"}>
+          {row.isRead ? "Read" : "New"}
+        </Badge>
+      ),
+    },
+    {
+      key: "receivedAt",
+      label: "Date",
+      render: (row) => (
+        <span className="text-sm text-muted-foreground">
+          {formatRelativeDate(row.receivedAt)}
+        </span>
+      ),
+    },
+  ];
+
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Inbox</h1>
         <p className="text-sm text-muted-foreground">
-          Contact submissions and quote requests.
+          Website enquiries and messages received by sobal@sobaltech.com.
         </p>
       </div>
 
@@ -372,6 +461,15 @@ export default function InboxPage() {
               </Badge>
             )}
           </TabsTrigger>
+          <TabsTrigger value="emails" className="gap-1.5">
+            <InboxIcon className="h-3.5 w-3.5" />
+            Email
+            {emails.filter((email) => !email.isRead).length > 0 && (
+              <Badge className="ml-1 h-4 rounded-full bg-brand-500 px-1.5 text-[10px] text-white">
+                {emails.filter((email) => !email.isRead).length}
+              </Badge>
+            )}
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="contacts" className="mt-4">
@@ -386,6 +484,24 @@ export default function InboxPage() {
                   label: "View Details",
                   icon: Eye,
                   onClick: (row) => setSelectedContact(row),
+                },
+              ],
+            }}
+          />
+        </TabsContent>
+
+        <TabsContent value="emails" className="mt-4">
+          <DataTable
+            columns={emailColumns}
+            data={emails}
+            isLoading={loading}
+            emptyMessage="No received emails found."
+            actions={{
+              extraActions: [
+                {
+                  label: "View Email",
+                  icon: Eye,
+                  onClick: (row) => setSelectedEmail(row),
                 },
               ],
             }}
@@ -439,6 +555,35 @@ export default function InboxPage() {
                       prev ? { ...prev, status } : null,
                     );
                   }
+                }}
+              />
+            )}
+          </div>
+        </SheetContent>
+      </Sheet>
+
+      <Sheet
+        open={!!selectedEmail}
+        onOpenChange={(o) => !o && setSelectedEmail(null)}
+      >
+        <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
+          <SheetHeader className="flex flex-row items-center justify-between">
+            <SheetTitle>Received Email</SheetTitle>
+            <SheetClose asChild>
+              <Button variant="ghost" size="icon" className="h-7 w-7">
+                <X className="h-4 w-4" />
+              </Button>
+            </SheetClose>
+          </SheetHeader>
+          <div className="mt-6">
+            {selectedEmail && (
+              <ReceivedEmailDetail
+                item={selectedEmail}
+                onReadChange={(id, isRead) => {
+                  setEmails((prev) =>
+                    prev.map((email) => (email.id === id ? { ...email, isRead } : email)),
+                  );
+                  setSelectedEmail((prev) => (prev ? { ...prev, isRead } : null));
                 }}
               />
             )}

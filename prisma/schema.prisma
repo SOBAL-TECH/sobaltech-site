@@ -258,6 +258,25 @@ model QuoteRequest {
   @@map("quote_requests")
 }
 
+model ReceivedEmail {
+  id         String   @id @default(cuid())
+  messageId  String   @unique
+  fromName   String?
+  fromEmail  String
+  to         String[] @default([])
+  subject    String
+  text       String   @db.Text
+  html       String?  @db.Text
+  receivedAt DateTime
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([receivedAt])
+  @@index([isRead])
+  @@map("received_emails")
+}
+
 enum SubmissionStatus {
   NEW
   IN_REVIEW
