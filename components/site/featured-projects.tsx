@@ -124,7 +124,11 @@ function ProjectCard({
       style={{ width: cardWidth, minWidth: cardWidth }}
     >
       {/* Cover */}
-      <div className="relative h-40 overflow-hidden shrink-0">
+      <Link
+        href={`/portfolio/${project.slug}`}
+        aria-label={`View project details for ${project.title}`}
+        className="relative block h-40 overflow-hidden shrink-0"
+      >
         {project.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -170,16 +174,19 @@ function ProjectCard({
         </div>
         {/* Hover tint */}
         <div className="absolute inset-0 bg-indigo-600/0 transition-colors duration-300 group-hover:bg-indigo-600/[0.05]" />
-      </div>
+      </Link>
 
       {/* Body */}
       <div className="flex flex-col flex-1 gap-2.5 p-4">
         <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-indigo-500 dark:text-indigo-400">
           {project.client}
         </p>
-        <h3 className="line-clamp-1 text-sm font-bold text-foreground transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
-          {project.title}
-        </h3>
+        <Link
+          href={`/portfolio/${project.slug}`}
+          className="line-clamp-1 text-sm font-bold text-foreground transition-colors hover:text-indigo-600 dark:hover:text-indigo-400"
+        >
+          <h3>{project.title}</h3>
+        </Link>
         <p className="line-clamp-2 text-xs leading-5 text-muted-foreground flex-1">
           {project.summary}
         </p>
