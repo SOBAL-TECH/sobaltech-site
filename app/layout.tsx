@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Sora, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/toaster";
 import { siteUrl } from "@/lib/seo";
@@ -19,6 +20,9 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   display: "swap",
 });
+
+const googleTagManagerId =
+  process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-TQ2K9V27";
 
 // ─── Metadata ──────────────────────────────────────────────────────────────
 
@@ -121,6 +125,20 @@ export default function RootLayout({
       className={`${sora.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen bg-background font-sans antialiased">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${googleTagManagerId}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtm.js?id=${googleTagManagerId}`}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
