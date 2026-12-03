@@ -210,35 +210,36 @@ export default async function PortfolioDetailPage({
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 md:py-28">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-xs text-white/50 mb-6">
-            <Link href="/" className="hover:text-white/80 transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/portfolio" className="hover:text-white/80 transition-colors">Portfolio</Link>
-            <span>/</span>
-            <span className="text-white/70">{project.title}</span>
-          </nav>
+          <div className="max-w-3xl rounded-3xl border border-white/15 bg-slate-950/60 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+            {/* Breadcrumb */}
+            <nav className="mb-6 flex items-center gap-2 text-xs text-white/60">
+              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <span>/</span>
+              <Link href="/portfolio" className="hover:text-white transition-colors">Portfolio</Link>
+              <span>/</span>
+              <span className="text-white/80">{project.title}</span>
+            </nav>
 
-          <div className="max-w-2xl">
-            {/* Client badge */}
-            {project.client && (
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-3 py-1 mb-4">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white/80">
-                  {project.client}
-                </span>
-              </div>
-            )}
+            <div className="max-w-2xl">
+              {/* Client badge */}
+              {project.client && (
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 backdrop-blur-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white/80">
+                    {project.client}
+                  </span>
+                </div>
+              )}
 
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight">
-              {project.title}
-            </h1>
-            <p className="mt-4 text-lg text-white/70 leading-relaxed max-w-xl">
-              {project.summary}
-            </p>
+              <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+                {project.title}
+              </h1>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/80">
+                {project.summary}
+              </p>
 
-            {/* Action buttons */}
-            <div className="mt-7 flex flex-wrap gap-3">
+              {/* Action buttons */}
+              <div className="mt-7 flex flex-wrap gap-3">
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -268,6 +269,7 @@ export default async function PortfolioDetailPage({
                 <ArrowLeft className="h-4 w-4" />
                 All projects
               </Link>
+              </div>
             </div>
           </div>
         </div>
