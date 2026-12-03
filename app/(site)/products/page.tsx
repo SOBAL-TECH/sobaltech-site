@@ -19,6 +19,8 @@ import { CTASection } from "@/components/site/cta-section";
 import { FALLBACK_PRODUCTS } from "@/lib/products-fallbacks";
 import type { Product } from "@/types";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildMeta({
   title: "Products | Sobaltech",
   description:
