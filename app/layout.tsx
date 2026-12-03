@@ -92,11 +92,8 @@ export const metadata: Metadata = {
     creator: "@coder_sobal",
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-    apple: "/apple-touch-icon.png",
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
   },
   manifest: "/site.webmanifest",
 };
