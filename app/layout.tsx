@@ -1,9 +1,32 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/toaster";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
+
+const sora = localFont({
+  src: [
+    { path: "./fonts/sora-300.ttf", weight: "300", style: "normal" },
+    { path: "./fonts/sora-400.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/sora-500.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/sora-600.ttf", weight: "600", style: "normal" },
+    { path: "./fonts/sora-700.ttf", weight: "700", style: "normal" },
+    { path: "./fonts/sora-800.ttf", weight: "800", style: "normal" },
+  ],
+  variable: "--font-sora",
+  display: "swap",
+});
+
+const geistMono = localFont({
+  src: [
+    { path: "./fonts/geist-mono-400.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/geist-mono-500.ttf", weight: "500", style: "normal" },
+  ],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
 
 const googleTagManagerId =
   process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-5HX3G3HM";
@@ -103,6 +126,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
+      className={`${sora.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen bg-background font-sans antialiased">
         <noscript>
