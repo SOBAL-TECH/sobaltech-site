@@ -134,7 +134,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div className="mt-1 flex items-center gap-3 pt-1 border-t border-border">
           <Link href={`/portfolio/${project.slug}`} className="flex-1">
             <Button variant="ghost" size="sm" className="w-full justify-between text-xs">
-              View Case Study
+              View Project Details
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </Link>
