@@ -212,6 +212,11 @@ export default async function ProductPage({
                   </span>
                 )}
               </div>
+              <p className="mt-4 max-w-xl text-sm leading-6 text-slate-400">
+                Custom customer projects can start from as low as{" "}
+                <strong className="text-slate-200">₵1,000</strong>. Your final quote
+                depends on the agreed scope, integrations, and delivery plan.
+              </p>
             </div>
 
             {/* Trust badges */}
@@ -292,6 +297,9 @@ export default async function ProductPage({
                 {product.price && (
                   <p className="mt-1 text-sm font-bold text-white/90">{product.price}</p>
                 )}
+                <p className="mt-2 text-xs leading-5 text-white/75">
+                  Custom projects from as low as ₵1,000
+                </p>
                 <p className="mt-1.5 text-xs leading-5 text-white/75">{product.description}</p>
               </div>
 

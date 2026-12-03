@@ -318,11 +318,11 @@ async function main() {
       slug: "sobal-shop",
       description:
         "A modern commerce platform for catalogues, checkout, inventory, content, and conversion-focused storefronts.",
-      content: `<h2>Commerce without the platform drag</h2><p>SobalShop gives growing brands a fast, flexible commerce foundation that can connect to Stripe, Shopify, custom inventory systems, fulfilment providers, and marketing tools.</p><h3>Designed for conversion</h3><p>Every storefront includes performance-focused product pages, clean checkout flows, campaign landing pages, and analytics hooks.</p><h3>Operational control</h3><ul><li>Product catalogue management</li><li>Order and customer workflows</li><li>Promotions and campaign pages</li><li>Integrations with payment and fulfilment providers</li></ul>`,
+      content: `<h2>Commerce without the platform drag</h2><p>SobalShop gives growing brands a fast, flexible commerce foundation that connects to local payment gateways, custom inventory systems, fulfilment providers, and marketing tools.</p><h3>Designed for conversion</h3><p>Every storefront includes performance-focused product pages, clean checkout flows, campaign landing pages, and analytics hooks.</p><h3>Operational control</h3><ul><li>Product catalogue management</li><li>Order and customer workflows</li><li>Promotions and campaign pages</li><li>Mobile money, card, and fulfilment integrations</li></ul>`,
       icon: "ShoppingCart",
       features: [
         "Headless storefront architecture",
-        "Stripe-ready checkout flows",
+        "Local payment-ready checkout flows",
         "Product catalogue and collections",
         "Inventory and fulfilment integrations",
         "Campaign landing page templates",

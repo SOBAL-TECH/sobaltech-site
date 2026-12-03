@@ -22,7 +22,7 @@ import type { Product } from "@/types";
 export const metadata: Metadata = buildMeta({
   title: "Products | Sobaltech",
   description:
-    "Productized platforms and accelerators from Sobaltech: SaaS launch kits, commerce systems, analytics dashboards, admin portals, mobile starters, and AI frameworks.",
+    "Practical software products and accelerators from Sobaltech for Ghanaian and global businesses, with custom customer projects from as low as ₵1,000.",
   path: "/products",
 });
 
@@ -114,6 +114,16 @@ export default async function ProductsPage() {
                 <span className="text-sm text-slate-400">{label}</span>
               </div>
             ))}
+          </div>
+
+          <div className="mt-10 max-w-2xl rounded-xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur">
+            <p className="text-sm font-semibold text-white">
+              Need something built around your business?
+            </p>
+            <p className="mt-1 text-sm leading-6 text-slate-300">
+              Custom customer projects start from as low as <strong className="text-white">₵1,000</strong>.
+              We confirm the final scope, timeline, integrations, and support plan before work begins.
+            </p>
           </div>
         </Container>
       </section>
