@@ -67,7 +67,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <div className="group overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover">
       {/* Cover image */}
-      <div className="relative aspect-video overflow-hidden bg-muted">
+      <Link
+        href={`/portfolio/${project.slug}`}
+        aria-label={`View project details for ${project.title}`}
+        className="relative block aspect-video overflow-hidden bg-muted"
+      >
         {project.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -92,7 +96,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </span>
           </div>
         )}
-      </div>
+      </Link>
 
       {/* Content */}
       <div className="flex flex-col gap-3 p-5">
