@@ -699,7 +699,7 @@ export function Navbar() {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center gap-8">
+          <div className="flex h-[4.5rem] items-center gap-8">
             {/* ── Logo ────────────────────────────────────────────────────── */}
             <Link
               href="/"
@@ -709,20 +709,20 @@ export function Navbar() {
                 src={logoMark}
                 alt="Sobaltech"
                 priority
-                className="h-8 w-8 object-contain sm:hidden"
+                className="h-10 w-10 object-contain sm:hidden"
               />
               <Image
                 src={logoLight}
                 alt="Sobaltech"
                 priority
-                className="hidden h-10 w-auto dark:hidden sm:block"
+                className="hidden h-12 w-auto dark:hidden sm:block"
               />
               <Image
                 src={logoDark}
                 alt="Sobaltech"
                 priority
-                className="hidden h-10 w-auto sm:dark:block"
-                sizes="180px"
+                className="hidden h-12 w-auto sm:dark:block"
+                sizes="220px"
               />
             </Link>
 

@@ -79,7 +79,7 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-2 flex flex-col items-start gap-5 sm:col-span-1">
             <Link href="/" className="inline-flex w-fit items-center">
-              <Image src={logoDark} alt="Sobaltech" className="h-10 w-auto" />
+              <Image src={logoDark} alt="Sobaltech" className="h-12 w-auto" />
             </Link>
             <p className="max-w-[240px] text-sm leading-relaxed text-slate-400">
               Building the Future, One Line at a Time.
